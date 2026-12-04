@@ -1,0 +1,47 @@
+{
+ "generated": 1796396551,
+ "packs": [
+  {
+   "id": "3839282928",
+   "title": "Media Player",
+   "file": "3839282928.gma",
+   "size": 1485341,
+   "mtime": 1795706942,
+   "sha256": "c37f102d7e848b658fdd441cb0ef49a74a3165419fe0256fb71ac9036574fe8e",
+   "probe": "materials/models/gmod_tower/suitetv_large.vtf",
+   "required": false,
+   "order": 3,
+   "lua_ok": true,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3839282928.gma"
+  },
+  {
+   "id": "3839282978",
+   "title": "Media Player Redux",
+   "file": "3839282978.gma",
+   "size": 1862232,
+   "mtime": 1795374085,
+   "sha256": "9e48db9d2719f6543f4f0e2b635ba46a8f7948e0b89bfe1acbdc0377846d58c3",
+   "probe": "materials/mediaplayer/static.vtf",
+   "required": false,
+   "order": 4,
+   "lua_ok": true,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3839282978.gma"
+  },
+  {
+   "id": "3839283040",
+   "title": "L4D medkit & pills vial replacement",
+   "file": "3839283040.gma",
+   "size": 3143085,
+   "mtime": 1795706944,
+   "sha256": "5874c61e72691ca34715d8e38086380b2026a06a27548c3cc0490ccfbdf09045",
+   "probe": "materials/models/w_models/eq_medkit/w_eq_medkit.vtf",
+   "required": false,
+   "order": 5,
+   "lua_ok": true,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3839283040.gma"
+  }
+ ]
+}
