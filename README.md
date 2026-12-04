@@ -6,8 +6,8 @@ project makes no profit.
 
 ## Easiest: the installer
 
-1. Download `ST-Installer.bat` and `ST-Installer.ps1` from the [installer release](../../releases/tag/installer) into one folder.
-2. Close Garry's Mod, double-click `ST-Installer.bat`.
+1. Download `DTO-Installer.bat` and `DTO-Installer.ps1` from the [installer release](../../releases/tag/installer) into one folder.
+2. Close Garry's Mod, double-click `DTO-Installer.bat`.
 3. It finds your Garry's Mod, lists every pack, and offers **Install** (missing), **Update** (a newer version exists)
    and **Reinstall** (download again). Packs go into `garrysmod/addons/` as `<id>.gma`.
 
