@@ -1,5 +1,5 @@
 {
- "generated": 1796401130,
+ "generated": 1796403623,
  "packs": [
   {
    "id": "3839282455",
@@ -434,6 +434,236 @@
    "lua_ok": false,
    "source": "github",
    "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3839297876.gma"
+  },
+  {
+   "id": "3839298859",
+   "title": "DanganronpaRP Content 4",
+   "file": "3839298859.gma",
+   "size": 1049225759,
+   "mtime": 1795374188,
+   "sha256": "8c147c2e0e45c6fd80359c30d98e3d2ca9535b3482dc36c241a7bb5f2910bb3b",
+   "probe": "materials/models/custom/cardboardluigi/byakuya/02_togami_cloth_d.vtf",
+   "required": false,
+   "order": 32,
+   "lua_ok": false,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3839298859.gma"
+  },
+  {
+   "id": "3839299970",
+   "title": "drp_hopespeak - Content",
+   "file": "3839299970.gma",
+   "size": 1225604901,
+   "mtime": 1795707010,
+   "sha256": "f119223087b1f771cb4fc7d097194205325d9f62225613a87f95740743f76124",
+   "probe": "materials/adb-foliage-pack/grass/cornfield01_tex.vtf",
+   "required": false,
+   "order": 33,
+   "lua_ok": false,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3839299970.gma"
+  },
+  {
+   "id": "3839301271",
+   "title": "[Content] Hope's Peak Academy",
+   "file": "3839301271.gma",
+   "size": 1352116345,
+   "mtime": 1796067802,
+   "sha256": "352e01d34daede7ef2e599c060cca62a701d4af6eaa032c2dba4fe08c2d12b9e",
+   "probe": "materials/agency/concrete/concretewall02.vtf",
+   "required": false,
+   "order": 34,
+   "lua_ok": false,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3839301271.gma"
+  },
+  {
+   "id": "3839321703",
+   "title": "DBT # UI",
+   "file": "3839321703.gma",
+   "size": 103959289,
+   "mtime": 1795706995,
+   "sha256": "cc274c55a1a17f47934ee3fe0a8289eb15ea0536c1261824e2385561afc3280d",
+   "probe": "materials/vgui/hud/xbox_reticle.vtf",
+   "required": false,
+   "order": 35,
+   "lua_ok": true,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3839321703.gma"
+  },
+  {
+   "id": "3839321940",
+   "title": "\u0410\u043a\u0430\u0434\u0435\u043c\u0438\u044f \u041f\u0438\u043a \u041d\u0430\u0434\u0435\u0436\u0434\u044b",
+   "file": "3839321940.gma",
+   "size": 1302405382,
+   "mtime": 1796250424,
+   "sha256": "45d6367b856b46f88fada1a5e018c12f3bc80af3c6a0b342944cfea406718105",
+   "probe": "materials/danganronpa/danganronpalogo.vtf",
+   "required": false,
+   "order": 36,
+   "lua_ok": false,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3839321940.gma"
+  },
+  {
+   "id": "3846236150",
+   "title": "Distrust Online - G Features",
+   "file": "3846236150.gma",
+   "size": 364202530,
+   "mtime": 1795704640,
+   "sha256": "2d3acf600d2dd985579a85fb77e8d94722598e2896b75530f5c7a53506859df0",
+   "probe": "materials/dro/sprites/characters/dr_v3/tsumugi shirogane/ct_argue_1.vtf",
+   "required": false,
+   "order": 37,
+   "lua_ok": false,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3846236150.gma"
+  },
+  {
+   "id": "3847078066",
+   "title": "Distrust Online - Sprites 3",
+   "file": "3847078066.gma",
+   "size": 2162360366,
+   "mtime": 1796146177,
+   "sha256": "9af8b903a768980bbfcf5188ef1960e960765fcbe5ee450cb9bc6e74b906a4d1",
+   "probe": "materials/dro/sprites/characters/dr_v3/angie yonaga/ct_argue_1.vtf",
+   "required": false,
+   "order": 38,
+   "lua_ok": false,
+   "source": "github",
+   "parts": [
+    {
+     "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3847078066.gma.001",
+     "size": 1900000000
+    },
+    {
+     "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3847078066.gma.002",
+     "size": 262360366
+    }
+   ],
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3847078066.gma.001"
+  },
+  {
+   "id": "3847432050",
+   "title": "Distrust Online - Sprites 1",
+   "file": "3847432050.gma",
+   "size": 1366675740,
+   "mtime": 1796161113,
+   "sha256": "cf76119ede2db5a032c0899a7ece5b893df992297b1884e68abbd5af8c9da43a",
+   "probe": "materials/dro/sprites/characters/dr_1/aoi asahina/ct_argue_1.vtf",
+   "required": false,
+   "order": 39,
+   "lua_ok": false,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3847432050.gma"
+  },
+  {
+   "id": "3847432882",
+   "title": "Distrust Online - Sprites 2",
+   "file": "3847432882.gma",
+   "size": 1374234027,
+   "mtime": 1796245267,
+   "sha256": "4f1cea8e91eea2688b6ab1e0659aac8406b0a7e1b068c6c703eb3d06dc3ac8d7",
+   "probe": "materials/dro/sprites/characters/dr_2/akane owari/ct_argue_1.vtf",
+   "required": false,
+   "order": 40,
+   "lua_ok": false,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3847432882.gma"
+  },
+  {
+   "id": "3847463397",
+   "title": "Distrust Online - BGM 1",
+   "file": "3847463397.gma",
+   "size": 415697587,
+   "mtime": 1796048275,
+   "sha256": "45fc2d13a549765fae763f3b733d665e150bf5e946e08afbb0937e3b70904795",
+   "probe": "sound/dro/bgm/dr_1/chapter/chapter 1.mp3",
+   "required": false,
+   "order": 41,
+   "lua_ok": false,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3847463397.gma"
+  },
+  {
+   "id": "3847461977",
+   "title": "Distrust Online - BGM 2",
+   "file": "3847461977.gma",
+   "size": 825860792,
+   "mtime": 1796048007,
+   "sha256": "de676b6de3de189614720ae0a44e093c1e4e50d2daad37c4aaaf9f0114d85a2e",
+   "probe": "sound/dro/bgm/dr_1_animation/class_trial/argument_break.mp3",
+   "required": false,
+   "order": 42,
+   "lua_ok": false,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3847461977.gma"
+  },
+  {
+   "id": "3847462531",
+   "title": "Distrust Online - BGM 3",
+   "file": "3847462531.gma",
+   "size": 1394203044,
+   "mtime": 1796048105,
+   "sha256": "761b444bf52f85215952db7601ac31a58d3646912254d5cbf68b21b1a7068eb9",
+   "probe": "sound/dro/bgm/dr_3/investigation/dungan break.mp3",
+   "required": false,
+   "order": 43,
+   "lua_ok": false,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3847462531.gma"
+  },
+  {
+   "id": "3848550306",
+   "title": "Distrust Online - BGM Base",
+   "file": "3848550306.gma",
+   "size": 49507944,
+   "mtime": 1796048324,
+   "sha256": "5f9d988f3708ac2fe5f512ac0d34344cc6031206342594707cc8be0deedff556",
+   "probe": "sound/dro/bgm/shared/wonderful_dead001.mp3",
+   "required": false,
+   "order": 44,
+   "lua_ok": true,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3848550306.gma"
+  },
+  {
+   "id": "3847453204",
+   "title": "Distrust Online - Skins Sprites",
+   "file": "3847453204.gma",
+   "size": 1739297469,
+   "mtime": 1796310580,
+   "sha256": "f1b7cd8c542a54dba90acb0a48275ddb50be9b676080153f5900a4d82430cf76",
+   "probe": "materials/dro/sprites/characters/dr_1/byakuya_togami_skin_1/ct_argue_1.vtf",
+   "required": false,
+   "order": 45,
+   "lua_ok": false,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3847453204.gma"
+  },
+  {
+   "id": "3847453698",
+   "title": "Distrust Online - Skins Sprites 2",
+   "file": "3847453698.gma",
+   "size": 3021095507,
+   "mtime": 1796142434,
+   "sha256": "7cf899fb9f2a7ead0a09702eb640a958caf5bf29ace56244b5ab978a9d2206cb",
+   "probe": "materials/dro/sprites/characters/dr_1/aoi_asahina_skin_1/ct_argue_1.vtf",
+   "required": false,
+   "order": 46,
+   "lua_ok": false,
+   "source": "github",
+   "parts": [
+    {
+     "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3847453698.gma.001",
+     "size": 1900000000
+    },
+    {
+     "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3847453698.gma.002",
+     "size": 1121095507
+    }
+   ],
+   "url": "https://github.com/VastohLorde/st-content/releases/download/packs/3847453698.gma.001"
   }
  ]
 }
