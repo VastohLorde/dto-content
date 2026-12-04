@@ -1,5 +1,5 @@
 {
- "generated": 1796419434,
+ "generated": 1796420402,
  "packs": [
   {
    "id": "3839282455",
@@ -134,7 +134,11 @@
    "mtime": 1796419324,
    "sha256": "445886ba026b13de7d3fa92cc4b3bcce6ac19b2e2e6611c5aae1822058bd8c54",
    "probe": "",
-   "probes": [],
+   "probes": [
+    "materials/dro/sprites/hud2/notify_gradient.png#275",
+    "materials/dro/sprites/evidence_screen/top_box.png#941539",
+    "materials/dro/sprites/inventory/craft/recipe_select_bg_gradient.png#40517"
+   ],
    "required": false,
    "order": 5.0,
    "lua_ok": true,
