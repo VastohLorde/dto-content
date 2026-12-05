@@ -1,5 +1,5 @@
 {
- "generated": 1796504866,
+ "generated": 1796505056,
  "packs": [
   {
    "id": "3839282455",
@@ -564,46 +564,17 @@
   },
   {
    "id": "3839286687",
-   "title": "Distrust Online - Skins Models",
+   "title": "gm_hopespeak",
    "file": "3839286687.gma",
-   "size": 628701653,
-   "mtime": 1795374608,
-   "sha256": "afb221b549928f9a51934fbfdbcb19d99251daf10c9d3fd581e1ec57637751be",
+   "size": 724538330,
+   "mtime": 1796498446,
+   "sha256": "623ada8e9a08396f9626458affb73e3c12ea741254554eb32e1c611df4b5e28d",
    "probe": "materials/dro/models/player/characters1/aoi_seawaves/body_diffuse.vtf",
    "required": false,
    "order": 21,
-   "lua_ok": true,
+   "lua_ok": false,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839286687.gma",
-   "probes": [
-    "materials/dro/models/player/characters1/aoi_seawaves/body_diffuse.vtf",
-    "materials/dro/models/player/characters3/tenko_summersun/tyabasyuriken_diffuse.vtf",
-    "materials/dro/models/player/characters1/kiyotaka_ishimaru_blackguard/wp.vmt",
-    "materials/dro/models/player/characters3/char8/mono/mono_skin.vmt"
-   ],
-   "ws": "3839286687",
-   "chunk": 33554432,
-   "chunks": [
-    "7889f328ad570f37fe9deee2d9b4f2b8325c168d335a5a146589273ebc312783",
-    "096f214a6daaa4dcfe39c81fad1e4a804c3c3ca6eb84aeb3ab81fab4e0d8de80",
-    "01c6bba79b69c8a115b61dd01e2d08932a290a3296ef4eb76c4a58f96cbb7dd3",
-    "2c233d5e64bca4328ceca13e3c2f022f0de0921a18a3d8f060643ed2b5a2bb1f",
-    "6aaca2432348df436ff15c82f4a88b2ee32a0e0a49185816725437926018f0fb",
-    "88b94d2f7e369f729bfc944f1ae7b0db475af0695eb109517e875105cdc78e71",
-    "4ad15edaec77e350c8359010a3927a38f624374dbf1459c19fb583ae70229880",
-    "ec1c47b838afe80f30a507a6000cb22adbf689ee952714e24848443d74f89d73",
-    "a53e8974230bdd2053f6e7fb87a96f28990871f4d764653079c78cb124d048bb",
-    "3a68b946de632202f5e63d4cf4758274dd550a9a51761d630fc5764bd7b39795",
-    "45680203091af373c73f713fe0d39a2a3def1a882e4960f5057c9549c2010df9",
-    "ef71f93cc9cd99624ebf24d21c36c2c0ed2a5d9ba293f6ca9fa211318d366c8d",
-    "b24bf485716a1d3ce15bcadcbdc081c63622a7a514f39d7d3a58aaddf1547ead",
-    "d369f64f2d9845b06ecfbc85be2a78f158c30aedf847928bc95091170d6bd9e7",
-    "d16301f3f64bdebfff71830f9176a414cf216a54990d08343aa927a12591bc45",
-    "89ebc9d8ba87fd1eeeadea07b57ec542753494b4dc57b1f30f12267437eca0c6",
-    "ea3a9fdcedf42b0c6d94fde562a95fae6e0e027f9822aba6f3c0c01ec485bf5d",
-    "430ed38113513a2b53b425a7a65b7731dbcb6846452999946aef1f81085c8711",
-    "ede9f1ec8791ef19c4aef766275851c9d251c18e4d995eba2bad61bd1c68790e"
-   ]
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839286687.gma"
   },
   {
    "id": "3839287212",
