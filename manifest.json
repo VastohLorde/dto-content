@@ -1,5 +1,5 @@
 {
- "generated": 1796505303,
+ "generated": 1796505803,
  "packs": [
   {
    "id": "3839282455",
@@ -1815,6 +1815,30 @@
    "lua_ok": false,
    "source": "github",
    "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847453204.gma"
+  },
+  {
+   "id": "3847453698",
+   "title": "Distrust Online - Skins Sprites",
+   "file": "3847453698.gma",
+   "size": 3572803832,
+   "mtime": 1796498465,
+   "sha256": "a38fefef9ce7c0391c801a790c1629e62faafcd486e006011d4e26309fc8db9c",
+   "probe": "materials/dro/sprites/characters/dr_1/aoi_asahina_skin_1/ct_argue_1.vtf",
+   "required": false,
+   "order": 46,
+   "lua_ok": false,
+   "source": "github",
+   "parts": [
+    {
+     "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847453698.gma.001",
+     "size": 1900000000
+    },
+    {
+     "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847453698.gma.002",
+     "size": 1672803832
+    }
+   ],
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847453698.gma.001"
   },
   {
    "id": "3847453698_1",
