@@ -1,5 +1,5 @@
 {
- "generated": 1796505885,
+ "generated": 1796505889,
  "packs": [
   {
    "id": "3839282455",
@@ -124,6 +124,20 @@
    "chunks": [
     "5874c61e72691ca34715d8e38086380b2026a06a27548c3cc0490ccfbdf09045"
    ]
+  },
+  {
+   "id": "3850755157",
+   "title": "UI | DTO",
+   "file": "3850755157.gma",
+   "size": 601906932,
+   "mtime": 1796504407,
+   "sha256": "92750ee2eaf5ce56961553567a820a48d6743824601dfd8d08fc8e7ec96ec104",
+   "probe": "materials/details/white.vtf",
+   "required": false,
+   "order": 5,
+   "lua_ok": false,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3850755157.gma"
   },
   {
    "id": "3839283085",
@@ -564,7 +578,7 @@
   },
   {
    "id": "3839286687",
-   "title": "gm_hopespeak",
+   "title": "Distrust Online - Skins Models",
    "file": "3839286687.gma",
    "size": 724538330,
    "mtime": 1796498446,
@@ -1781,7 +1795,7 @@
   },
   {
    "id": "3847453204",
-   "title": "Distrust Online - BGM Base",
+   "title": "Distrust Online - Skins Sprites",
    "file": "3847453204.gma",
    "size": 1895021727,
    "mtime": 1796498473,
@@ -1795,7 +1809,7 @@
   },
   {
    "id": "3847453698",
-   "title": "Distrust Online - Skins Sprites",
+   "title": "Distrust Online - Skins Sprites 2",
    "file": "3847453698.gma",
    "size": 3572803832,
    "mtime": 1796498465,
@@ -1945,20 +1959,6 @@
     "3e00a6f6580c1303dfa15449501ab331de7d6b61b3b2abf0fd5c81c14febd4aa"
    ],
    "lua_ok": true
-  },
-  {
-   "id": "3850755157",
-   "title": "UI | DTO",
-   "file": "3850755157.gma",
-   "size": 601906932,
-   "mtime": 1796504407,
-   "sha256": "92750ee2eaf5ce56961553567a820a48d6743824601dfd8d08fc8e7ec96ec104",
-   "probe": "materials/details/white.vtf",
-   "required": false,
-   "order": 48,
-   "lua_ok": false,
-   "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3850755157.gma"
   }
  ]
 }
