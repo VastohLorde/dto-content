@@ -1,5 +1,5 @@
 {
- "generated": 1796504692,
+ "generated": 1796504866,
  "packs": [
   {
    "id": "3839282455",
@@ -123,47 +123,6 @@
    "chunk": 33554432,
    "chunks": [
     "5874c61e72691ca34715d8e38086380b2026a06a27548c3cc0490ccfbdf09045"
-   ]
-  },
-  {
-   "id": "3850755157",
-   "ws": "3850755157",
-   "title": "UI | DTO",
-   "file": "3850755157.gma",
-   "size": 601900328,
-   "mtime": 1796419324,
-   "sha256": "445886ba026b13de7d3fa92cc4b3bcce6ac19b2e2e6611c5aae1822058bd8c54",
-   "probe": "",
-   "probes": [
-    "materials/dro/sprites/hud2/notify_gradient.png#275",
-    "materials/dro/sprites/evidence_screen/top_box.png#941539",
-    "materials/dro/sprites/inventory/craft/recipe_select_bg_gradient.png#40517"
-   ],
-   "required": false,
-   "order": 5.0,
-   "lua_ok": true,
-   "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3850755157.gma",
-   "chunk": 33554432,
-   "chunks": [
-    "45aee7a827e0e07e2ce99f61774c32384203cf4fdfb2a8f5fa6746dc7c5a4c32",
-    "84bc58f362e6792968305dc269e3987b888ad0de4b1efd64ae165500ce4d5493",
-    "645eeb3ea312a7d8a121f7fbb5bbf118bfbbe8553aa1602f4bd8e80e87dd9154",
-    "617db2e8c4c1a614a0571e11f1bf99d47c167ee9d53ed942823b5f50a98284ee",
-    "c79858bd7b514292665d1a8d26483d2686e575b00e0017918148024426206eb8",
-    "67c43842bf89aa8c54d9de56091485fa502cd661f14ba1d44ba56b2eacb52377",
-    "1a633f83f33974cf1db025e0e8a81f61b1643057844a516549d2781b0ac1228c",
-    "1cb178c7fdd22d91089df4365422a6cd31dd963232dabcade4f8a8fe4737fced",
-    "1c46c94b53ef3ed0fb57143e94c343ddf45e7750c9236ff543dd92aa3aa114b4",
-    "6e8c253139f5da05cbe7e716ec00bea5d8c84dd66d0629e877cd3320fdc5597b",
-    "57bfb8bbc4bc8a0c58efd075b986a93f47b031fb8acfd53a8456ae5df7044f8d",
-    "f587ba5a3df8f06629e146e04cb4fcc9aaf184e4fb8a7e1d9d4436f078f65af6",
-    "c037a8ca63706cd9c8114d5cb688f8653c90806aa6132caca5018ed3075f911c",
-    "f176dd44de302ef03f880ed40ee18bb9e42072c964768aab31db4726f42fc983",
-    "3460d6660af6eae7aa7c24b18d595be130b2b3546e69a496cd2a46712735a82a",
-    "5861ef4bb0c2f407edd1e4fd0c34fa47c000a1684226c6400d65b48b1e82a0c0",
-    "f5a30e9683a12fc5f642a0b5e864beda36fcf3d829610dba38c51b0407e44dc1",
-    "0296ed6d4c5b573361abb1b9436fb01c2894d5a2843aa4814e44cfbc955472db"
    ]
   },
   {
@@ -1427,15 +1386,38 @@
    "id": "3846236150",
    "title": "Distrust Online - G Features",
    "file": "3846236150.gma",
-   "size": 420374378,
-   "mtime": 1796487741,
-   "sha256": "72ff44153641d6cfb5b0c026a89885e56ca8507d6322797596c228dcbcbcb79d",
-   "probe": "materials/dro/sprites/characters/dr_v3/tsumugi shirogane/ct_argue_1.vtf",
+   "size": 411792766,
+   "mtime": 1796403572,
+   "sha256": "f69ccaab0a6df7b5b958bd658639b2929ec7bf04a62bcd5f54d15d1b2329c995",
+   "probe": "materials/shinri/items/monomi_diary/md_monomi.vtf",
    "required": false,
    "order": 37,
-   "lua_ok": false,
+   "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3846236150.gma"
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3846236150.gma",
+   "probes": [
+    "materials/shinri/items/monomi_diary/md_monomi.vtf",
+    "materials/shinri/models/mechamaru/mechamaru_v2_warm_ivory.vmt",
+    "materials/shinri/chiaki/pixel/help.png",
+    "materials/shinri/icons/mechamaru_alarm.png"
+   ],
+   "ws": "3846236150",
+   "chunk": 33554432,
+   "chunks": [
+    "1f4a1f924aca5326e32d3ab136eca40db45b360a3818f436c50245bba3f828bb",
+    "b0f1d2d09c51a0dc072536e907c4ec21522e335d3ef314b677a91dece9c0ab0c",
+    "fb50911e4c9782a8061ca1f7ce075545c556d3a53b0d62821aa3baf6ff4a906d",
+    "29d5e680c87684eea3f7ecc31443fa81b74865f5332ca002656d82362d15cb5c",
+    "7f4e6573c0e0cab4a979100d484adce6ee71ac8fe91f292ce47ad3b58d7c5632",
+    "2d97934d05ad88045fba4dcbcee920d79e6b16050bfe29f19e5e080a54276118",
+    "1891fbcdd610f2c0fd36c7ab1e23c8ce139bbf2524adce6f66d57f7114e61b4b",
+    "d6961c3db40d3d3ad1413de6d04a0d63da10457138a578855ac5c0e25c0b6c6c",
+    "f0e3cd6534db1130516de5e82dcbd01c94fcd4c7a5ac0c0ebc776c7028b2efd6",
+    "9d10dd226275239bdee59f3f47e2b6729d8f6c19f110db5cddc4e4466335c49b",
+    "1fde49b4fb0683a1216c56429c5bf48138c7536ae7a1f3d7b0dea089c5d479e5",
+    "c7497d127d5cefb4ab9205d892938c755c24060373d3b9456f2d8401db88de6d",
+    "9fc70d93a24458ce217a2518660d3be6a17adacac75ca4204dc0ebc49a297e0e"
+   ]
   },
   {
    "id": "3847078066_1",
@@ -2053,6 +2035,20 @@
     "3e00a6f6580c1303dfa15449501ab331de7d6b61b3b2abf0fd5c81c14febd4aa"
    ],
    "lua_ok": true
+  },
+  {
+   "id": "3850755157",
+   "title": "Distrust Online - Hope's Peak Academy (dro_hopespeak_v3)",
+   "file": "3850755157.gma",
+   "size": 601906932,
+   "mtime": 1796504407,
+   "sha256": "92750ee2eaf5ce56961553567a820a48d6743824601dfd8d08fc8e7ec96ec104",
+   "probe": "materials/details/white.vtf",
+   "required": false,
+   "order": 48,
+   "lua_ok": false,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3850755157.gma"
   }
  ]
 }
