@@ -31,8 +31,8 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyProduct("DTO-Launcher")]
 [assembly: System.Reflection.AssemblyCompany("Distrust Online community")]
 [assembly: System.Reflection.AssemblyCopyright("MIT licence - https://github.com/VastohLorde/dto-content")]
-[assembly: System.Reflection.AssemblyVersion("3.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("3.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("3.0.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.0.1.0")]
 
 namespace DtoInstaller
 {
@@ -52,6 +52,7 @@ namespace DtoInstaller
         {
             ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12 | (SecurityProtocolType)12288; // TLS 1.2 / 1.3
             ServicePointManager.DefaultConnectionLimit = 16;
+            Core.AvoidBrokenIPv6();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new MainForm());
@@ -70,7 +71,7 @@ namespace DtoInstaller
 
     static class Core
     {
-        public static readonly Version Version = new Version(3, 0, 0);
+        public static readonly Version Version = new Version(3, 0, 1);
         public const string Repo = "https://github.com/VastohLorde/dto-content";
         public const string UA = "DTO-Launcher/3";
         static readonly string[] Bases = {
@@ -231,6 +232,37 @@ namespace DtoInstaller
                 catch (Exception e) { error = (error == null ? "" : error + " | ") + e.Message; }
             }
             return null;
+        }
+
+        // ------------------------------------------------------------ broken IPv6
+        // .NET Framework's HttpWebRequest tries a host's IPv6 address first and, when the PC has IPv6 that does not really
+        // work, waits for the whole timeout instead of falling back to IPv4 like browsers do (every download "times out").
+        // So: one quick IPv6 connect to GitHub; if it fails, this process stops using IPv6 (same as <ipv6 enabled="false"/>
+        // in an app.config). Only this program is affected.
+        public static void AvoidBrokenIPv6()
+        {
+            try
+            {
+                if (!System.Net.Sockets.Socket.OSSupportsIPv6) return;
+                var v6 = Dns.GetHostAddresses("raw.githubusercontent.com").Where(a => a.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6).ToArray();
+                if (v6.Length == 0) return;
+                using (var s = new System.Net.Sockets.Socket(System.Net.Sockets.AddressFamily.InterNetworkV6, System.Net.Sockets.SocketType.Stream, System.Net.Sockets.ProtocolType.Tcp))
+                {
+                    var t = Task.Factory.FromAsync(s.BeginConnect, s.EndConnect, (EndPoint)new IPEndPoint(v6[0], 443), null);
+                    if (t.Wait(2500) && s.Connected) return;
+                }
+            }
+            catch { }
+            try
+            {
+                var st = typeof(System.Net.Sockets.Socket);
+                foreach (var n in new[] { "s_OSSupportsIPv6", "s_SupportsIPv6" })
+                {
+                    var f = st.GetField(n, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+                    if (f != null) f.SetValue(null, false);
+                }
+            }
+            catch { }
         }
 
         // ------------------------------------------------------------ launcher.json (version, servers)
