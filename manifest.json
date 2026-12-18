@@ -1,5 +1,5 @@
 {
- "generated": 1797596583,
+ "generated": 1797600717,
  "packs": [
   {
    "id": "3839282455",
@@ -24,7 +24,13 @@
    "chunk": 33554432,
    "chunks": [
     "831f35bab734835c0f4259c344b7948777c0b84feffe78a28f1d3fe01c8e47e9"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/notifications/cleanup.png": 304,
+    "materials/notifications/generic.png": 298,
+    "materials/notifications/loading.png": 413,
+    "lua/autorun/client/cl_notifications.lua": 3321
+   }
   },
   {
    "id": "3839282875",
@@ -48,7 +54,12 @@
    "chunk": 33554432,
    "chunks": [
     "7495559ed63bc713e1b1d6f3c0714b7279c1fd7e5bead7281f8ada158af4299b"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/vgui/entities/weapon_tg_fists.vtf": 49376,
+    "models/weapons/c_arms_animations.mdl": 129192,
+    "materials/vgui/entities/weapon_tg_fists.vmt": 122
+   }
   },
   {
    "id": "3839282928",
@@ -73,7 +84,13 @@
    "chunk": 33554432,
    "chunks": [
     "c37f102d7e848b658fdd441cb0ef49a74a3165419fe0256fb71ac9036574fe8e"
-   ]
+   ],
+   "probe_sizes": {
+    "lua/mediaplayer/config/server.lua": 1599,
+    "lua/mediaplayer/services/googledrive/shared.lua": 1110,
+    "lua/mediaplayer/services/shoutcast.lua": 307,
+    "lua/mediaplayer/services/twitchstream/shared.lua": 713
+   }
   },
   {
    "id": "3839282978",
@@ -98,7 +115,13 @@
    "chunk": 33554432,
    "chunks": [
     "9e48db9d2719f6543f4f0e2b635ba46a8f7948e0b89bfe1acbdc0377846d58c3"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/mediaplayer/static.vtf": 349744,
+    "lua/mediaplayer/i18n/lang/nl.lua": 8174,
+    "lua/mediaplayer/services/bilibili/cl_init.lua": 3742,
+    "lua/mediaplayer/services/odysee/cl_init.lua": 4837
+   }
   },
   {
    "id": "3839283040",
@@ -123,7 +146,13 @@
    "chunk": 33554432,
    "chunks": [
     "5874c61e72691ca34715d8e38086380b2026a06a27548c3cc0490ccfbdf09045"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/models/w_models/eq_medkit/w_eq_medkit.vtf": 699272,
+    "materials/models/w_models/eq_medkit/w_eq_medkit_nrm.vtf": 1398336,
+    "models/healthvial.mdl": 1760,
+    "models/items/healthkit.mdl": 1804
+   }
   },
   {
    "id": "3857619823",
@@ -166,7 +195,13 @@
     "materials/dro/icons/color/reset.png",
     "materials/dro/icons/semi_real/item_hdd.png",
     "materials/dro/sprites/hub/pullbox/icons/minus.png"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/details/white.vtf": 1232,
+    "materials/dro/icons/color/reset.png": 559,
+    "materials/dro/icons/semi_real/item_hdd.png": 12999,
+    "materials/dro/sprites/hub/pullbox/icons/minus.png": 273
+   }
   },
   {
    "id": "3839283085",
@@ -191,7 +226,13 @@
    "chunk": 33554432,
    "chunks": [
     "224ac9714772e82e661e5f39ec526e673870fa15629658888bc4a3a5663aeb46"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/wos/anim_extension/emblem.png": 11429,
+    "lua/weapons/weapon_base/sh_anim.lua": 3262,
+    "lua/wos/anim_extension/core/sh_metatable.lua": 3044,
+    "lua/wos/anim_extension/extensions/wos_base.lua": 1107
+   }
   },
   {
    "id": "3839283149",
@@ -217,7 +258,13 @@
    "chunks": [
     "3f402246fff531d3f99bebe41a0624a2ac16719cecbda27d8c91c87dafd37566",
     "49dc27f448531c10dedd77f3b124b24e87899c1254aa3883de75ffff6b9df081"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/trails/smoke.vtf": 22080,
+    "lua/effects/tfa_tracer_cryo/init.lua": 2090,
+    "lua/tfa/enums/statusnew.lua": 4008,
+    "lua/tfa/modules/tfa_particles.lua": 1809
+   }
   },
   {
    "id": "3839283227",
@@ -243,7 +290,13 @@
    "chunks": [
     "06c95df1c35197049b16876b718bce4fa261f77dcb811a7a402c108c425dc143",
     "e19f43fc6a817da403271fc43faaa2ed60dfce9506e246806762af997a2351b1"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/dro/models/furniture/mono_monitor_01/mono_monitor_01.vtf": 2796440,
+    "materials/dro/models/props/monocoin/monocoin_silver_basecolor.vtf": 43928,
+    "materials/models/monitor/boarder.vtf": 1048784,
+    "materials/dro/models/props/dorms_sign_001/dorms_sign_001.vmt": 240
+   }
   },
   {
    "id": "3839283381",
@@ -270,7 +323,13 @@
     "f9a87047dc503757953738128fead36f077d5f04d5532d6e08efd6519c2d4067",
     "f6a03f2d92723af98d05eab2fe4e537cb202129302843ef4cb91efb47d24da85",
     "5100ef669b9e50c30feef833bf0ca3605d6562d0ab23fd6c17ce37b1c0a84c55"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/cooking_mod/cm_cooking_book/cover.vtf": 699272,
+    "materials/models/house furniture/fer.vmt": 74,
+    "lua/entities/cm_apple/cl_init.lua": 68,
+    "lua/entities/cm_dough2/shared.lua": 253
+   }
   },
   {
    "id": "3839283529",
@@ -297,7 +356,13 @@
     "0e0504ad801d267f107386558d3f1f005787f6e126b3e545cbca6bb2fce69a4e",
     "808d01b71263cae6b578977a8a49f0efd5c436e109835d33571aed6adc54d3bd",
     "0239a9c240f7e7712d510ad8fc1479f652067f1e2eb84d4563ee0ec22db98af9"
-   ]
+   ],
+   "probe_sizes": {
+    "models/player/custom_taunt/fortnite1.mdl": 400080,
+    "models/player/custom_taunt/fulldance2.mdl": 51724,
+    "models/player/custom_taunt/fulldance6.mdl": 54984,
+    "models/player/custom_taunt/mmd1.mdl": 196496
+   }
   },
   {
    "id": "3839283678",
@@ -324,7 +389,13 @@
     "096f2fdea33fbaa37a3cf5249742fe5161b392414ee20daa776618c34a23959a",
     "5636cb6b3e2aeecb47ce76187a8e109d3e045298307ac4739bbc374f8a2185f4",
     "ecf65e1b1f1a677da4edf97874ff97036241ad05cb8cf5ea417a533ab23e2b83"
-   ]
+   ],
+   "probe_sizes": {
+    "lua/autorun/nmrihparticools.lua": 1193,
+    "lua/entities/tfa_nmrih_lighter_thrown/init.lua": 2199,
+    "lua/weapons/tfa_nmrih_base_sp/cl_init.lua": 21,
+    "lua/weapons/tfa_nmrih_molotov/shared.lua": 2819
+   }
   },
   {
    "id": "3839283814",
@@ -380,7 +451,13 @@
     "453e6813968d9ab2b85c10afedda47fbd4a97249a178d478a3371c66853d43e4",
     "485db9ff9bef87f3976da43c567db88b78cda8ff00ac298ba47bea26e69b215a",
     "43d0080369ec78af0a096d82bafc2ff338593ed331747a9012fdacd26c1ae068"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/dro/models/weapons/banner/banner_diffuse.vtf": 175000,
+    "sound/dro/taunts/dro_dance_banana_loop.mp3": 198573,
+    "sound/dro/taunts/dro_dance_miku_01_start.mp3": 12999,
+    "sound/dro/taunts/dro_emote_flamenco2018_loop.mp3": 435974
+   }
   },
   {
    "id": "3839284227",
@@ -408,7 +485,13 @@
     "77fed74425eccd27adeaf2211257befd019133850e4ced4b79f0e5918303fa80",
     "2c0d97d8b192b6c0affca5f2c89898a464defa28576669d7bf4691ce6eab5eb4",
     "57ada046f0e8419e02efbe40c25c1067896590c0bca9aed589229f447350c5a2"
-   ]
+   ],
+   "probe_sizes": {
+    "lua/tfa/external/tfa_nmrih_hooks.lua": 1834,
+    "lua/weapons/tfa_nmrih_bcd/shared.lua": 2207,
+    "lua/weapons/tfa_nmrih_fists/shared.lua": 1688,
+    "lua/weapons/tfa_nmrih_pickaxe/shared.lua": 902
+   }
   },
   {
    "id": "3839284415",
@@ -437,7 +520,13 @@
     "e90a4175ae3add64bd3985a690f9a61c34664c201336c3c03b6a00d115dfa3ac",
     "c70e9041f4455ed61df7388bb414c0bcd4e76ee8efa8c51463e5c6acb77565e7",
     "9ac1965d5bd1927a7383ef0abb88097390150261cafe4fcd4b7710a0c0f6d48a"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/models/danganronpa_nk/musclekuma/body.vtf": 2796440,
+    "materials/models/kaesar/danganronpa/theservant/skin_d.vtf": 349688,
+    "models/dro/player/characters10/char3/char3_big.mdl": 88628,
+    "models/dro/player/characters10/char7/c_arms/char7_big_arms.mdl": 7260
+   }
   },
   {
    "id": "3839284555",
@@ -466,7 +555,13 @@
     "916be2e01d920c491a070a51003bd32a894b00f5bcffd9182c4fc4853083e10d",
     "cd786722ea753c9679b8b26a1b4616bb60203a169cf2ad00fedc04edd87c2104",
     "9ceee7d15181786b4dcd601f0221afd9a9d8c15564645b4ae453772148946623"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/effects/beam001.vtf": 22104,
+    "materials/particle/tinyfiresprites/tinyfiresprites.vtf": 5624848,
+    "materials/effects/horizontalglow.vmt": 142,
+    "materials/particles/insandstorm_t_thinsmoke_05_bc_depth.vmt": 190
+   }
   },
   {
    "id": "3839284729",
@@ -495,7 +590,13 @@
     "be714b878ae8304485726c57fceb2c89e269458c24f58c6fe23146b98cf0641f",
     "57d8dcf8790320e6db77b6c79d46bc4da1bdaf9624a1e4ba8edeb56d4c61ff6d",
     "07a188b022948326a9455e269716f632ba4476a6e9214acd3a411a7ace1ccb0c"
-   ]
+   ],
+   "probe_sizes": {
+    "maps/mu_smallotown_v2_13.bsp": 31731740,
+    "materials/models/props/de_nuke/truck_nuke_ref.vtf": 174968,
+    "materials/brick/brickwall038a.vmt": 118,
+    "materials/models/props/hmcd_smalltown_kartinos10/woodwall032g.vmt": 157
+   }
   },
   {
    "id": "3839284987",
@@ -525,7 +626,13 @@
     "9f1ebeee7bee162097604b55fd44f1800650fefcdc67ce78df0d59ec27dd87c5",
     "640eefd4d53366f2ba975b4acf4369e6abcb492f2c6f8fe0ab596d7350743e08",
     "437edd0de11d73bd129363290de718f3dde9f10b94c88e82626f86b994fd70f5"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/conquest/aim_friendly.vtf": 349760,
+    "materials/decals/flesh/blood1_subrect.vmt": 155,
+    "materials/models/weapons/sshell/shotgunshell_plast.vmt": 534,
+    "materials/emojis/muted.png": 22944
+   }
   },
   {
    "id": "3839285233",
@@ -561,7 +668,13 @@
     "de6ff9d5e5ec207176f4e023c1a656fef38535c330dac3b30e907209a88fc7fd",
     "fad146be1881074bc26aef6951b5d87ed7ad1489aa086ca88cfe8902bac224d0",
     "416658ed54e7d773d1039d78d7d6aa7611e9eda469704cc22aec28c71485eefa"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/effects/flashlight/flashlight001_improved_fix.vtf": 43928,
+    "materials/vgui/entities/tfa_nmrih_mac10.vtf": 262352,
+    "materials/models/weapons/tfa_nmrih/fa_mac10/v_fa_mac10_d.vmt": 529,
+    "sound/weapons/firearms/rifle_sks/sks_clipin2.wav": 73044
+   }
   },
   {
    "id": "3839285703",
@@ -603,7 +716,13 @@
     "df196c7d65cd31d73b6d5bbb02323ca324e03de8371d5838327f4269e5111f7a",
     "73587abc2f8a21b1ab1acfd55d7526cc98a16b174630ace8c34c89cdbcf310e2",
     "acff0f942a2363ef3866aa94bec970b77a9cdb041496f1e557d05866f37b10d3"
-   ]
+   ],
+   "probe_sizes": {
+    "maps/gm_hopespeak.bsp": 44558860,
+    "materials/hptextures/floor4/flr4_wall_1_act.vtf": 1398352,
+    "models/props/cs_office/shelves_metal2.mdl": 1936,
+    "materials/hptextures/floor1/utility_flr1utility_av.vmt": 89
+   }
   },
   {
    "id": "3839286687",
@@ -651,7 +770,13 @@
     "materials/dro/models/player/characters3/nagito_komaeda_servant/body_rgb.vtf",
     "materials/dro/models/player/characters1/celestia_crypt/jacket.vmt",
     "materials/dro/models/player/characters3/himiko_halloween/body.vmt"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/distrust_nms/sayaka_miku/eye.vtf": 1398360,
+    "materials/dro/models/player/characters3/nagito_komaeda_servant/body_rgb.vtf": 22369844,
+    "materials/dro/models/player/characters1/celestia_crypt/jacket.vmt": 585,
+    "materials/dro/models/player/characters3/himiko_halloween/body.vmt": 575
+   }
   },
   {
    "id": "3839287212",
@@ -695,7 +820,13 @@
     "9ae8333d88c9d21d3097daba249ea2e6ca1253095bb8a053271f423b7758dbc1",
     "213e54536e4356ac6dce1c85a24d195f47ae9e1ec1087c77e5eb63d31cf807b6",
     "b05f0f5cbe08b666f663e401cbd258cc077593b5a7b3493dbb238ee21ea3ffe9"
-   ]
+   ],
+   "probe_sizes": {
+    "maps/rp_danganronpa_nwo_v1.bsp": 75817348,
+    "materials/metal/black_floor_tile_001c_height-ssbump.vtf": 349784,
+    "models/props_backstage/trusscombined.mdl": 1768,
+    "materials/environment maps/pipemetal004a.vmt": 196
+   }
   },
   {
    "id": "3839287728",
@@ -750,7 +881,13 @@
     "9cde72c48bcdc9e51b7424f174de95330bc9b104a8d0c7f9e36229e02e0bc411",
     "96fb9e8ea16fe701d8d43badf67d4e0aa99326e9f59e89747c2e2e1c539b0d99",
     "a0553c68585298d723276dee6ed48e49af33e46b7122798538641e42425938c9"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/dro/sprites/characters/dr_a/tsurugi_kinjo/ct_argue_1.vtf": 1398336,
+    "materials/dro/sprites/characters/dr_ae/nagisa shingetsu/ct_sprite_8.vtf": 2097312,
+    "materials/dro/sprites/characters/dr_monokumas/monosuke/ct_spriteico_8.vtf": 87616,
+    "materials/dro/sprites/characters/dr_ae/komaru naegi/ct_spriteico_14.png": 104275
+   }
   },
   {
    "id": "3839288139",
@@ -807,7 +944,13 @@
     "0ec0c7e676c45a338c66ed9980b07557fe63bcdd506812e7c1ebc4755252472a",
     "befcc69fd4dfec7a3a12d1cc9f1fad9d8a2623ebe0e05bb1b3e29834b78bef43",
     "4c050bfec1cd79c5af40cd765d336cd6daaf1877a6221c67f1380dfade09b0cd"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/dro/models/player/characters1/char1/body1.vtf": 699272,
+    "materials/dro/models/player/characters4/char5/head_d.vtf": 699272,
+    "materials/dro/models/player/characters1/char8/skirt_up.vmt": 568,
+    "materials/dro/models/player/characters3/char12/hair.vmt": 510
+   }
   },
   {
    "id": "3839290700",
@@ -861,7 +1004,13 @@
     "c0cb877910ec720e589358c945c0c16ce205891aa88bbfee74444917471edaf8",
     "1672a339efecc26436fccdff26e4cf426bb8e25f3caa3e6b9987809400072160",
     "150faad1c46d496c19f217100f76bdff2ea4764769259a2f9526eefc1693e25d"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/als/speed_bump/black.vtf": 392,
+    "materials/models/squat_txt/ss_v_biochrome.vtf": 22096,
+    "models/sims3props/dsk.mdl": 1756,
+    "materials/models/furniturepack3/livingroom/tvstand_a/wood_a.vmt": 71
+   }
   },
   {
    "id": "3839292423",
@@ -916,7 +1065,13 @@
     "e6c7d20ae0b9de5d2a4fc38f4a90a395493439cfc93ef288a3735d18507ef5f3",
     "f57c2bb8d24454acd5880f7be66cbffdd9543e1e78a7c8c028dd96cd67dc5de9",
     "8539c8ff2afb8db86f10f1193cbc9e454870640410f096904b9ec8c41e5d3beb"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/bshields/dshield_holder.vtf": 87616,
+    "materials/nature/rnl_wachsenburg/ah_dirt1.vtf": 699272,
+    "models/props_farm/sme_ciderwindlft_02.mdl": 1468,
+    "materials/models/props/gm_assault/washerdryer_ref.vmt": 85
+   }
   },
   {
    "id": "3839296966",
@@ -970,7 +1125,13 @@
     "c5da2d647f7ebbfee868ccecbfa4b305be3819a6be06d8e0521fd76b373c7f70",
     "466079de234748cc4c38de3571269da437d742d109e7e0daa24120cd0162443a",
     "700c18af769c6769c71a262a0ccf79bad9216929f5c43849eabf25e2ccd79e2c"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/2rek/gb/gb_board.vtf": 2796424,
+    "materials/models/props_signs/prop_sign_speed_trucks_45.vtf": 87616,
+    "models/mark2580/gtav/mp_apa_06/lobby/apa_mp_h_01_dining_shelf.mdl": 1832,
+    "materials/models/mark2580/gtav/mp_apa_01/xj_v_socket.vmt": 249
+   }
   },
   {
    "id": "3839297876",
@@ -1026,7 +1187,13 @@
     "fff25573525fdf882c56e62f47a87e1cbd93b8060f19ec8dc9d4c2312c1d1c52",
     "8afe782de3988ae5982d1979cd780005dfba5062770fb43f6cc720fe21d696d3",
     "76dba6af22e2261e646797ad6a683a5284be649b3dbe0bc76b59deefa737cebc"
-   ]
+   ],
+   "probe_sizes": {
+    "maps/dro_hopespeak_300621.bsp": 96267468,
+    "materials/unioncity2/miscellaneous/cupboard01.vtf": 87544,
+    "materials/mikvoin/doors/cactus01.vmt": 105,
+    "sound/mp3sounds/elevator_type3_moving_loop.wav": 242986
+   }
   },
   {
    "id": "3839298859",
@@ -1082,7 +1249,13 @@
     "b41bd0e281b8c14743e5e0812f52a57cdb957fa9c1f0c07bf152aff4907712ab",
     "f04a3f08981163bec399e5593181f748b66aae94be69a73788619ff503818aa6",
     "4e40317c8b57ec10b8aec5b060cfcc27e6ce121c52a6fd19fc595a4d63cde35c"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/models/custom/cardboardluigi/byakuya/02_togami_cloth_d.vtf": 2796304,
+    "materials/models/dewobedil/kyouko_kirigiri/default/red.vtf": 1048783,
+    "models/player/dewobedil/danganronpa/monokubs/monosuke_p.mdl": 85244,
+    "materials/models/dewobedil/danganronpa2/byakuya_togami/tex00_glasses_cheeks2.vmt": 381
+   }
   },
   {
    "id": "3839299970",
@@ -1143,7 +1316,13 @@
     "2c2bba3d119bfd861292df982ffe131697ab4bff14c1e25acf614a87bd3cbedd",
     "3316bbb0a0a4ed6ee3de3514ba35e7399a419f11c8a99b4ec0e23d25fd1d87ef",
     "a2616021b435fce81d3b1e9559fe3f7cd2655d6ead5828b1e0bdd9839ab77b14"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/adb-foliage-pack/grass/cornfield01_tex.vtf": 5592640,
+    "materials/models/drp_props/ch0.vtf": 349760,
+    "materials/dangnanronpa/doorinfirmarymetal.vmt": 104,
+    "materials/models/drp_props/dead_sprites/characters3/ch8.vmt": 91
+   }
   },
   {
    "id": "3839301271",
@@ -1208,7 +1387,13 @@
     "3ff90d29428840eb26e7985e683ad5ad3ea3828d2925412f1a5e58c7a9878821",
     "f5b1dddf341cb4df82c076dd88a39414b09f7bdb440971910728a1b6fae1eb6b",
     "c0fdfd6c6389fa2b35d7fa4ee5b0e408610c552cfc959bb3681f545558247161"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/agency/concrete/concretewall02.vtf": 174984,
+    "materials/models/props_industrial/steelshelf02_normal.vtf": 1398336,
+    "models/props_fairgrounds/coaster_gate_l.mdl": 2040,
+    "materials/models/mark2580/gtav/yacht_map/seats/p_mi_panach_2_cream_dm.vmt": 657
+   }
   },
   {
    "id": "3839321703",
@@ -1236,7 +1421,13 @@
     "3e26166a20b89c29d672aa893377e15316404b2772c79fc4f10317c07ea6f29f",
     "288edaecf28511f855944187b22d776a63fbd050cd25b80b9634ff6375105d3f",
     "1dc22086ef80782a24ff5cd42c77cfdfd2ac417244e8bc6a2798928553a6c4a5"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/vgui/hud/xbox_reticle.vtf": 87616,
+    "materials/dbt/scoreboard/bg/back_special1 (2025).png": 63228,
+    "materials/icons/16.png": 27913,
+    "materials/icons/food_kiwi.png": 6516
+   }
   },
   {
    "id": "3839321940_1",
@@ -1291,7 +1482,13 @@
     "materials/dro/dr1/shared/sh_prop_railing_wood_diffuse.vtf",
     "materials/dro/dr1/models/f4_cryogenics_door/f4_cryogenics_doors_lod2.vmt"
    ],
-   "probe": "maps/dro_hopespeak_v3.bsp"
+   "probe": "maps/dro_hopespeak_v3.bsp",
+   "probe_sizes": {
+    "maps/dro_hopespeak_v3.bsp": 82426264,
+    "materials/dro/dr1/floor_5/f5_corridor_floor_wood_normal.vtf": 175000,
+    "materials/dro/dr1/shared/sh_prop_railing_wood_diffuse.vtf": 349776,
+    "materials/dro/dr1/models/f4_cryogenics_door/f4_cryogenics_doors_lod2.vmt": 124
+   }
   },
   {
    "id": "3839321940_2",
@@ -1346,7 +1543,13 @@
     "models/dro/doors/door_store/door_store_door2.mdl",
     "materials/dro/environment/wood/wood_alternatingsquaretiles.vmt"
    ],
-   "probe": "materials/dro/environment/concrete/wall_corridor_normal.vtf"
+   "probe": "materials/dro/environment/concrete/wall_corridor_normal.vtf",
+   "probe_sizes": {
+    "materials/dro/environment/concrete/wall_corridor_normal.vtf": 699288,
+    "materials/dro/models/other/etb_particles1/etb_particles1.vtf": 1398352,
+    "models/dro/doors/door_store/door_store_door2.mdl": 4040,
+    "materials/dro/environment/wood/wood_alternatingsquaretiles.vmt": 265
+   }
   },
   {
    "id": "3846236150",
@@ -1383,7 +1586,13 @@
     "materials/shinri/items/chiaki_gamepad/lettering.vmt",
     "materials/shinri/chiaki/flower_4.png",
     "materials/shinri/elevator/cast/mechamaru.png"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/models/spy_drone/carbon.vtf": 1048655,
+    "materials/shinri/items/chiaki_gamepad/lettering.vmt": 204,
+    "materials/shinri/chiaki/flower_4.png": 1347,
+    "materials/shinri/elevator/cast/mechamaru.png": 1444890
+   }
   },
   {
    "id": "3847078066_1",
@@ -1440,7 +1649,13 @@
     "materials/dro/sprites/characters/dr_v3/kaito momota/ct_sprite_25.vtf",
     "materials/dro/sprites/characters/dr_v3/kokichi oma/ct_sprite_24.vtf"
    ],
-   "probe": "materials/dro/sprites/characters/dr_v3/angie yonaga/ct_argue_1.vtf"
+   "probe": "materials/dro/sprites/characters/dr_v3/angie yonaga/ct_argue_1.vtf",
+   "probe_sizes": {
+    "materials/dro/sprites/characters/dr_v3/angie yonaga/ct_argue_1.vtf": 1398352,
+    "materials/dro/sprites/characters/dr_v3/k1b0/ct_spriteico_14.vtf": 65760,
+    "materials/dro/sprites/characters/dr_v3/kaito momota/ct_sprite_25.vtf": 4194528,
+    "materials/dro/sprites/characters/dr_v3/kokichi oma/ct_sprite_24.vtf": 2097312
+   }
   },
   {
    "id": "3847078066_2",
@@ -1497,7 +1712,13 @@
     "materials/dro/sprites/characters/dr_v3/ryoma hoshi/ct_argue_1.vtf",
     "materials/dro/sprites/characters/dr_v3/shuichi saihara/ct_spriteico_41.vtf"
    ],
-   "probe": "materials/dro/sprites/characters/dr_v3/korekiyo shinguji/ct_sprite_13.vtf"
+   "probe": "materials/dro/sprites/characters/dr_v3/korekiyo shinguji/ct_sprite_13.vtf",
+   "probe_sizes": {
+    "materials/dro/sprites/characters/dr_v3/korekiyo shinguji/ct_sprite_13.vtf": 5592664,
+    "materials/dro/sprites/characters/dr_v3/miu iruma/ct_sprite_10.vtf": 2097312,
+    "materials/dro/sprites/characters/dr_v3/ryoma hoshi/ct_argue_1.vtf": 1398352,
+    "materials/dro/sprites/characters/dr_v3/shuichi saihara/ct_spriteico_41.vtf": 65760
+   }
   },
   {
    "id": "3847432050",
@@ -1562,7 +1783,13 @@
     "4ee9da07794327d0ac7e15aac4e673b442363c0fa3a6606a0b6e628575a1f000",
     "f287d4a76712a49aa16331d817906569088e7c081211339e1816d2aa0652e74b",
     "ba6cb8aa28b77d75dd84808aa07328e45315ef200b378ef844b1540210f53440"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/dro/sprites/characters/dr_1/aoi asahina/ct_argue_1.vtf": 1398352,
+    "materials/dro/sprites/characters/dr_1/hifumi yamada/ct_sprite_2.vtf": 4194528,
+    "materials/dro/sprites/characters/dr_1/makoto naegi/scrum_sprite_3.vtf": 5592656,
+    "materials/dro/sprites/characters/dr_1/aoi asahina/ct_spriteico_5.png": 110542
+   }
   },
   {
    "id": "3847432882",
@@ -1627,7 +1854,13 @@
     "1417980a66d63610c8b542fbbbe3eac2f78b5234fdf94a63db29d3727f075390",
     "006cde8607a9073653e50c7ca71e8f2206525b73a9303e71d9882b5fb69f9433",
     "35e019ae688f82f06d767c96ba0face60de81c3853a41dd441f4b016c4ee483f"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/dro/sprites/characters/dr_2/akane owari/ct_argue_1.vtf": 1398352,
+    "materials/dro/sprites/characters/dr_2/hajime hinata/vote_sprite.vtf": 1048800,
+    "materials/dro/sprites/characters/dr_2/mikan tsumiki/ct_sprite_19.vtf": 2097312,
+    "materials/dro/sprites/characters/dr_2/teruteru hanamura/ct_sprite_19.vtf": 2097312
+   }
   },
   {
    "id": "3847463397",
@@ -1664,7 +1897,13 @@
     "50194ecdd9d83b74efd57dc7582c52ebef78b3912239c52c48280d85fe38cf29",
     "2e20909e0f5b8bfc649ddd025b2bfd192003c047a97433eeea282327b892aa82",
     "05df651dc03111b9550ea3b5c57cddd7e32b49df5ca3667133a8ddf77eaf4058"
-   ]
+   ],
+   "probe_sizes": {
+    "sound/dro/bgm/dr_1/chapter/chapter 1.mp3": 713305,
+    "sound/dro/bgm/dr_1/class_trial/btb_super_final.mp3": 5266994,
+    "sound/dro/bgm/dr_1/day/beautiful_days.mp3": 9810202,
+    "sound/dro/bgm/dr_1/monokuma/momomomonokuma!.mp3": 701815
+   }
   },
   {
    "id": "3847461977",
@@ -1713,7 +1952,13 @@
     "f9632dc1b259df74fc67f7a5383f93789e07f638238d4af18f7d933312051760",
     "7d5f9579576faea3b0a7df6bb9f8c9bf33a9f4529c712b0626831726a2abe334",
     "0c6f7122c82b7a42745ced04b4249f695b9e46a0c95286fa70f9fa899dc3a250"
-   ]
+   ],
+   "probe_sizes": {
+    "sound/dro/bgm/dr_1_animation/class_trial/argument_break.mp3": 7122534,
+    "sound/dro/bgm/dr_1_animation/unsorted/you great guitar (yuugure to guitar).mp3": 4236528,
+    "sound/dro/bgm/dr_2/class_trial/pta.mp3": 5625209,
+    "sound/dro/bgm/dr_2/night/5th island theme song.mp3": 4443434
+   }
   },
   {
    "id": "3847462531",
@@ -1779,7 +2024,13 @@
     "9eefec32614895a7050a9f031d57fcb54aaf13e4d1d909cf001ec6fb5295e3c4",
     "be2c399a49f6a87aaf14087e7365ed24c9259087c089d17d09f5928157e6570b",
     "29d3dd53d8da37d5db0bd2f94de8789f69cc9be15fb6d31b29a8802502ae5b0f"
-   ]
+   ],
+   "probe_sizes": {
+    "sound/dro/bgm/dr_3/class_trial/challenge to the future.mp3": 5408540,
+    "sound/dro/bgm/dr_ae/class_trial/dso_distrust.mp3": 4652757,
+    "sound/dro/bgm/dr_ae/unsorted/melody of shivering.mp3": 1238706,
+    "sound/dro/bgm/dr_v3/monokuma/mr monokuma after class v3.mp3": 6980207
+   }
   },
   {
    "id": "3848550306",
@@ -1805,7 +2056,13 @@
    "chunks": [
     "21fad038966ac30fd55a803a24420e470c59f5dc4a64f89831f29c377718b960",
     "52b4ca616fb0d474accf1bdb7d2459fb2de2bad1921bfe2559e0cceff039b19d"
-   ]
+   ],
+   "probe_sizes": {
+    "sound/dro/bgm/shared/wonderful_dead001.mp3": 10208173,
+    "sound/dro/bgm/shared/wonderful_dead002.mp3": 9429499,
+    "sound/dro/bgm/shared/wonderful_dead003.mp3": 9818312,
+    "sound/dro/bgm/shared/wonderful_dead004.mp3": 9896012
+   }
   },
   {
    "id": "3847453204",
@@ -1887,7 +2144,13 @@
     "materials/dro/sprites/characters/dr_2/mikan_tsumiki_skin_1/ct_sprite_3.vtf",
     "materials/dro/sprites/characters/dr_v3/kokichi oma skin 1_1/ct_sprite_13.vtf",
     "materials/dro/sprites/characters/dr_v3/shuichi_saihara_skin_1/scrum_sprite_3.vtf"
-   ]
+   ],
+   "probe_sizes": {
+    "materials/dro/sprites/characters/dr_1/byakuya_togami_skin_1/ct_argue_1.vtf": 1048800,
+    "materials/dro/sprites/characters/dr_2/mikan_tsumiki_skin_1/ct_sprite_3.vtf": 2796400,
+    "materials/dro/sprites/characters/dr_v3/kokichi oma skin 1_1/ct_sprite_13.vtf": 2796400,
+    "materials/dro/sprites/characters/dr_v3/shuichi_saihara_skin_1/scrum_sprite_3.vtf": 5592520
+   }
   },
   {
    "id": "3847453698_1",
@@ -1965,7 +2228,13 @@
     "materials/dro/sprites/characters/dr_2/sonia_nevermind_skin_1/ct_sprite_20.vtf",
     "materials/dro/sprites/characters/dr_v3/himiko_yumeno_skin_1/vote_sprite.vtf"
    ],
-   "probe": "materials/dro/sprites/characters/dr_1/aoi_asahina_skin_1/ct_argue_1.vtf"
+   "probe": "materials/dro/sprites/characters/dr_1/aoi_asahina_skin_1/ct_argue_1.vtf",
+   "probe_sizes": {
+    "materials/dro/sprites/characters/dr_1/aoi_asahina_skin_1/ct_argue_1.vtf": 1398360,
+    "materials/dro/sprites/characters/dr_2/fuyuhiko_kuzuryu_skin_1/ct_argue_1.vtf": 1398360,
+    "materials/dro/sprites/characters/dr_2/sonia_nevermind_skin_1/ct_sprite_20.vtf": 2097312,
+    "materials/dro/sprites/characters/dr_v3/himiko_yumeno_skin_1/vote_sprite.vtf": 1048664
+   }
   },
   {
    "id": "3847453698_2",
@@ -2043,7 +2312,13 @@
     "materials/dro/sprites/characters/dr_v3/korekiyo_shinguji_skin_1/ct_objection.vtf",
     "materials/dro/sprites/characters/dr_v3/shuichi_saihara_skin_2/ct_sprite_6.vtf"
    ],
-   "probe": "materials/dro/sprites/characters/dr_v3/kaede_akamatsu_skin_2/scrum_sprite_4.vtf"
+   "probe": "materials/dro/sprites/characters/dr_v3/kaede_akamatsu_skin_2/scrum_sprite_4.vtf",
+   "probe_sizes": {
+    "materials/dro/sprites/characters/dr_v3/kaede_akamatsu_skin_2/scrum_sprite_4.vtf": 5592664,
+    "materials/dro/sprites/characters/dr_v3/kaito_momota_skin_4/ct_sprite_19.vtf": 2796408,
+    "materials/dro/sprites/characters/dr_v3/korekiyo_shinguji_skin_1/ct_objection.vtf": 1398352,
+    "materials/dro/sprites/characters/dr_v3/shuichi_saihara_skin_2/ct_sprite_6.vtf": 2796400
+   }
   }
  ]
 }
