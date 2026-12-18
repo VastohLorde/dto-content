@@ -8,6 +8,10 @@ and the open-source **DTO-Launcher** that installs them and joins the server.
 Download **DTO-Launcher.exe** from the [`installer` release](https://github.com/VastohLorde/dto-content/releases/tag/installer).
 
 - Installs and updates the content packs into `garrysmod/addons/dto_<id>/` (packs you already get from the Workshop are skipped).
+- Checks every pack against everything the game would load it from: its own install (right version AND no files missing),
+  your Workshop subscriptions (including ones Steam is still downloading), the in-game `!packs` download, and the same
+  files inside another addon (matched by files only the current version has, so an old version does not count).
+  It re-checks when the window gets focus and every 15 minutes, and lists old packs the server no longer uses.
 - Checks for pack updates and for a new launcher version every time it starts ("Check for updates" does it again).
 - **PLAY** joins the chosen hub with Steam's own `steam://connect/<address>` link.
 - Imports `.gma` files you downloaded by hand (drop them on the window, or press "Import .gma...").

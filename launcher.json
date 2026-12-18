@@ -1,9 +1,9 @@
 {
- "version": "3.0.2",
- "url": "https://github.com/VastohLorde/dto-content/releases/download/installer/DTO-Launcher-3.0.2.exe",
- "sha256": "3a6f9c125d37dd40fdf354b1111aba44a780084ec61a0639ffb750371000b0c1",
- "size": 119808,
- "notes": "English / 中文 toggle.",
+ "version": "3.1.0",
+ "url": "https://github.com/VastohLorde/dto-content/releases/download/installer/DTO-Launcher-3.1.0.exe",
+ "sha256": "c46afdca2b6e09bfc81703d54d53cb28cf4732dedc1ac93e6200fba4be1c058c",
+ "size": 129024,
+ "notes": "Smarter pack checks: damaged installs, in-game downloads, packs already in other addons, Steam downloads in progress.",
  "page": "https://github.com/VastohLorde/dto-content/releases/tag/installer",
  "status_url": "http://57.128.191.109:8080/status.json",
  "servers": [
@@ -55,5 +55,5 @@
    "name_zh": "中文大厅（亚洲）"
   }
  ],
- "notes_zh": "新增中文 / English 切换。"
+ "notes_zh": "更智能的内容包检测：损坏的安装、游戏内下载、已在其他插件中的内容、Steam 正在下载的内容。"
 }

@@ -31,8 +31,8 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyProduct("DTO-Launcher")]
 [assembly: System.Reflection.AssemblyCompany("Distrust Online community")]
 [assembly: System.Reflection.AssemblyCopyright("MIT licence - https://github.com/VastohLorde/dto-content")]
-[assembly: System.Reflection.AssemblyVersion("3.0.2.0")]
-[assembly: System.Reflection.AssemblyFileVersion("3.0.2.0")]
+[assembly: System.Reflection.AssemblyVersion("3.1.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.1.0.0")]
 
 namespace DtoInstaller
 {
@@ -43,6 +43,9 @@ namespace DtoInstaller
         public double Order;
         public List<string> Chunks = new List<string>();
         public List<string> Mirrors = new List<string>();
+        public List<string> Probes = new List<string>();
+        public Dictionary<string, long> ProbeSizes = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+        public bool Orphan; // a dto_ folder of a pack the server no longer uses
     }
 
     static class Program
@@ -141,12 +144,20 @@ namespace DtoInstaller
             { "Not one of the server's packs (skipped):\n{0}", "不是服务器的内容包（已跳过）：\n{0}" }, { "Import .gma", "导入 .gma" },
             { "the download is damaged, try again", "下载的文件已损坏，请重试" },
             { "{0}/{1} players", "{0}/{1} 名玩家" }, { "offline", "离线" },
+            { "install {0}", "安装 {0} 个" }, { "update {0}", "更新 {0} 个" }, { "repair {0}", "修复 {0} 个" },
+            { "Game folder: {0}", "游戏文件夹：{0}" }, { "All {0} packs are installed and up to date.", "全部 {0} 个内容包都已安装且为最新。" },
+            { " and {0} more", " 等另外 {0} 个" }, { "{0} of {1} packs need attention: {2}.", "{1} 个内容包中有 {0} 个需要处理：{2}。" },
+            { "{0} still downloading in Steam.", "{0} 个正在由 Steam 下载。" }, { "{0} old pack(s) can be removed.", "{0} 个旧内容包可以删除。" },
+            { "Download {0} in total?", "共下载 {0}？" }, { "Checking...", "检查中..." },
+            { "Damaged (files missing)", "已损坏（缺少文件）" }, { "Workshop (Steam is still downloading)", "创意工坊（Steam 仍在下载）" },
+            { "Downloaded in game", "已在游戏内下载" }, { "Update available (in-game copy is old)", "有更新（游戏内下载的版本较旧）" },
+            { "Already there (another addon)", "已存在（其他插件中）" }, { "Not used by the server any more", "服务器已不再使用" },
         };
     }
 
     static class Core
     {
-        public static readonly Version Version = new Version(3, 0, 2);
+        public static readonly Version Version = new Version(3, 1, 0);
         public const string Repo = "https://github.com/VastohLorde/dto-content";
         public const string UA = "DTO-Launcher/3";
         static readonly string[] Bases = {
@@ -241,9 +252,13 @@ namespace DtoInstaller
 
         // Workshop items the CURRENT Steam account subscribed to and Steam has downloaded. The Workshop folder is shared by every
         // account on the PC, so a folder alone means nothing: appworkshop_4000.acf lists who subscribed to each item ("subscribedby").
-        public static HashSet<string> WorkshopIds()
+        public static HashSet<string> WorkshopIds() { HashSet<string> p; Dictionary<string, string> g; return WorkshopScan(out p, out g); }
+
+        // gmas: Workshop id -> its .gma (for the file index); pending: subscribed, but Steam has not downloaded it yet
+        public static HashSet<string> WorkshopScan(out HashSet<string> pending, out Dictionary<string, string> gmas)
         {
             var ids = new HashSet<string>();
+            pending = new HashSet<string>(); gmas = new Dictionary<string, string>();
             string me = SteamAccount().ToString();
             if (me == "0") return ids;
             foreach (var l in SteamLibraries())
@@ -260,7 +275,9 @@ namespace DtoInstaller
                         var sub = Regex.Match(m.Groups[2].Value, "\"subscribedby\"\\s+\"([^\"]*)\"");
                         if (!sub.Success || !sub.Groups[1].Value.Split(',').Contains(me)) continue;
                         var dir = Path.Combine(l, @"steamapps\workshop\content\4000", m.Groups[1].Value);
-                        if (Directory.Exists(dir) && Directory.GetFiles(dir, "*.gma").Length > 0) ids.Add(m.Groups[1].Value);
+                        var g = Directory.Exists(dir) ? Directory.GetFiles(dir, "*.gma").OrderByDescending(x => new FileInfo(x).Length).FirstOrDefault() : null;
+                        if (g != null) { ids.Add(m.Groups[1].Value); gmas[m.Groups[1].Value] = g; }
+                        else pending.Add(m.Groups[1].Value);
                     }
                 }
                 catch { }
@@ -300,6 +317,9 @@ namespace DtoInstaller
                         double o; pk.Order = double.TryParse(Str(p, "order"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out o) ? o : 100;
                         object c; if (p.TryGetValue("chunks", out c) && c is object[]) foreach (var h in (object[])c) pk.Chunks.Add(((string)h).ToLowerInvariant());
                         object m; if (p.TryGetValue("mirrors", out m) && m is object[]) foreach (var u in (object[])m) pk.Mirrors.Add((string)u);
+                        object pr; if (p.TryGetValue("probes", out pr) && pr is object[]) foreach (var u in (object[])pr) if (u is string) pk.Probes.Add((string)u);
+                        if (pk.Probes.Count == 0 && !string.IsNullOrEmpty(Str(p, "probe"))) pk.Probes.Add(Str(p, "probe"));
+                        object ps; if (p.TryGetValue("probe_sizes", out ps) && ps is Dictionary<string, object>) foreach (var kv in (Dictionary<string, object>)ps) pk.ProbeSizes[kv.Key] = Convert.ToInt64(kv.Value);
                         if (!string.IsNullOrEmpty(pk.Id) && !string.IsNullOrEmpty(pk.Url)) list.Add(pk);
                     }
                     return list.OrderBy(x => x.Order).ThenBy(x => x.Title).ToList();
@@ -682,6 +702,7 @@ namespace DtoInstaller
 
         public static void Extract(string gma, string outDir, Pack p, Action<long> progress, CancellationToken ct)
         {
+            int fileCount = 0; long fileBytes = 0;
             using (var f = new FileStream(gma, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 20))
             using (var r = new BinaryReader(f))
             {
@@ -716,12 +737,13 @@ namespace DtoInstaller
                     }
                     progress(done);
                 }
+                fileCount = names.Count; fileBytes = sizes.Sum();
             }
             var js = new JavaScriptSerializer();
             System.IO.File.WriteAllText(Path.Combine(outDir, "addon.json"),
                 js.Serialize(new Dictionary<string, object> { { "title", p.Title }, { "type", "servercontent" }, { "tags", new string[0] }, { "ignore", new string[0] } }));
             System.IO.File.WriteAllText(Path.Combine(outDir, Marker),
-                js.Serialize(new Dictionary<string, object> { { "id", p.Id }, { "ws", p.Ws }, { "sha256", p.Sha256 }, { "size", p.Size }, { "at", DateTime.UtcNow.ToString("s") } }));
+                js.Serialize(new Dictionary<string, object> { { "id", p.Id }, { "ws", p.Ws }, { "sha256", p.Sha256 }, { "size", p.Size }, { "files", fileCount }, { "bytes", fileBytes }, { "at", DateTime.UtcNow.ToString("s") } }));
         }
 
         public static void DeleteDir(string d)
@@ -735,6 +757,149 @@ namespace DtoInstaller
             }
         }
 
+        // ------------------------------------------------------------ smart scan
+        // A .gma's file list (path -> size), read from its header only. Cached by path + size + time.
+        static readonly Dictionary<string, Dictionary<string, long>> gmaIndex = new Dictionary<string, Dictionary<string, long>>();
+        public static Dictionary<string, long> GmaIndex(string gma)
+        {
+            var fi = new FileInfo(gma);
+            var key = gma + "|" + fi.Length + "|" + fi.LastWriteTimeUtc.Ticks;
+            lock (gmaIndex) { Dictionary<string, long> c; if (gmaIndex.TryGetValue(key, out c)) return c; }
+            var d = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                using (var f = new FileStream(gma, FileMode.Open, FileAccess.Read, FileShare.ReadWrite, 1 << 16))
+                using (var r = new BinaryReader(f))
+                {
+                    if (Encoding.ASCII.GetString(r.ReadBytes(4)) != "GMAD") return d;
+                    byte ver = r.ReadByte(); r.ReadBytes(16);
+                    if (ver > 1) while (CStr(r) != "") { }
+                    CStr(r); CStr(r); CStr(r); r.ReadInt32();
+                    while (r.ReadUInt32() != 0) { var n = CStr(r).Replace('\\', '/'); d[n] = r.ReadInt64(); r.ReadUInt32(); }
+                }
+            }
+            catch { }
+            lock (gmaIndex) gmaIndex[key] = d;
+            return d;
+        }
+
+        static Dictionary<string, object> ReadJson(string f)
+        {
+            try { return System.IO.File.Exists(f) ? (Dictionary<string, object>)new JavaScriptSerializer().DeserializeObject(System.IO.File.ReadAllText(f)) : null; } catch { return null; }
+        }
+
+        // Every source the game would load a pack from, checked for each pack, most trusted first:
+        //   1. our dto_<id> folder: right version (marker sha) AND every file still there (file count + total bytes);
+        //   2. the Workshop: subscribed by the logged-in account and downloaded (or still downloading);
+        //   3. the in-game download (!packs, garrysmod/data/st_packs): right version, file on disk;
+        //   4. the pack's unique files ("probes", same as the in-game check) inside another addon folder or a subscribed
+        //      Workshop item: the content is already there under another name;
+        //   5. a loose / imported .gma, which the game does not load.
+        // Also lists dto_ folders of packs the server no longer uses.
+        public static Dictionary<string, string> Scan(string gmod, List<Pack> packs, ICollection<string> imported, out List<Pack> orphans)
+        {
+            var st = new Dictionary<string, string>();
+            orphans = new List<Pack>();
+            HashSet<string> pending; Dictionary<string, string> wsGma;
+            var ws = WorkshopScan(out pending, out wsGma);
+            var addons = Path.Combine(gmod, "addons");
+            var folders = new List<string>();
+            try { folders = Directory.GetDirectories(addons).Where(d => !Path.GetFileName(d).StartsWith(".")).ToList(); } catch { }
+            var ingame = ReadJson(Path.Combine(gmod, @"data\st_packs\state.json"));
+            var known = new HashSet<string>(packs.Select(p => FolderPrefix + p.Id), StringComparer.OrdinalIgnoreCase);
+
+            foreach (var p in packs)
+            {
+                var dir = PackDir(gmod, p);
+                var mk = ReadJson(Path.Combine(dir, Marker));
+                if (mk != null)
+                {
+                    if ((Str(mk, "sha256") ?? "") != p.Sha256) { st[p.Id] = "Update available"; continue; }
+                    long files = Num(mk, "files"), bytes = Num(mk, "bytes");
+                    if (files > 0)
+                    {
+                        long n = 0, b = 0;
+                        try
+                        {
+                            foreach (var f in new DirectoryInfo(dir).EnumerateFiles("*", SearchOption.AllDirectories))
+                                if (f.Name != Marker && !(f.Name == "addon.json" && f.DirectoryName.TrimEnd('\\') == dir.TrimEnd('\\'))) { n++; b += f.Length; }
+                        }
+                        catch { }
+                        if (n < files || b < bytes) { st[p.Id] = "Damaged (files missing)"; continue; }
+                    }
+                    st[p.Id] = "Installed"; continue;
+                }
+                if (ws.Contains(p.Ws)) { st[p.Id] = "From Workshop"; continue; }
+                if (pending.Contains(p.Ws)) { st[p.Id] = "Workshop (Steam is still downloading)"; continue; }
+                object e;
+                if (ingame != null && ingame.TryGetValue(p.Id, out e) && e is Dictionary<string, object>)
+                {
+                    var sha = (Str((Dictionary<string, object>)e, "sha256") ?? "").ToLowerInvariant();
+                    var dat = Path.Combine(gmod, @"data\st_packs", p.Id + "_" + (sha.Length >= 8 ? sha.Substring(0, 8) : "") + ".dat");
+                    if (sha == p.Sha256 && (System.IO.File.Exists(dat) || System.IO.File.Exists(Path.Combine(gmod, @"data\st_packs", p.Id + ".dat")))) { st[p.Id] = "Downloaded in game"; continue; }
+                    if (sha != "" && sha != p.Sha256) { st[p.Id] = "Update available (in-game copy is old)"; continue; }
+                }
+                if (ProbesFound(p, folders, wsGma.Values)) { st[p.Id] = "Already there (another addon)"; continue; }
+                if (LooseInAddons(gmod, p)) { st[p.Id] = "Not loaded (loose .gma)"; continue; }
+                if (imported != null && imported.Contains(p.Id)) { st[p.Id] = "Not installed (imported .gma)"; continue; }
+                st[p.Id] = "Not installed";
+            }
+
+            foreach (var d in folders)
+            {
+                var name = Path.GetFileName(d);
+                if (!name.StartsWith(FolderPrefix, StringComparison.OrdinalIgnoreCase) || known.Contains(name)) continue;
+                var mk = ReadJson(Path.Combine(d, Marker));
+                if (mk == null) continue; // not ours
+                var aj = ReadJson(Path.Combine(d, "addon.json"));
+                long size = 0;
+                try { size = new DirectoryInfo(d).EnumerateFiles("*", SearchOption.AllDirectories).Sum(f => f.Length); } catch { }
+                var o = new Pack { Id = name.Substring(FolderPrefix.Length), Title = (aj != null ? Str(aj, "title") : null) ?? name, Size = size, Orphan = true };
+                orphans.Add(o);
+                st[o.Id] = "Not used by the server any more";
+            }
+            return st;
+        }
+
+        // Stricter than the in-game rule: every manifest probe_sizes file (files only THIS version has, picked by
+        // tools/content/probe_sizes.py) must be there with that exact size. The game's own probes are not used: their paths
+        // and sizes also match an older version of the same addon (old Pink UI). No probe_sizes: no probe check.
+        static bool ProbesFound(Pack p, List<string> folders, IEnumerable<string> wsGmas)
+        {
+            var mine = FolderPrefix + p.Id;
+            var idx = wsGmas.Select(GmaIndex).ToList();
+            Func<string, long> sizeOf = path =>
+            {
+                foreach (var d in folders)
+                {
+                    if (string.Equals(Path.GetFileName(d), mine, StringComparison.OrdinalIgnoreCase)) continue;
+                    var f = Path.Combine(d, path.Replace('/', '\\'));
+                    if (System.IO.File.Exists(f)) return new FileInfo(f).Length;
+                }
+                foreach (var i in idx) { long z; if (i.TryGetValue(path, out z)) return z; }
+                return -1;
+            };
+            // manifest probe_sizes: files whose exact (path, size) only THIS version has
+            if (p.ProbeSizes.Count == 0) return false;
+            foreach (var kv in p.ProbeSizes) if (sizeOf(kv.Key) != kv.Value) return false;
+            return true;
+        }
+
+        // the game reads data/st_packs/state.json for its own downloads; when our folder replaces one, drop that entry
+        // (the .dat itself is deleted by the game at its next start, P.Cleanup) so the game does not call it outdated
+        public static void ForgetInGameCopy(string gmod, Pack p)
+        {
+            try
+            {
+                var f = Path.Combine(gmod, @"data\st_packs\state.json");
+                var d = ReadJson(f);
+                if (d == null || !d.ContainsKey(p.Id)) return;
+                d.Remove(p.Id);
+                System.IO.File.WriteAllText(f, new JavaScriptSerializer().Serialize(d));
+            }
+            catch { }
+        }
+
         public static long FreeBytes(string path)
         {
             try { return new DriveInfo(Path.GetPathRoot(Path.GetFullPath(path))).AvailableFreeSpace; } catch { return long.MaxValue; }
@@ -745,7 +910,9 @@ namespace DtoInstaller
     {
         string gmod;
         List<Pack> packs = new List<Pack>();
-        HashSet<string> workshop = new HashSet<string>();
+        Dictionary<string, string> status = new Dictionary<string, string>();
+        List<Pack> orphans = new List<Pack>();
+        int scanGen;
         readonly ListView lv = new ListView();
         readonly Button bInstall = new Button(), bAll = new Button(), bRemove = new Button(), bRefresh = new Button(), bFolder = new Button(), bGame = new Button(), bCancel = new Button();
         readonly Button bPlay = new Button(), bImport = new Button(), bSelf = new Button(), bLang = new Button();
@@ -824,10 +991,15 @@ namespace DtoInstaller
             DragEventHandler drop = (s, e) => { var f = e.Data.GetData(DataFormats.FileDrop) as string[]; if (f != null) Import(f); };
             DragEnter += enter; DragDrop += drop; lv.DragEnter += enter; lv.DragDrop += drop;
 
-            bInstall.Click += (s, e) => Run(lv.SelectedItems.Cast<ListViewItem>().Select(i => (Pack)i.Tag).ToList());
+            bInstall.Click += (s, e) => Run(lv.SelectedItems.Cast<ListViewItem>().Select(i => (Pack)i.Tag).Where(p => !p.Orphan).ToList());
             bAll.Click += (s, e) => InstallAll();
             bRemove.Click += (s, e) => RemoveSelected();
             bRefresh.Click += (s, e) => { LoadList(); CheckLauncher(false); };
+            // the Workshop finishes a download, the game deletes a file, a new pack goes up on GitHub: noticed without a click
+            Activated += (s, e) => { if (!busy && Environment.TickCount - lastScan > 5000) { lastScan = Environment.TickCount; Rescan(); } };
+            var poll = new System.Windows.Forms.Timer { Interval = 15 * 60 * 1000 };
+            poll.Tick += (s, e) => { if (!busy) { LoadList(); CheckLauncher(false); } };
+            poll.Start();
             bFolder.Click += (s, e) => { if (gmod != null) Process.Start("explorer.exe", "\"" + Path.Combine(gmod, "addons") + "\""); };
             bGame.Click += (s, e) => PickGame();
             bCancel.Click += (s, e) => { if (cts != null) cts.Cancel(); Say(L.T("Stopping... (what is downloaded is kept, it continues next time)")); };
@@ -867,16 +1039,58 @@ namespace DtoInstaller
         void Say(string t) { if (InvokeRequired) { BeginInvoke(new Action(() => Say(t))); return; } msg.Text = t; }
         static string MB(long n) { return n >= 1L << 30 ? (n / (double)(1L << 30)).ToString("0.00") + " GB" : (n / (double)(1 << 20)).ToString("0.0") + " MB"; }
 
-        string Status(Pack p)
+        string Status(Pack p) { string st; return status.TryGetValue(p.Id, out st) ? st : "Checking..."; }
+        static bool Needs(string st) { return st.StartsWith("Not installed") || st.StartsWith("Update available") || st.StartsWith("Not loaded") || st.StartsWith("Damaged"); }
+        static bool Good(string st) { return st == "Installed" || st == "From Workshop" || st == "Downloaded in game" || st == "Already there (another addon)"; }
+
+        // what "Install / update" would do, e.g. "Install 2 + update 1"
+        string ActionText(IEnumerable<Pack> todo)
         {
-            var sha = Core.InstalledSha(gmod, p);
-            if (sha != null) return sha == p.Sha256 ? "Installed" : "Update available";
-            if (workshop.Contains(p.Ws)) return "From Workshop";
-            if (Core.LooseInAddons(gmod, p)) return "Not loaded (loose .gma)";
-            if (imported.ContainsKey(p.Id)) return "Not installed (imported .gma)";
-            return "Not installed";
+            int inst = 0, upd = 0, fix = 0;
+            foreach (var p in todo) { var st = Status(p); if (st.StartsWith("Update")) upd++; else if (st.StartsWith("Damaged")) fix++; else inst++; }
+            var parts = new List<string>();
+            if (inst > 0) parts.Add(string.Format(L.T("install {0}"), inst));
+            if (upd > 0) parts.Add(string.Format(L.T("update {0}"), upd));
+            if (fix > 0) parts.Add(string.Format(L.T("repair {0}"), fix));
+            var t = string.Join(" + ", parts);
+            return t.Length > 0 ? char.ToUpper(t[0]) + t.Substring(1) : t;
         }
-        static bool Needs(string st) { return st.StartsWith("Not installed") || st == "Update available" || st.StartsWith("Not loaded"); }
+
+        // re-checks every source on disk (fast, no download); runs after every install/remove, on focus and every 15 min
+        void Rescan()
+        {
+            if (gmod == null || packs.Count == 0) return;
+            int gen = ++scanGen;
+            var list = packs.ToList(); var imp = imported.Keys.ToList(); var g = gmod;
+            Task.Run(() =>
+            {
+                List<Pack> orph;
+                var st = Core.Scan(g, list, imp, out orph);
+                BeginInvoke(new Action(() =>
+                {
+                    if (gen != scanGen) return;
+                    status = st; orphans = orph; Fill(); Summary();
+                }));
+            });
+        }
+
+        void Summary()
+        {
+            var todo = packs.Where(p => Needs(Status(p))).ToList();
+            bAll.Text = todo.Count > 0 ? ActionText(todo) + "  (" + MB(todo.Sum(p => p.Size)) + ")" : L.T("Everything up to date");
+            if (busy) return;
+            var lines = new List<string> { string.Format(L.T("Game folder: {0}"), gmod) };
+            if (todo.Count == 0) lines.Add(string.Format(L.T("All {0} packs are installed and up to date."), packs.Count));
+            else
+            {
+                var names = string.Join(", ", todo.Take(4).Select(p => p.Title)) + (todo.Count > 4 ? string.Format(L.T(" and {0} more"), todo.Count - 4) : "");
+                lines.Add(string.Format(L.T("{0} of {1} packs need attention: {2}."), todo.Count, packs.Count, names));
+            }
+            var wait = packs.Count(p => Status(p).StartsWith("Workshop ("));
+            if (wait > 0) lines[lines.Count - 1] += " " + string.Format(L.T("{0} still downloading in Steam."), wait);
+            if (orphans.Count > 0) lines[lines.Count - 1] += " " + string.Format(L.T("{0} old pack(s) can be removed."), orphans.Count);
+            Say(string.Join("\n", lines));
+        }
 
         void LoadList()
         {
@@ -886,18 +1100,10 @@ namespace DtoInstaller
             {
                 string err;
                 var list = Core.FetchPacks(out err);
-                var ws = Core.WorkshopIds();
                 BeginInvoke(new Action(() =>
                 {
-                    workshop = ws;
                     if (list == null) { Say(string.Format(L.T("Could not load the pack list: {0}\nCheck your internet connection and press Refresh."), err)); return; }
-                    packs = list; Fill();
-                    int need = packs.Count(p => Needs(Status(p)));
-                    int upd = packs.Count(p => Status(p) == "Update available");
-                    bAll.Text = need > 0 ? string.Format(L.T("Install / update {0}"), need) : L.T("Everything up to date");
-                    Say(need == 0 ? string.Format(L.T("Game folder: {0}\n{1} packs: everything is installed and up to date."), gmod, packs.Count)
-                        : string.Format(L.T("Game folder: {0}\n{1} packs: {2} to install{3}, {4}."), gmod, packs.Count, need,
-                            upd > 0 ? string.Format(L.T(" ({0} updated)"), upd) : "", MB(packs.Where(p => Needs(Status(p))).Sum(p => p.Size))));
+                    packs = list; status.Clear(); Fill(); Rescan();
                 }));
             });
         }
@@ -906,14 +1112,14 @@ namespace DtoInstaller
         {
             var keep = new HashSet<string>(lv.SelectedItems.Cast<ListViewItem>().Select(i => ((Pack)i.Tag).Id));
             lv.BeginUpdate(); lv.Items.Clear();
-            foreach (var p in packs)
+            foreach (var p in packs.Concat(orphans))
             {
                 var st = Status(p);
                 var it = new ListViewItem(new[] { p.Title, MB(p.Size), L.T(st) }) { Tag = p, UseItemStyleForSubItems = false };
                 it.BackColor = Panel; it.ForeColor = Color.White;
                 it.SubItems[1].BackColor = Panel; it.SubItems[1].ForeColor = Color.Gainsboro;
                 it.SubItems[2].BackColor = Panel;
-                it.SubItems[2].ForeColor = st == "Installed" || st == "From Workshop" ? Color.FromArgb(120, 220, 140) : Needs(st) ? Pink : Color.Gainsboro;
+                it.SubItems[2].ForeColor = Good(st) ? Color.FromArgb(120, 220, 140) : Needs(st) ? Pink : st.StartsWith("Workshop (") ? Color.FromArgb(240, 200, 90) : Color.Gainsboro;
                 it.Selected = keep.Contains(p.Id);
                 lv.Items.Add(it);
             }
@@ -923,9 +1129,9 @@ namespace DtoInstaller
         void UpdateButtons()
         {
             bool ok = !busy && gmod != null;
-            bInstall.Enabled = ok && lv.SelectedItems.Count > 0;
-            bRemove.Enabled = ok && lv.SelectedItems.Cast<ListViewItem>().Any(i => Directory.Exists(Core.PackDir(gmod, (Pack)i.Tag)) || Core.LooseInAddons(gmod, (Pack)i.Tag));
-            bAll.Enabled = ok && packs.Count > 0; bRefresh.Enabled = !busy; bGame.Enabled = !busy; bFolder.Enabled = gmod != null;
+            bInstall.Enabled = ok && lv.SelectedItems.Cast<ListViewItem>().Any(i => !((Pack)i.Tag).Orphan);
+            bRemove.Enabled = ok && lv.SelectedItems.Cast<ListViewItem>().Any(i => Directory.Exists(Core.PackDir(gmod, (Pack)i.Tag)) || (!((Pack)i.Tag).Orphan && Core.LooseInAddons(gmod, (Pack)i.Tag)));
+            bAll.Enabled = ok && packs.Any(p => Needs(Status(p))); bRefresh.Enabled = !busy; bGame.Enabled = !busy; bFolder.Enabled = gmod != null;
             bImport.Enabled = ok; bPlay.Enabled = !busy; bSelf.Enabled = !busy;
             bCancel.Visible = busy;
         }
@@ -948,7 +1154,7 @@ namespace DtoInstaller
         {
             var todo = packs.Where(p => Needs(Status(p))).ToList();
             if (todo.Count == 0) { Say(L.T("Everything is installed and up to date (or comes from the Workshop).")); return; }
-            if (MessageBox.Show(this, string.Format(L.T("Download {0} pack(s), {1} in total?"), todo.Count, MB(todo.Sum(p => p.Size))), L.T("Install everything missing"), MessageBoxButtons.YesNo) == DialogResult.Yes) Run(todo);
+            if (MessageBox.Show(this, ActionText(todo) + ":\n" + string.Join("\n", todo.Take(12).Select(p => "  " + p.Title + "  (" + L.T(Status(p)) + ")")) + (todo.Count > 12 ? "\n  ..." : "") + "\n\n" + string.Format(L.T("Download {0} in total?"), MB(todo.Sum(p => p.Size))), L.T("Install everything missing"), MessageBoxButtons.YesNo) == DialogResult.Yes) Run(todo);
         }
 
         void RemoveSelected()
@@ -960,12 +1166,12 @@ namespace DtoInstaller
                 foreach (var p in sel)
                 {
                     Core.DeleteDir(Core.PackDir(gmod, p));
-                    foreach (var g in Core.LooseGmas(gmod, p).Take(2)) if (File.Exists(g)) File.Delete(g);
+                    if (!p.Orphan) foreach (var g in Core.LooseGmas(gmod, p).Take(2)) if (File.Exists(g)) File.Delete(g);
                 }
                 Say(string.Format(L.T("Removed {0} pack(s)."), sel.Count));
             }
             catch (Exception e) { Say(string.Format(L.T("Could not remove: {0}"), e.Message) + (GameRunning() ? L.T("\nClose Garry's Mod first.") : "")); }
-            Fill();
+            Rescan();
         }
 
         static bool GameRunning() { return Process.GetProcessesByName("gmod").Length + Process.GetProcessesByName("hl2").Length > 0; }
@@ -995,7 +1201,7 @@ namespace DtoInstaller
                 }
                 BeginInvoke(new Action(() =>
                 {
-                    busy = false; Fill(); bar.Value = 0; barAll.Value = 0;
+                    busy = false; Fill(); Rescan(); bar.Value = 0; barAll.Value = 0;
                     if (ct.IsCancellationRequested) Say(L.T("Stopped. Press Install again to continue where it stopped."));
                     else if (failed.Count > 0) Say(string.Format(L.T("Some packs failed:\n{0}"), string.Join("\n", failed.Take(3)) + (failed.Count > 3 ? "\n..." : "")));
                     else
@@ -1018,7 +1224,7 @@ namespace DtoInstaller
                 msg.Text = what + " " + label + "\n" + MB(done) + " / " + MB(size) + "   (" + L.T("all") + ": " + MB(all) + " / " + MB(total) + ")";
             }));
         }
-        int lastTick;
+        int lastTick, lastScan;
 
         static void OpenUrl(string u) { try { Process.Start(new ProcessStartInfo(u) { UseShellExecute = true }); } catch { } }
 
@@ -1151,6 +1357,7 @@ namespace DtoInstaller
                 // the loose copy in addons is never loaded by the game: remove it (a copy elsewhere is the user's, keep it)
                 if (string.Equals(Path.GetDirectoryName(Path.GetFullPath(src)).TrimEnd('\\'), Path.Combine(gmod, "addons").TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) File.Delete(src);
                 imported.Remove(p.Id);
+                Core.ForgetInGameCopy(gmod, p);
                 return;
             }
             var tmp = Path.Combine(Core.TempDir(gmod), p.Id + "_" + (p.Sha256.Length >= 8 ? p.Sha256.Substring(0, 8) : "x") + ".gma.part");
@@ -1170,6 +1377,7 @@ namespace DtoInstaller
             var old = Core.OldGma(gmod, p);
             if (File.Exists(old)) File.Delete(old);
             foreach (var x in new[] { old + ".part", old + ".dl" }) if (File.Exists(x)) File.Delete(x);
+            Core.ForgetInGameCopy(gmod, p);
         }
     }
 }
