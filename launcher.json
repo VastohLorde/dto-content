@@ -1,6 +1,6 @@
 {
  "version": "3.0.1",
- "url": "https://github.com/VastohLorde/dto-content/releases/download/installer/DTO-Launcher.exe",
+ "url": "https://github.com/VastohLorde/dto-content/releases/download/installer/DTO-Launcher-3.0.1.exe",
  "sha256": "63e068b0cfa17ed3b7e1d67d45bf9558d3eb17b49b83f4a15e2321aa4ecebbcc",
  "size": 114176,
  "notes": "Fixes downloads timing out on PCs with broken IPv6.",

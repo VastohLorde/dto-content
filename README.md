@@ -28,7 +28,8 @@ This is an unofficial community tool. It is not made by, affiliated with or endo
 
 ### Self update
 
-`launcher.json` holds the newest version, its download URL, sha256 and size, and the server list.
+`launcher.json` holds the newest version, its download URL (a versioned asset, `DTO-Launcher-<version>.exe`, so a cached
+old `launcher.json` never points at a newer file), sha256 and size, and the server list.
 A newer version is downloaded, checked against the sha256, and swapped in (the old exe becomes `DTO-Launcher.exe.old`
 and is deleted at the next start).
 
