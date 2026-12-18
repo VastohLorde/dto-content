@@ -31,8 +31,8 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyProduct("DTO-Launcher")]
 [assembly: System.Reflection.AssemblyCompany("Distrust Online community")]
 [assembly: System.Reflection.AssemblyCopyright("MIT licence - https://github.com/VastohLorde/dto-content")]
-[assembly: System.Reflection.AssemblyVersion("3.0.1.0")]
-[assembly: System.Reflection.AssemblyFileVersion("3.0.1.0")]
+[assembly: System.Reflection.AssemblyVersion("3.0.2.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.0.2.0")]
 
 namespace DtoInstaller
 {
@@ -59,7 +59,15 @@ namespace DtoInstaller
         }
     }
 
-    class ServerEntry { public string Id, Name, Addr, Count; public override string ToString() { return Count == null ? Name : Name + "   (" + Count + ")"; } }
+    class ServerEntry
+    {
+        public string Id, Name, NameZh, Addr, Count;
+        public override string ToString()
+        {
+            var n = L.Zh && !string.IsNullOrEmpty(NameZh) ? NameZh : Name;
+            return Count == null ? n : n + "   (" + Count + ")";
+        }
+    }
 
     class LauncherInfo
     {
@@ -69,9 +77,76 @@ namespace DtoInstaller
         public List<ServerEntry> Servers = new List<ServerEntry>();
     }
 
+    // 12-18 owner: English / 中文 toggle. Strings are written in English in the code; T() swaps in the Chinese text.
+    // Status strings stay English inside (they are compared), only the shown text is translated.
+    static class L
+    {
+        public static bool Zh;
+        public static string T(string en) { string z; return Zh && ZH.TryGetValue(en, out z) ? z : en; }
+        static readonly Dictionary<string, string> ZH = new Dictionary<string, string>
+        {
+            { "Distrust Online launcher", "Distrust Online 启动器" },
+            { "PLAY", "开始游戏" },
+            { "Content packs: downloaded into Garry's Mod so you do not need the Steam Workshop. Packs you already get from the Workshop are skipped.\nDownloaded a .gma by hand? Drop it on this window (or press \"Import .gma...\"): a loose .gma in addons is not loaded by the game.",
+              "内容包：直接下载到 Garry's Mod，无需 Steam 创意工坊。已通过创意工坊订阅的内容包会自动跳过。\n手动下载了 .gma 文件？把它拖到这个窗口（或点击“导入 .gma...”）：直接放进 addons 文件夹的 .gma 游戏不会加载。" },
+            { "Pack", "内容包" }, { "Size", "大小" }, { "Status", "状态" },
+            { "Install / update all", "全部安装 / 更新" }, { "Install selected", "安装所选" }, { "Remove selected", "删除所选" },
+            { "Import .gma...", "导入 .gma..." }, { "Check for updates", "检查更新" }, { "Open addons folder", "打开 addons 文件夹" },
+            { "Game folder...", "游戏文件夹..." }, { "Stop", "停止" },
+            { "Unofficial community launcher, not affiliated with Facepunch Studios or Valve. Starts the game through Steam, only writes to garrysmod\\addons. Source (MIT):",
+              "非官方社区启动器，与 Facepunch Studios 和 Valve 无关。通过 Steam 启动游戏，只写入 garrysmod\\addons。源代码（MIT）：" },
+            { "Stopping... (what is downloaded is kept, it continues next time)", "正在停止...（已下载的部分会保留，下次继续）" },
+            { "A download is running. Stop it and close? It continues next time.", "正在下载。要停止并关闭吗？下次会继续下载。" },
+            { "Close", "关闭" },
+            { "Garry's Mod was not found automatically.\nPick its \"garrysmod\" folder now?\n(...\\steamapps\\common\\GarrysMod\\garrysmod)", "没有自动找到 Garry's Mod。\n现在手动选择它的 \"garrysmod\" 文件夹吗？\n(...\\steamapps\\common\\GarrysMod\\garrysmod)" },
+            { "Find Garry's Mod", "查找 Garry's Mod" },
+            { "Installed", "已安装" }, { "Update available", "有更新" }, { "From Workshop", "来自创意工坊" },
+            { "Not loaded (loose .gma)", "未加载（散装 .gma）" }, { "Not installed (imported .gma)", "未安装（已导入 .gma）" }, { "Not installed", "未安装" },
+            { "Garry's Mod was not found. Press \"Game folder...\" and pick the garrysmod folder (...\\steamapps\\common\\GarrysMod\\garrysmod).", "没有找到 Garry's Mod。请点击“游戏文件夹...”并选择 garrysmod 文件夹 (...\\steamapps\\common\\GarrysMod\\garrysmod)。" },
+            { "Loading the pack list ...", "正在加载内容包列表..." },
+            { "Could not load the pack list: {0}\nCheck your internet connection and press Refresh.", "无法加载内容包列表：{0}\n请检查网络连接，然后点击“检查更新”。" },
+            { "Install / update {0}", "安装 / 更新 {0} 个" }, { "Everything up to date", "全部已是最新" },
+            { "Game folder: {0}\n{1} packs: everything is installed and up to date.", "游戏文件夹：{0}\n共 {1} 个内容包：全部已安装且为最新。" },
+            { "Game folder: {0}\n{1} packs: {2} to install{3}, {4}.", "游戏文件夹：{0}\n共 {1} 个内容包：需要安装 {2} 个{3}，共 {4}。" },
+            { " ({0} updated)", "（其中 {0} 个有更新）" },
+            { "Pick the \"garrysmod\" folder (...\\steamapps\\common\\GarrysMod\\garrysmod)", "选择 \"garrysmod\" 文件夹 (...\\steamapps\\common\\GarrysMod\\garrysmod)" },
+            { "That is not the garrysmod folder.", "这不是 garrysmod 文件夹。" },
+            { "Everything is installed and up to date (or comes from the Workshop).", "全部已安装且为最新（或来自创意工坊）。" },
+            { "Download {0} pack(s), {1} in total?", "下载 {0} 个内容包，共 {1}？" }, { "Install everything missing", "安装全部缺少的内容" },
+            { "Remove {0} pack(s) from Garry's Mod?", "从 Garry's Mod 删除 {0} 个内容包？" }, { "Remove", "删除" },
+            { "Removed {0} pack(s).", "已删除 {0} 个内容包。" }, { "Could not remove: {0}", "无法删除：{0}" }, { "\nClose Garry's Mod first.", "\n请先关闭 Garry's Mod。" },
+            { "Garry's Mod is running. New packs load the next time it starts, and updating a pack it has open can fail.\nContinue anyway?", "Garry's Mod 正在运行。新内容包会在下次启动时加载，更新正在使用的内容包可能会失败。\n仍然继续吗？" },
+            { "Garry's Mod is running", "Garry's Mod 正在运行" },
+            { "Not enough free disk space: each pack needs about twice its size while it installs ({0} free needed).", "磁盘空间不足：安装时每个内容包大约需要两倍大小的空间（需要 {0} 可用空间）。" },
+            { "Downloading", "正在下载" }, { "Checking", "正在校验" }, { "Unpacking", "正在解压" },
+            { "no permission to write to the game folder (run the launcher as administrator)", "没有写入游戏文件夹的权限（请以管理员身份运行启动器）" },
+            { "Stopped. Press Install again to continue where it stopped.", "已停止。再次点击安装即可从中断处继续。" },
+            { "Some packs failed:\n{0}", "部分内容包失败：\n{0}" },
+            { "Done.", "完成。" }, { " Press PLAY (restart Garry's Mod first if it is open).", " 点击“开始游戏”（如果 Garry's Mod 已打开，请先重启）。" },
+            { "all", "全部" },
+            { "Launcher {0} is available (you have {1}){2}  -  click to update", "启动器 {0} 已发布（你的版本 {1}）{2}  -  点击更新" },
+            { "A new version of the launcher is available ({0}).\n{1}\n\nUpdate now?", "启动器有新版本（{0}）。\n{1}\n\n现在更新吗？" },
+            { "Launcher update", "启动器更新" },
+            { "no permission to replace the launcher here (move it out of Program Files, or download it again)", "没有权限替换此处的启动器（请把它移出 Program Files，或重新下载）" },
+            { "the downloaded launcher is damaged", "下载的启动器已损坏" },
+            { "Launcher update failed: {0}", "启动器更新失败：{0}" },
+            { "The launcher could not update itself:\n{0}\n\nOpen the download page?", "启动器无法自动更新：\n{0}\n\n打开下载页面吗？" },
+            { "The server list could not be loaded yet. Press \"Check for updates\" and try again.", "服务器列表还没有加载。请点击“检查更新”后再试。" },
+            { "Garry's Mod is already running: Steam asks it to join {0}.", "Garry's Mod 已在运行：Steam 会让它加入 {0}。" },
+            { "Starting Garry's Mod through Steam and joining {0} ...", "正在通过 Steam 启动 Garry's Mod 并加入 {0}..." },
+            { "{0} content pack(s) are missing or out of date ({1}).\nWithout them some things show as errors or missing textures.\n\nYes = install them first, then play\nNo = play now",
+              "有 {0} 个内容包缺失或需要更新（{1}）。\n缺少它们时，部分内容会显示为错误或缺失材质。\n\n是 = 先安装再开始游戏\n否 = 直接开始游戏" },
+            { "Play", "开始游戏" },
+            { "Garry's Mod addon (*.gma)|*.gma", "Garry's Mod 插件 (*.gma)|*.gma" }, { "Pick the .gma files you downloaded", "选择你下载的 .gma 文件" },
+            { "Not one of the server's packs (skipped):\n{0}", "不是服务器的内容包（已跳过）：\n{0}" }, { "Import .gma", "导入 .gma" },
+            { "the download is damaged, try again", "下载的文件已损坏，请重试" },
+            { "{0}/{1} players", "{0}/{1} 名玩家" }, { "offline", "离线" },
+        };
+    }
+
     static class Core
     {
-        public static readonly Version Version = new Version(3, 0, 1);
+        public static readonly Version Version = new Version(3, 0, 2);
         public const string Repo = "https://github.com/VastohLorde/dto-content";
         public const string UA = "DTO-Launcher/3";
         static readonly string[] Bases = {
@@ -285,13 +360,13 @@ namespace DtoInstaller
                     var info = new LauncherInfo
                     {
                         Url = Str(d, "url"), Sha256 = (Str(d, "sha256") ?? "").ToLowerInvariant(), Size = Num(d, "size"),
-                        Notes = Str(d, "notes"), StatusUrl = Str(d, "status_url"), Page = Str(d, "page") ?? Repo + "/releases/tag/installer",
+                        Notes = L.Zh && !string.IsNullOrEmpty(Str(d, "notes_zh")) ? Str(d, "notes_zh") : Str(d, "notes"), StatusUrl = Str(d, "status_url"), Page = Str(d, "page") ?? Repo + "/releases/tag/installer",
                     };
                     Version v; info.Version = Version.TryParse(Str(d, "version") ?? "", out v) ? v : new Version(0, 0);
                     object sv;
                     if (d.TryGetValue("servers", out sv) && sv is object[])
                         foreach (Dictionary<string, object> e in (object[])sv)
-                            if (!string.IsNullOrEmpty(Str(e, "addr"))) info.Servers.Add(new ServerEntry { Id = Str(e, "id"), Name = Str(e, "name") ?? Str(e, "addr"), Addr = Str(e, "addr") });
+                            if (!string.IsNullOrEmpty(Str(e, "addr"))) info.Servers.Add(new ServerEntry { Id = Str(e, "id"), Name = Str(e, "name") ?? Str(e, "addr"), NameZh = Str(e, "name_zh"), Addr = Str(e, "addr") });
                     return info;
                 }
                 catch { }
@@ -311,7 +386,7 @@ namespace DtoInstaller
                 {
                     var e = kv.Value as Dictionary<string, object>;
                     if (e == null) continue;
-                    o[kv.Key] = Str(e, "online") == "True" ? Str(e, "players") + "/" + Str(e, "max") + " players" : "offline";
+                    o[kv.Key] = Str(e, "online") == "True" ? string.Format(L.T("{0}/{1} players"), Str(e, "players"), Str(e, "max")) : L.T("offline");
                 }
             }
             catch { }
@@ -327,7 +402,7 @@ namespace DtoInstaller
             var p = new Pack { Id = "launcher", Url = info.Url, Size = info.Size, Sha256 = info.Sha256 };
             if (System.IO.File.Exists(fresh)) System.IO.File.Delete(fresh);
             Download(p, fresh, progress, ct);
-            if (string.IsNullOrEmpty(info.Sha256) || FileSha(fresh, n => { }) != info.Sha256) { System.IO.File.Delete(fresh); throw new Exception("the downloaded launcher is damaged"); }
+            if (string.IsNullOrEmpty(info.Sha256) || FileSha(fresh, n => { }) != info.Sha256) { System.IO.File.Delete(fresh); throw new Exception(L.T("the downloaded launcher is damaged")); }
             var old = exe + ".old";
             if (System.IO.File.Exists(old)) System.IO.File.Delete(old);
             System.IO.File.Move(exe, old);
@@ -673,7 +748,7 @@ namespace DtoInstaller
         HashSet<string> workshop = new HashSet<string>();
         readonly ListView lv = new ListView();
         readonly Button bInstall = new Button(), bAll = new Button(), bRemove = new Button(), bRefresh = new Button(), bFolder = new Button(), bGame = new Button(), bCancel = new Button();
-        readonly Button bPlay = new Button(), bImport = new Button(), bSelf = new Button();
+        readonly Button bPlay = new Button(), bImport = new Button(), bSelf = new Button(), bLang = new Button();
         readonly ComboBox cbServer = new ComboBox();
         readonly LinkLabel foot = new LinkLabel();
         LauncherInfo info;
@@ -687,40 +762,44 @@ namespace DtoInstaller
 
         public MainForm()
         {
-            Text = "Distrust Online launcher " + Core.Version.ToString(3);
+            Text = L.T("Distrust Online launcher") + " " + Core.Version.ToString(3);
             ClientSize = new Size(900, 640); MinimumSize = new Size(760, 540);
             StartPosition = FormStartPosition.CenterScreen;
             Font = new Font("Segoe UI", 9.5f); BackColor = Bg; ForeColor = Color.White;
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
             // play bar: server picker + Play (joins through Steam)
-            cbServer.SetBounds(14, 14, 520, 30); cbServer.DropDownStyle = ComboBoxStyle.DropDownList; cbServer.FlatStyle = FlatStyle.Flat;
+            cbServer.SetBounds(14, 14, 430, 30); cbServer.DropDownStyle = ComboBoxStyle.DropDownList; cbServer.FlatStyle = FlatStyle.Flat;
             cbServer.BackColor = Panel; cbServer.ForeColor = Color.White; cbServer.Font = new Font("Segoe UI", 11f);
             cbServer.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             Controls.Add(cbServer);
-            bPlay.Text = "PLAY"; bPlay.SetBounds(546, 10, 340, 40); bPlay.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            bLang.SetBounds(452, 10, 86, 40); bLang.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            bLang.FlatStyle = FlatStyle.Flat; bLang.FlatAppearance.BorderColor = Pink; bLang.BackColor = Panel; bLang.ForeColor = Color.White;
+            bLang.Font = new Font("Microsoft YaHei UI", 10f);
+            bLang.Click += (s, e) => { L.Zh = !L.Zh; SaveSetting("lang", L.Zh ? "zh" : "en"); ApplyTexts(); Fill(); LoadList(); CheckLauncher(false); };
+            Controls.Add(bLang);
+            bPlay.SetBounds(546, 10, 340, 40); bPlay.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             bPlay.FlatStyle = FlatStyle.Flat; bPlay.FlatAppearance.BorderColor = Pink; bPlay.BackColor = Pink; bPlay.ForeColor = Color.Black;
-            bPlay.Font = new Font("Segoe UI", 12f, FontStyle.Bold);
+            bPlay.Font = new Font("Microsoft YaHei UI", 12f, FontStyle.Bold);
             Controls.Add(bPlay);
             bSelf.SetBounds(14, 58, 872, 30); bSelf.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             bSelf.FlatStyle = FlatStyle.Flat; bSelf.FlatAppearance.BorderColor = Pink; bSelf.BackColor = Panel; bSelf.ForeColor = Pink; bSelf.Visible = false;
             Controls.Add(bSelf);
 
-            head.Text = "Content packs: downloaded into Garry's Mod so you do not need the Steam Workshop. Packs you already get from the Workshop are skipped.\nDownloaded a .gma by hand? Drop it on this window (or press \"Import .gma...\"): a loose .gma in addons is not loaded by the game.";
             head.SetBounds(14, 96, 872, 40); head.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             Controls.Add(head);
 
             lv.SetBounds(14, 140, 700, 396); lv.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             lv.View = View.Details; lv.FullRowSelect = true; lv.MultiSelect = true; lv.CheckBoxes = false; lv.HideSelection = false;
             lv.BackColor = Panel; lv.ForeColor = Color.White; lv.BorderStyle = BorderStyle.None;
-            lv.Columns.Add("Pack", 380); lv.Columns.Add("Size", 90, HorizontalAlignment.Right); lv.Columns.Add("Status", 200);
+            lv.Columns.Add("", 380); lv.Columns.Add("", 90, HorizontalAlignment.Right); lv.Columns.Add("", 200);
             lv.SelectedIndexChanged += (s, e) => UpdateButtons();
             Controls.Add(lv);
 
             int y = 140;
-            foreach (var t in new[] { Tuple.Create(bAll, "Install / update all"), Tuple.Create(bInstall, "Install selected"), Tuple.Create(bRemove, "Remove selected"), Tuple.Create(bImport, "Import .gma..."), Tuple.Create(bRefresh, "Check for updates"), Tuple.Create(bFolder, "Open addons folder"), Tuple.Create(bGame, "Game folder..."), Tuple.Create(bCancel, "Stop") })
+            foreach (var t in sideButtons)
             {
-                var b = t.Item1; b.Text = t.Item2; b.SetBounds(726, y, 160, 36); b.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+                var b = t.Item1; b.SetBounds(726, y, 160, 36); b.Anchor = AnchorStyles.Top | AnchorStyles.Right;
                 b.FlatStyle = FlatStyle.Flat; b.FlatAppearance.BorderColor = Pink; b.BackColor = Panel; b.ForeColor = Color.White;
                 Controls.Add(b); y += t.Item1 == bAll ? 54 : 44;
             }
@@ -730,11 +809,12 @@ namespace DtoInstaller
             bar.SetBounds(14, 544, 872, 14); bar.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right; Controls.Add(bar);
             barAll.SetBounds(14, 562, 872, 8); barAll.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right; Controls.Add(barAll);
             msg.SetBounds(14, 574, 872, 40); msg.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right; Controls.Add(msg);
-            foot.Text = "Unofficial community launcher, not affiliated with Facepunch Studios or Valve. It starts the game through Steam and only writes to garrysmod\\addons. Open source (MIT): " + Core.Repo;
-            foot.LinkArea = new LinkArea(foot.Text.Length - Core.Repo.Length, Core.Repo.Length);
             foot.LinkColor = Pink; foot.ActiveLinkColor = Color.White; foot.ForeColor = Color.Gray; foot.Font = new Font("Segoe UI", 8f);
             foot.SetBounds(14, 616, 872, 18); foot.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right; Controls.Add(foot);
             foot.LinkClicked += (s, e) => OpenUrl(Core.Repo);
+            var lang = LoadSetting("lang");
+            L.Zh = lang != null ? lang == "zh" : System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("zh", StringComparison.OrdinalIgnoreCase);
+            ApplyTexts();
 
             bPlay.Click += (s, e) => Play();
             bImport.Click += (s, e) => PickImport();
@@ -750,16 +830,35 @@ namespace DtoInstaller
             bRefresh.Click += (s, e) => { LoadList(); CheckLauncher(false); };
             bFolder.Click += (s, e) => { if (gmod != null) Process.Start("explorer.exe", "\"" + Path.Combine(gmod, "addons") + "\""); };
             bGame.Click += (s, e) => PickGame();
-            bCancel.Click += (s, e) => { if (cts != null) cts.Cancel(); Say("Stopping... (what is downloaded is kept, it continues next time)"); };
-            FormClosing += (s, e) => { if (busy && MessageBox.Show(this, "A download is running. Stop it and close? It continues next time.", "Close", MessageBoxButtons.YesNo) != DialogResult.Yes) e.Cancel = true; else if (cts != null) cts.Cancel(); };
+            bCancel.Click += (s, e) => { if (cts != null) cts.Cancel(); Say(L.T("Stopping... (what is downloaded is kept, it continues next time)")); };
+            FormClosing += (s, e) => { if (busy && MessageBox.Show(this, L.T("A download is running. Stop it and close? It continues next time."), L.T("Close"), MessageBoxButtons.YesNo) != DialogResult.Yes) e.Cancel = true; else if (cts != null) cts.Cancel(); };
             Shown += (s, e) =>
             {
                 Core.CleanOldExe();
                 gmod = LoadSavedGame() ?? Core.FindGmod();
                 LoadList();
                 CheckLauncher(true);
-                if (gmod == null && MessageBox.Show(this, "Garry's Mod was not found automatically.\nPick its \"garrysmod\" folder now?\n(...\\steamapps\\common\\GarrysMod\\garrysmod)", "Find Garry's Mod", MessageBoxButtons.YesNo) == DialogResult.Yes) PickGame();
+                if (gmod == null && MessageBox.Show(this, L.T("Garry's Mod was not found automatically.\nPick its \"garrysmod\" folder now?\n(...\\steamapps\\common\\GarrysMod\\garrysmod)"), L.T("Find Garry's Mod"), MessageBoxButtons.YesNo) == DialogResult.Yes) PickGame();
             };
+        }
+
+        Tuple<Button, string>[] sideButtons { get { return new[] { Tuple.Create(bAll, "Install / update all"), Tuple.Create(bInstall, "Install selected"), Tuple.Create(bRemove, "Remove selected"), Tuple.Create(bImport, "Import .gma..."), Tuple.Create(bRefresh, "Check for updates"), Tuple.Create(bFolder, "Open addons folder"), Tuple.Create(bGame, "Game folder..."), Tuple.Create(bCancel, "Stop") }; } }
+
+        void ApplyTexts()
+        {
+            var f = L.Zh ? "Microsoft YaHei UI" : "Segoe UI";
+            Font = new Font(f, 9.5f);
+            Text = L.T("Distrust Online launcher") + " " + Core.Version.ToString(3);
+            bLang.Text = L.Zh ? "English" : "中文";
+            bPlay.Text = L.T("PLAY");
+            head.Text = L.T("Content packs: downloaded into Garry's Mod so you do not need the Steam Workshop. Packs you already get from the Workshop are skipped.\nDownloaded a .gma by hand? Drop it on this window (or press \"Import .gma...\"): a loose .gma in addons is not loaded by the game.");
+            lv.Columns[0].Text = L.T("Pack"); lv.Columns[1].Text = L.T("Size"); lv.Columns[2].Text = L.T("Status");
+            foreach (var t in sideButtons) t.Item1.Text = L.T(t.Item2);
+            var ft = L.T("Unofficial community launcher, not affiliated with Facepunch Studios or Valve. Starts the game through Steam, only writes to garrysmod\\addons. Source (MIT):") + " GitHub";
+            foot.Text = ft; foot.LinkArea = new LinkArea(ft.Length - 6, 6);
+            foot.Font = new Font(f, 8f);
+            var sel = cbServer.SelectedIndex; var items = cbServer.Items.Cast<object>().ToArray();
+            cbServer.Items.Clear(); cbServer.Items.AddRange(items); cbServer.SelectedIndex = sel;
         }
 
         static string CfgPath { get { var d = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DTO-Installer"); Directory.CreateDirectory(d); return Path.Combine(d, "game.txt"); } }
@@ -781,8 +880,8 @@ namespace DtoInstaller
 
         void LoadList()
         {
-            if (gmod == null) { Say("Garry's Mod was not found. Press \"Game folder...\" and pick the garrysmod folder (...\\steamapps\\common\\GarrysMod\\garrysmod)."); UpdateButtons(); return; }
-            Say("Loading the pack list ...");
+            if (gmod == null) { Say(L.T("Garry's Mod was not found. Press \"Game folder...\" and pick the garrysmod folder (...\\steamapps\\common\\GarrysMod\\garrysmod).")); UpdateButtons(); return; }
+            Say(L.T("Loading the pack list ..."));
             Task.Run(() =>
             {
                 string err;
@@ -791,13 +890,14 @@ namespace DtoInstaller
                 BeginInvoke(new Action(() =>
                 {
                     workshop = ws;
-                    if (list == null) { Say("Could not load the pack list: " + err + "\nCheck your internet connection and press Refresh."); return; }
+                    if (list == null) { Say(string.Format(L.T("Could not load the pack list: {0}\nCheck your internet connection and press Refresh."), err)); return; }
                     packs = list; Fill();
                     int need = packs.Count(p => Needs(Status(p)));
                     int upd = packs.Count(p => Status(p) == "Update available");
-                    bAll.Text = need > 0 ? "Install / update " + need : "Everything up to date";
-                    Say("Game folder: " + gmod + "\n" + packs.Count + " packs: " + (need == 0 ? "everything is installed and up to date." :
-                        need + " to install" + (upd > 0 ? " (" + upd + " updated)" : "") + ", " + MB(packs.Where(p => Needs(Status(p))).Sum(p => p.Size)) + "."));
+                    bAll.Text = need > 0 ? string.Format(L.T("Install / update {0}"), need) : L.T("Everything up to date");
+                    Say(need == 0 ? string.Format(L.T("Game folder: {0}\n{1} packs: everything is installed and up to date."), gmod, packs.Count)
+                        : string.Format(L.T("Game folder: {0}\n{1} packs: {2} to install{3}, {4}."), gmod, packs.Count, need,
+                            upd > 0 ? string.Format(L.T(" ({0} updated)"), upd) : "", MB(packs.Where(p => Needs(Status(p))).Sum(p => p.Size))));
                 }));
             });
         }
@@ -809,7 +909,7 @@ namespace DtoInstaller
             foreach (var p in packs)
             {
                 var st = Status(p);
-                var it = new ListViewItem(new[] { p.Title, MB(p.Size), st }) { Tag = p, UseItemStyleForSubItems = false };
+                var it = new ListViewItem(new[] { p.Title, MB(p.Size), L.T(st) }) { Tag = p, UseItemStyleForSubItems = false };
                 it.BackColor = Panel; it.ForeColor = Color.White;
                 it.SubItems[1].BackColor = Panel; it.SubItems[1].ForeColor = Color.Gainsboro;
                 it.SubItems[2].BackColor = Panel;
@@ -832,12 +932,12 @@ namespace DtoInstaller
 
         void PickGame()
         {
-            using (var d = new FolderBrowserDialog { Description = "Pick the \"garrysmod\" folder (...\\steamapps\\common\\GarrysMod\\garrysmod)" })
+            using (var d = new FolderBrowserDialog { Description = L.T("Pick the \"garrysmod\" folder (...\\steamapps\\common\\GarrysMod\\garrysmod)") })
             {
                 if (d.ShowDialog(this) != DialogResult.OK) return;
                 var g = d.SelectedPath;
                 if (Directory.Exists(Path.Combine(g, "garrysmod"))) g = Path.Combine(g, "garrysmod");
-                if (!File.Exists(Path.Combine(g, "..", "hl2.exe")) && !Directory.Exists(Path.Combine(g, "addons"))) { MessageBox.Show(this, "That is not the garrysmod folder."); return; }
+                if (!File.Exists(Path.Combine(g, "..", "hl2.exe")) && !Directory.Exists(Path.Combine(g, "addons"))) { MessageBox.Show(this, L.T("That is not the garrysmod folder.")); return; }
                 Directory.CreateDirectory(Path.Combine(g, "addons"));
                 gmod = g; try { File.WriteAllText(CfgPath, g); } catch { }
                 LoadList();
@@ -847,14 +947,14 @@ namespace DtoInstaller
         void InstallAll()
         {
             var todo = packs.Where(p => Needs(Status(p))).ToList();
-            if (todo.Count == 0) { Say("Everything is installed and up to date (or comes from the Workshop)."); return; }
-            if (MessageBox.Show(this, "Download " + todo.Count + " pack(s), " + MB(todo.Sum(p => p.Size)) + " in total?", "Install everything missing", MessageBoxButtons.YesNo) == DialogResult.Yes) Run(todo);
+            if (todo.Count == 0) { Say(L.T("Everything is installed and up to date (or comes from the Workshop).")); return; }
+            if (MessageBox.Show(this, string.Format(L.T("Download {0} pack(s), {1} in total?"), todo.Count, MB(todo.Sum(p => p.Size))), L.T("Install everything missing"), MessageBoxButtons.YesNo) == DialogResult.Yes) Run(todo);
         }
 
         void RemoveSelected()
         {
             var sel = lv.SelectedItems.Cast<ListViewItem>().Select(i => (Pack)i.Tag).ToList();
-            if (MessageBox.Show(this, "Remove " + sel.Count + " pack(s) from Garry's Mod?", "Remove", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            if (MessageBox.Show(this, string.Format(L.T("Remove {0} pack(s) from Garry's Mod?"), sel.Count), L.T("Remove"), MessageBoxButtons.YesNo) != DialogResult.Yes) return;
             try
             {
                 foreach (var p in sel)
@@ -862,9 +962,9 @@ namespace DtoInstaller
                     Core.DeleteDir(Core.PackDir(gmod, p));
                     foreach (var g in Core.LooseGmas(gmod, p).Take(2)) if (File.Exists(g)) File.Delete(g);
                 }
-                Say("Removed " + sel.Count + " pack(s).");
+                Say(string.Format(L.T("Removed {0} pack(s)."), sel.Count));
             }
-            catch (Exception e) { Say("Could not remove: " + e.Message + (GameRunning() ? "\nClose Garry's Mod first." : "")); }
+            catch (Exception e) { Say(string.Format(L.T("Could not remove: {0}"), e.Message) + (GameRunning() ? L.T("\nClose Garry's Mod first.") : "")); }
             Fill();
         }
 
@@ -873,9 +973,9 @@ namespace DtoInstaller
         void Run(List<Pack> list, Action then = null)
         {
             if (list.Count == 0) { if (then != null) then(); return; }
-            if (GameRunning() && MessageBox.Show(this, "Garry's Mod is running. New packs load the next time it starts, and updating a pack it has open can fail.\nContinue anyway?", "Garry's Mod is running", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            if (GameRunning() && MessageBox.Show(this, L.T("Garry's Mod is running. New packs load the next time it starts, and updating a pack it has open can fail.\nContinue anyway?"), L.T("Garry's Mod is running"), MessageBoxButtons.YesNo) != DialogResult.Yes) return;
             long need = list.Max(p => p.Size) * 2 + (256L << 20);
-            if (Core.FreeBytes(gmod) < need) { MessageBox.Show(this, "Not enough free disk space: each pack needs about twice its size while it installs (" + MB(need) + " free needed)."); return; }
+            if (Core.FreeBytes(gmod) < need) { MessageBox.Show(this, string.Format(L.T("Not enough free disk space: each pack needs about twice its size while it installs ({0} free needed)."), MB(need))); return; }
             busy = true; cts = new CancellationTokenSource(); UpdateButtons();
             var ct = cts.Token;
             long total = list.Sum(p => p.Size), before = 0;
@@ -887,20 +987,20 @@ namespace DtoInstaller
                     var p = list[k];
                     string label = "(" + (k + 1) + "/" + list.Count + ") " + p.Title;
                     long b0 = before;
-                    try { InstallOne(p, label, n => Progress(label, "Downloading", n, p.Size, b0 + n, total), ct); }
+                    try { InstallOne(p, label, n => Progress(label, L.T("Downloading"), n, p.Size, b0 + n, total), ct); }
                     catch (OperationCanceledException) { break; }
-                    catch (UnauthorizedAccessException) { failed.Add(p.Title + ": no permission to write to the game folder (run the installer as administrator)"); }
+                    catch (UnauthorizedAccessException) { failed.Add(p.Title + ": " + L.T("no permission to write to the game folder (run the launcher as administrator)")); }
                     catch (Exception e) { failed.Add(p.Title + ": " + e.Message); }
                     before += p.Size;
                 }
                 BeginInvoke(new Action(() =>
                 {
                     busy = false; Fill(); bar.Value = 0; barAll.Value = 0;
-                    if (ct.IsCancellationRequested) Say("Stopped. Press Install again to continue where it stopped.");
-                    else if (failed.Count > 0) Say("Some packs failed:\n" + string.Join("\n", failed.Take(3)) + (failed.Count > 3 ? "\n..." : ""));
+                    if (ct.IsCancellationRequested) Say(L.T("Stopped. Press Install again to continue where it stopped."));
+                    else if (failed.Count > 0) Say(string.Format(L.T("Some packs failed:\n{0}"), string.Join("\n", failed.Take(3)) + (failed.Count > 3 ? "\n..." : "")));
                     else
                     {
-                        Say("Done." + (then == null ? " Press PLAY (restart Garry's Mod first if it is open)." : ""));
+                        Say(L.T("Done.") + (then == null ? L.T(" Press PLAY (restart Garry's Mod first if it is open).") : ""));
                         if (then != null) then();
                     }
                 }));
@@ -915,7 +1015,7 @@ namespace DtoInstaller
             {
                 bar.Value = size > 0 ? (int)Math.Min(100, done * 100 / size) : 0;
                 barAll.Value = total > 0 ? (int)Math.Min(100, all * 100 / total) : 0;
-                msg.Text = what + " " + label + "\n" + MB(done) + " / " + MB(size) + "   (all: " + MB(all) + " / " + MB(total) + ")";
+                msg.Text = what + " " + label + "\n" + MB(done) + " / " + MB(size) + "   (" + L.T("all") + ": " + MB(all) + " / " + MB(total) + ")";
             }));
         }
         int lastTick;
@@ -945,9 +1045,9 @@ namespace DtoInstaller
                     cbServer.SelectedItem = i.Servers.FirstOrDefault(x => x.Addr == want) ?? i.Servers.FirstOrDefault();
                     if (i.Version > Core.Version && !string.IsNullOrEmpty(i.Url))
                     {
-                        bSelf.Text = "Launcher " + i.Version.ToString(3) + " is available (you have " + Core.Version.ToString(3) + ")" + (string.IsNullOrEmpty(i.Notes) ? "" : ": " + i.Notes) + "  -  click to update";
+                        bSelf.Text = string.Format(L.T("Launcher {0} is available (you have {1}){2}  -  click to update"), i.Version.ToString(3), Core.Version.ToString(3), string.IsNullOrEmpty(i.Notes) ? "" : ": " + i.Notes);
                         bSelf.Visible = true;
-                        if (startup && !busy && MessageBox.Show(this, "A new version of the launcher is available (" + i.Version.ToString(3) + ").\n" + (i.Notes ?? "") + "\n\nUpdate now?", "Launcher update", MessageBoxButtons.YesNo) == DialogResult.Yes) UpdateSelf();
+                        if (startup && !busy && MessageBox.Show(this, string.Format(L.T("A new version of the launcher is available ({0}).\n{1}\n\nUpdate now?"), i.Version.ToString(3), i.Notes ?? ""), L.T("Launcher update"), MessageBoxButtons.YesNo) == DialogResult.Yes) UpdateSelf();
                     }
                     else bSelf.Visible = false;
                 }));
@@ -962,16 +1062,16 @@ namespace DtoInstaller
             Task.Run(() =>
             {
                 string err = null;
-                try { Core.SelfUpdate(info, n => Progress("launcher " + info.Version.ToString(3), "Downloading", n, info.Size, n, info.Size), ct); }
-                catch (UnauthorizedAccessException) { err = "no permission to replace the launcher here (move it out of Program Files, or download it again)"; }
+                try { Core.SelfUpdate(info, n => Progress("launcher " + info.Version.ToString(3), L.T("Downloading"), n, info.Size, n, info.Size), ct); }
+                catch (UnauthorizedAccessException) { err = L.T("no permission to replace the launcher here (move it out of Program Files, or download it again)"); }
                 catch (Exception e) { err = e.Message; }
                 BeginInvoke(new Action(() =>
                 {
                     busy = false; UpdateButtons(); bar.Value = 0; barAll.Value = 0;
                     if (err != null)
                     {
-                        Say("Launcher update failed: " + err);
-                        if (MessageBox.Show(this, "The launcher could not update itself:\n" + err + "\n\nOpen the download page?", "Launcher update", MessageBoxButtons.YesNo) == DialogResult.Yes) OpenUrl(info.Page);
+                        Say(string.Format(L.T("Launcher update failed: {0}"), err));
+                        if (MessageBox.Show(this, string.Format(L.T("The launcher could not update itself:\n{0}\n\nOpen the download page?"), err), L.T("Launcher update"), MessageBoxButtons.YesNo) == DialogResult.Yes) OpenUrl(info.Page);
                         return;
                     }
                     try { Process.Start(new ProcessStartInfo(Application.ExecutablePath) { UseShellExecute = false }); } catch { }
@@ -989,17 +1089,17 @@ namespace DtoInstaller
         void Play()
         {
             var sv = cbServer.SelectedItem as ServerEntry;
-            if (sv == null) { Say("The server list could not be loaded yet. Press \"Check for updates\" and try again."); CheckLauncher(false); return; }
+            if (sv == null) { Say(L.T("The server list could not be loaded yet. Press \"Check for updates\" and try again.")); CheckLauncher(false); return; }
             SaveSetting("server", sv.Addr);
             Action go = () =>
             {
-                if (GameRunning()) Say("Garry's Mod is already running: Steam asks it to join " + sv.Name + ".");
-                else Say("Starting Garry's Mod through Steam and joining " + sv.Name + " ...");
+                if (GameRunning()) Say(string.Format(L.T("Garry's Mod is already running: Steam asks it to join {0}."), sv));
+                else Say(string.Format(L.T("Starting Garry's Mod through Steam and joining {0} ..."), sv));
                 OpenUrl("steam://connect/" + sv.Addr);
             };
             var todo = gmod == null ? new List<Pack>() : packs.Where(p => Needs(Status(p))).ToList();
             if (todo.Count == 0) { go(); return; }
-            var r = MessageBox.Show(this, todo.Count + " content pack(s) are missing or out of date (" + MB(todo.Sum(p => p.Size)) + ").\nWithout them some things show as errors or missing textures.\n\nYes = install them first, then play\nNo = play now", "Play", MessageBoxButtons.YesNoCancel);
+            var r = MessageBox.Show(this, string.Format(L.T("{0} content pack(s) are missing or out of date ({1}).\nWithout them some things show as errors or missing textures.\n\nYes = install them first, then play\nNo = play now"), todo.Count, MB(todo.Sum(p => p.Size))), L.T("Play"), MessageBoxButtons.YesNoCancel);
             if (r == DialogResult.Yes) Run(todo, go);
             else if (r == DialogResult.No) go();
         }
@@ -1007,7 +1107,7 @@ namespace DtoInstaller
         // ------------------------------------------------------------ manual .gma files
         void PickImport()
         {
-            using (var d = new OpenFileDialog { Filter = "Garry's Mod addon (*.gma)|*.gma", Multiselect = true, Title = "Pick the .gma files you downloaded" })
+            using (var d = new OpenFileDialog { Filter = L.T("Garry's Mod addon (*.gma)|*.gma"), Multiselect = true, Title = L.T("Pick the .gma files you downloaded") })
                 if (d.ShowDialog(this) == DialogResult.OK) Import(d.FileNames);
         }
 
@@ -1025,7 +1125,7 @@ namespace DtoInstaller
                 imported[p.Id] = f;
                 if (!list.Contains(p)) list.Add(p);
             }
-            if (unknown.Count > 0) MessageBox.Show(this, "Not one of the server's packs (skipped):\n" + string.Join("\n", unknown.Take(8)), "Import .gma");
+            if (unknown.Count > 0) MessageBox.Show(this, string.Format(L.T("Not one of the server's packs (skipped):\n{0}"), string.Join("\n", unknown.Take(8))), L.T("Import .gma"));
             if (list.Count == 0) return;
             // a file that turns out not to match the manifest is not used: that pack is downloaded instead
             Run(list);
@@ -1039,13 +1139,13 @@ namespace DtoInstaller
             string imp; if (imported.TryGetValue(p.Id, out imp)) cands.Add(imp);
             cands.AddRange(Core.LooseGmas(gmod, p));
             foreach (var c in cands.Distinct(StringComparer.OrdinalIgnoreCase))
-                if (Core.GmaMatches(c, p, n => Progress(label, "Checking " + Path.GetFileName(c), n, p.Size, 0, 0))) { src = c; break; }
+                if (Core.GmaMatches(c, p, n => Progress(label, L.T("Checking") + " " + Path.GetFileName(c), n, p.Size, 0, 0))) { src = c; break; }
             if (src != null)
             {
                 var d0 = Core.PackDir(gmod, p);
                 var f0 = d0 + ".new";
                 Core.DeleteDir(f0);
-                Core.Extract(src, f0, p, n => Progress(label, "Unpacking", n, p.Size, 0, 0), ct);
+                Core.Extract(src, f0, p, n => Progress(label, L.T("Unpacking"), n, p.Size, 0, 0), ct);
                 Core.DeleteDir(d0);
                 Directory.Move(f0, d0);
                 // the loose copy in addons is never loaded by the game: remove it (a copy elsewhere is the user's, keep it)
@@ -1057,13 +1157,13 @@ namespace DtoInstaller
             Core.Download(p, tmp, dl, ct);
             if (p.Chunks.Count == 0 && !string.IsNullOrEmpty(p.Sha256))
             {
-                var h = Core.FileSha(tmp, n => Progress(label, "Checking", n, p.Size, 0, 0));
-                if (h != p.Sha256) { File.Delete(tmp); throw new Exception("the download is damaged, try again"); }
+                var h = Core.FileSha(tmp, n => Progress(label, L.T("Checking"), n, p.Size, 0, 0));
+                if (h != p.Sha256) { File.Delete(tmp); throw new Exception(L.T("the download is damaged, try again")); }
             }
             var dir = Core.PackDir(gmod, p);
             var fresh = dir + ".new";
             Core.DeleteDir(fresh);
-            Core.Extract(tmp, fresh, p, n => Progress(label, "Unpacking", n, p.Size, 0, 0), ct);
+            Core.Extract(tmp, fresh, p, n => Progress(label, L.T("Unpacking"), n, p.Size, 0, 0), ct);
             Core.DeleteDir(dir);
             Directory.Move(fresh, dir);
             File.Delete(tmp);

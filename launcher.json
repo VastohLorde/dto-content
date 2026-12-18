@@ -1,50 +1,59 @@
 {
- "version": "3.0.1",
- "url": "https://github.com/VastohLorde/dto-content/releases/download/installer/DTO-Launcher-3.0.1.exe",
- "sha256": "63e068b0cfa17ed3b7e1d67d45bf9558d3eb17b49b83f4a15e2321aa4ecebbcc",
- "size": 114176,
- "notes": "Fixes downloads timing out on PCs with broken IPv6.",
+ "version": "3.0.2",
+ "url": "https://github.com/VastohLorde/dto-content/releases/download/installer/DTO-Launcher-3.0.2.exe",
+ "sha256": "3a6f9c125d37dd40fdf354b1111aba44a780084ec61a0639ffb750371000b0c1",
+ "size": 119808,
+ "notes": "English / 中文 toggle.",
  "page": "https://github.com/VastohLorde/dto-content/releases/tag/installer",
  "status_url": "http://57.128.191.109:8080/status.json",
  "servers": [
   {
    "id": "hub",
    "name": "Hub 1 (EU)",
-   "addr": "51.77.152.23:27015"
+   "addr": "51.77.152.23:27015",
+   "name_zh": "大厅 1（欧洲）"
   },
   {
    "id": "hub2",
    "name": "Hub 2 (EU)",
-   "addr": "51.77.152.23:27016"
+   "addr": "51.77.152.23:27016",
+   "name_zh": "大厅 2（欧洲）"
   },
   {
    "id": "hub3",
    "name": "Hub 3 (EU)",
-   "addr": "51.77.152.23:27017"
+   "addr": "51.77.152.23:27017",
+   "name_zh": "大厅 3（欧洲）"
   },
   {
    "id": "hub4",
    "name": "Hub 4 (EU)",
-   "addr": "51.77.152.23:27018"
+   "addr": "51.77.152.23:27018",
+   "name_zh": "大厅 4（欧洲）"
   },
   {
    "id": "hub5",
    "name": "Hub 5 (EU)",
-   "addr": "51.77.152.23:27019"
+   "addr": "51.77.152.23:27019",
+   "name_zh": "大厅 5（欧洲）"
   },
   {
    "id": "hub6",
    "name": "Hub 6 (EU)",
-   "addr": "51.77.152.23:27040"
+   "addr": "51.77.152.23:27040",
+   "name_zh": "大厅 6（欧洲）"
   },
   {
    "id": "hub7",
    "name": "Hub 7 (EU)",
-   "addr": "51.77.152.23:27041"
+   "addr": "51.77.152.23:27041",
+   "name_zh": "大厅 7（欧洲）"
   },
   {
    "name": "中文大厅 Hub (Asia)",
-   "addr": "139.99.96.143:27015"
+   "addr": "139.99.96.143:27015",
+   "name_zh": "中文大厅（亚洲）"
   }
- ]
+ ],
+ "notes_zh": "新增中文 / English 切换。"
 }

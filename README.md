@@ -11,6 +11,7 @@ Download **DTO-Launcher.exe** from the [`installer` release](https://github.com/
 - Checks for pack updates and for a new launcher version every time it starts ("Check for updates" does it again).
 - **PLAY** joins the chosen hub with Steam's own `steam://connect/<address>` link.
 - Imports `.gma` files you downloaded by hand (drop them on the window, or press "Import .gma...").
+- English / 中文 toggle (top bar; Chinese by default on a Chinese Windows).
 
 The exe is not code-signed, so Windows may say "Windows protected your PC": click **More info -> Run anyway**.
 You can also build it yourself from `launcher/` (see below).
