@@ -1,10 +1,10 @@
 {
- "generated": 1797502945,
+ "generated": 1797596583,
  "packs": [
   {
    "id": "3839282455",
    "title": "Modern Notifications",
-   "file": "3839282455.gma",
+   "file": "Modern-Notifications_3839282455.gma",
    "size": 5974,
    "mtime": 1795374100,
    "sha256": "831f35bab734835c0f4259c344b7948777c0b84feffe78a28f1d3fe01c8e47e9",
@@ -13,7 +13,7 @@
    "order": 1,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839282455.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Modern-Notifications_3839282455.gma",
    "probes": [
     "materials/notifications/cleanup.png",
     "materials/notifications/generic.png",
@@ -29,7 +29,7 @@
   {
    "id": "3839282875",
    "title": "DanganronpaRp Content 2",
-   "file": "3839282875.gma",
+   "file": "DanganronpaRp-Content-2_3839282875.gma",
    "size": 179021,
    "mtime": 1795706941,
    "sha256": "7495559ed63bc713e1b1d6f3c0714b7279c1fd7e5bead7281f8ada158af4299b",
@@ -38,7 +38,7 @@
    "order": 2,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839282875.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/DanganronpaRp-Content-2_3839282875.gma",
    "probes": [
     "materials/vgui/entities/weapon_tg_fists.vtf",
     "models/weapons/c_arms_animations.mdl",
@@ -53,7 +53,7 @@
   {
    "id": "3839282928",
    "title": "Media Player",
-   "file": "3839282928.gma",
+   "file": "Media-Player_3839282928.gma",
    "size": 1485341,
    "mtime": 1795706942,
    "sha256": "c37f102d7e848b658fdd441cb0ef49a74a3165419fe0256fb71ac9036574fe8e",
@@ -62,7 +62,7 @@
    "order": 3,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839282928.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Media-Player_3839282928.gma",
    "probes": [
     "lua/mediaplayer/config/server.lua",
     "lua/mediaplayer/services/googledrive/shared.lua",
@@ -78,7 +78,7 @@
   {
    "id": "3839282978",
    "title": "Media Player Redux",
-   "file": "3839282978.gma",
+   "file": "Media-Player-Redux_3839282978.gma",
    "size": 1862232,
    "mtime": 1795374085,
    "sha256": "9e48db9d2719f6543f4f0e2b635ba46a8f7948e0b89bfe1acbdc0377846d58c3",
@@ -87,7 +87,7 @@
    "order": 4,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839282978.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Media-Player-Redux_3839282978.gma",
    "probes": [
     "materials/mediaplayer/static.vtf",
     "lua/mediaplayer/i18n/lang/nl.lua",
@@ -103,7 +103,7 @@
   {
    "id": "3839283040",
    "title": "L4D medkit & pills vial replacement",
-   "file": "3839283040.gma",
+   "file": "L4D-medkit-pills-vial-replacement_3839283040.gma",
    "size": 3143085,
    "mtime": 1795706944,
    "sha256": "5874c61e72691ca34715d8e38086380b2026a06a27548c3cc0490ccfbdf09045",
@@ -112,7 +112,7 @@
    "order": 5,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839283040.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/L4D-medkit-pills-vial-replacement_3839283040.gma",
    "probes": [
     "materials/models/w_models/eq_medkit/w_eq_medkit.vtf",
     "materials/models/w_models/eq_medkit/w_eq_medkit_nrm.vtf",
@@ -128,7 +128,7 @@
   {
    "id": "3857619823",
    "title": "Pink UI",
-   "file": "3857619823.gma",
+   "file": "Pink-UI_3857619823.gma",
    "size": 608558084,
    "mtime": 1797500630,
    "sha256": "e9957e7d8a27057d54e4e027a6db6a7ae2c6e1611ffd453e1e3892f459ee6b24",
@@ -137,7 +137,7 @@
    "order": 5,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3857619823.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Pink-UI_3857619823.gma",
    "ws": "3857619823",
    "chunk": 33554432,
    "chunks": [
@@ -171,7 +171,7 @@
   {
    "id": "3839283085",
    "title": "[wOS] Animation Extension Base",
-   "file": "3839283085.gma",
+   "file": "wOS-Animation-Extension-Base_3839283085.gma",
    "size": 24543035,
    "mtime": 1795706947,
    "sha256": "224ac9714772e82e661e5f39ec526e673870fa15629658888bc4a3a5663aeb46",
@@ -180,7 +180,7 @@
    "order": 6,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839283085.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/wOS-Animation-Extension-Base_3839283085.gma",
    "probes": [
     "materials/wos/anim_extension/emblem.png",
     "lua/weapons/weapon_base/sh_anim.lua",
@@ -196,7 +196,7 @@
   {
    "id": "3839283149",
    "title": "TFA Base",
-   "file": "3839283149.gma",
+   "file": "TFA-Base_3839283149.gma",
    "size": 43406496,
    "mtime": 1795374095,
    "sha256": "b2135973316b0f05b911e215614588ab5bb6bece27fb590ada19997ff4b22413",
@@ -205,7 +205,7 @@
    "order": 7,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839283149.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/TFA-Base_3839283149.gma",
    "probes": [
     "materials/trails/smoke.vtf",
     "lua/effects/tfa_tracer_cryo/init.lua",
@@ -222,7 +222,7 @@
   {
    "id": "3839283227",
    "title": "Distrust Online - Props",
-   "file": "3839283227.gma",
+   "file": "Distrust-Online-Props_3839283227.gma",
    "size": 66579800,
    "mtime": 1796506281,
    "sha256": "257a4ff02c637d8d8587e1dc680f2e61765a5cff3cd1152f8c81f9291db50073",
@@ -231,7 +231,7 @@
    "order": 8,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839283227.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Props_3839283227.gma",
    "probes": [
     "materials/dro/models/furniture/mono_monitor_01/mono_monitor_01.vtf",
     "materials/dro/models/props/monocoin/monocoin_silver_basecolor.vtf",
@@ -248,7 +248,7 @@
   {
    "id": "3839283381",
    "title": "Cooking Mod",
-   "file": "3839283381.gma",
+   "file": "Cooking-Mod_3839283381.gma",
    "size": 88331949,
    "mtime": 1795374136,
    "sha256": "1afee68294905f39bbd64c72ef50d95ce70225cb8475cc82e8079b82d7fdc181",
@@ -257,7 +257,7 @@
    "order": 9,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839283381.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Cooking-Mod_3839283381.gma",
    "probes": [
     "materials/cooking_mod/cm_cooking_book/cover.vtf",
     "materials/models/house furniture/fer.vmt",
@@ -275,7 +275,7 @@
   {
    "id": "3839283529",
    "title": "Custom Taunt",
-   "file": "3839283529.gma",
+   "file": "Custom-Taunt_3839283529.gma",
    "size": 93594847,
    "mtime": 1795373832,
    "sha256": "3deb7f78586f5ed12784d79f547be9df65bc9384536cee11d1a1b66cd1b0aa06",
@@ -284,7 +284,7 @@
    "order": 10,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839283529.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Custom-Taunt_3839283529.gma",
    "probes": [
     "models/player/custom_taunt/fortnite1.mdl",
     "models/player/custom_taunt/fulldance2.mdl",
@@ -302,7 +302,7 @@
   {
    "id": "3839283678",
    "title": "content",
-   "file": "3839283678.gma",
+   "file": "content_3839283678.gma",
    "size": 96399612,
    "mtime": 1795374393,
    "sha256": "a1a77ccc840f6b12589561b69d0176def4b0ed6a7b9bf0aeac585210a3fde361",
@@ -311,7 +311,7 @@
    "order": 11,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839283678.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/content_3839283678.gma",
    "probes": [
     "lua/autorun/nmrihparticools.lua",
     "lua/entities/tfa_nmrih_lighter_thrown/init.lua",
@@ -329,7 +329,7 @@
   {
    "id": "3839283814",
    "title": "Distrust Online - Sounds",
-   "file": "3839283814.gma",
+   "file": "Distrust-Online-Sounds_3839283814.gma",
    "size": 112408950,
    "mtime": 1796067794,
    "sha256": "1bdb56aeaff54486e354fadc7d9de17e641ae0102f07cafeda8cf95f80cddd8a",
@@ -338,7 +338,7 @@
    "order": 12,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839283814.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Sounds_3839283814.gma",
    "probes": [
     "sound/actions/push/push1.wav",
     "sound/dro/other/dro_sounds_ui_rightnotification.ogg",
@@ -357,7 +357,7 @@
   {
    "id": "3839283990",
    "title": "Distrust Online - Player Animations",
-   "file": "3839283990.gma",
+   "file": "Distrust-Online-Player-Animations_3839283990.gma",
    "size": 109848851,
    "mtime": 1795374102,
    "sha256": "57942c07c962001072ef20004bd7bbcf6a1468f578ca8a353a6515364972b657",
@@ -366,7 +366,7 @@
    "order": 13,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839283990.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Player-Animations_3839283990.gma",
    "probes": [
     "materials/dro/models/weapons/banner/banner_diffuse.vtf",
     "sound/dro/taunts/dro_dance_banana_loop.mp3",
@@ -385,7 +385,7 @@
   {
    "id": "3839284227",
    "title": "[TFA] No More Room in Hell Melee SWEPS",
-   "file": "3839284227.gma",
+   "file": "TFA-No-More-Room-in-Hell-Melee-SWEPS_3839284227.gma",
    "size": 110916263,
    "mtime": 1795374377,
    "sha256": "c9e016369b26d578cad752fdb80f0b3cd5c04887d70c59bd829ba29f0e184d17",
@@ -394,7 +394,7 @@
    "order": 14,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839284227.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/TFA-No-More-Room-in-Hell-Melee-SWEPS_3839284227.gma",
    "probes": [
     "lua/tfa/external/tfa_nmrih_hooks.lua",
     "lua/weapons/tfa_nmrih_bcd/shared.lua",
@@ -413,7 +413,7 @@
   {
    "id": "3839284415",
    "title": "Distrust Online - PlayerModels DLC",
-   "file": "3839284415.gma",
+   "file": "Distrust-Online-PlayerModels-DLC_3839284415.gma",
    "size": 147813398,
    "mtime": 1795374600,
    "sha256": "f4be6e11fe6802ad193d45e5308e1d50d5bf6dca933a2de34cab6adc719a72a5",
@@ -422,7 +422,7 @@
    "order": 15,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839284415.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-PlayerModels-DLC_3839284415.gma",
    "probes": [
     "materials/models/danganronpa_nk/musclekuma/body.vtf",
     "materials/models/kaesar/danganronpa/theservant/skin_d.vtf",
@@ -442,7 +442,7 @@
   {
    "id": "3839284555",
    "title": "Placeable Particle Effects",
-   "file": "3839284555.gma",
+   "file": "Placeable-Particle-Effects_3839284555.gma",
    "size": 158452064,
    "mtime": 1795374128,
    "sha256": "4480ab43f2b33001ded2d56f0a069431eda59ae494e337ffd90c7872bc7cce3b",
@@ -451,7 +451,7 @@
    "order": 16,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839284555.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Placeable-Particle-Effects_3839284555.gma",
    "probes": [
     "materials/effects/beam001.vtf",
     "materials/particle/tinyfiresprites/tinyfiresprites.vtf",
@@ -471,7 +471,7 @@
   {
    "id": "3839284729",
    "title": "Smallotown Remake",
-   "file": "3839284729.gma",
+   "file": "Smallotown-Remake_3839284729.gma",
    "size": 166800370,
    "mtime": 1795706950,
    "sha256": "37d52f61766e25a679c99ef646547184e0ac472ef7004759ac0d1a03f45e86df",
@@ -480,7 +480,7 @@
    "order": 17,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839284729.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Smallotown-Remake_3839284729.gma",
    "probes": [
     "maps/mu_smallotown_v2_13.bsp",
     "materials/models/props/de_nuke/truck_nuke_ref.vtf",
@@ -500,7 +500,7 @@
   {
    "id": "3839284987",
    "title": "Distrust Online - Misc",
-   "file": "3839284987.gma",
+   "file": "Distrust-Online-Misc_3839284987.gma",
    "size": 199694577,
    "mtime": 1795374589,
    "sha256": "8155ca3b13ca39c880a7761d976d272dd7b09cedad37f3542625a11fc9817a3d",
@@ -509,7 +509,7 @@
    "order": 18,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839284987.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Misc_3839284987.gma",
    "probes": [
     "materials/conquest/aim_friendly.vtf",
     "materials/decals/flesh/blood1_subrect.vmt",
@@ -530,7 +530,7 @@
   {
    "id": "3839285233",
    "title": "Distrust Online - Weapons",
-   "file": "3839285233.gma",
+   "file": "Distrust-Online-Weapons_3839285233.gma",
    "size": 398039994,
    "mtime": 1795374148,
    "sha256": "ca60dda9cc0310a5a69c8703fd3bcc0b67cfd7bb94385133cffb9fd315b61418",
@@ -539,7 +539,7 @@
    "order": 19,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839285233.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Weapons_3839285233.gma",
    "probes": [
     "materials/effects/flashlight/flashlight001_improved_fix.vtf",
     "materials/vgui/entities/tfa_nmrih_mac10.vtf",
@@ -566,7 +566,7 @@
   {
    "id": "3839285703",
    "title": "gm_hopespeak",
-   "file": "3839285703.gma",
+   "file": "gm-hopespeak_3839285703.gma",
    "size": 583175745,
    "mtime": 1795706963,
    "sha256": "4901e341b183b7c67fc649e9c0fee3d347f2ec60659b73b49bee240144db5b6f",
@@ -575,7 +575,7 @@
    "order": 20,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839285703.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/gm-hopespeak_3839285703.gma",
    "probes": [
     "maps/gm_hopespeak.bsp",
     "materials/hptextures/floor4/flr4_wall_1_act.vtf",
@@ -608,7 +608,7 @@
   {
    "id": "3839286687",
    "title": "Distrust Online - Skins Models",
-   "file": "3839286687.gma",
+   "file": "Distrust-Online-Skins-Models_3839286687.gma",
    "size": 776216316,
    "mtime": 1796932928,
    "sha256": "ff4bbaf6d804d299d8e04144646791d30f8378af8a4106639423cce7f134f85d",
@@ -617,7 +617,7 @@
    "order": 21,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839286687.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Skins-Models_3839286687.gma",
    "chunk": 33554432,
    "chunks": [
     "d37316627a1ee6ea0f39fb20f47659df9eef07d7af4719fae87aaa79d96bbb3d",
@@ -656,7 +656,7 @@
   {
    "id": "3839287212",
    "title": "rp_danganronpa_nwo_v1",
-   "file": "3839287212.gma",
+   "file": "rp-danganronpa-nwo-v1_3839287212.gma",
    "size": 652419900,
    "mtime": 1795707324,
    "sha256": "59001fe6fead1df104baa5e4bc7139c121d306eb9a3da50e33855a66df81883d",
@@ -665,7 +665,7 @@
    "order": 22,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839287212.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/rp-danganronpa-nwo-v1_3839287212.gma",
    "probes": [
     "maps/rp_danganronpa_nwo_v1.bsp",
     "materials/metal/black_floor_tile_001c_height-ssbump.vtf",
@@ -700,7 +700,7 @@
   {
    "id": "3839287728",
    "title": "Distrust Online - Sprites 4",
-   "file": "3839287728.gma",
+   "file": "Distrust-Online-Sprites-4_3839287728.gma",
    "size": 1017154786,
    "mtime": 1796607846,
    "sha256": "928b47ce7d8d20c27cea7e955cfe274e0b14152d49892b490a8d8e65f946e470",
@@ -709,7 +709,7 @@
    "order": 23,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839287728.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Sprites-4_3839287728.gma",
    "probes": [
     "materials/dro/sprites/characters/dr_a/tsurugi_kinjo/ct_argue_1.vtf",
     "materials/dro/sprites/characters/dr_ae/nagisa shingetsu/ct_sprite_8.vtf",
@@ -755,7 +755,7 @@
   {
    "id": "3839288139",
    "title": "Distrust Online - PlayerModels",
-   "file": "3839288139.gma",
+   "file": "Distrust-Online-PlayerModels_3839288139.gma",
    "size": 1081601244,
    "mtime": 1796669038,
    "sha256": "f8093cadcca8a98a9842d53ef7aa7e127c04378a9c35f207bed7d2ed075b9433",
@@ -764,7 +764,7 @@
    "order": 24,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839288139.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-PlayerModels_3839288139.gma",
    "probes": [
     "materials/dro/models/player/characters1/char1/body1.vtf",
     "materials/dro/models/player/characters4/char5/head_d.vtf",
@@ -812,7 +812,7 @@
   {
    "id": "3839290700",
    "title": "Environment 3 @ Roleplay",
-   "file": "3839290700.gma",
+   "file": "Environment-3-Roleplay_3839290700.gma",
    "size": 983347204,
    "mtime": 1795373995,
    "sha256": "f9efb6e1fe3dee7707532fcbfd71cab52a8ac83ecc18dd5701eaa74d8c63add6",
@@ -821,7 +821,7 @@
    "order": 26,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839290700.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Environment-3-Roleplay_3839290700.gma",
    "probes": [
     "materials/als/speed_bump/black.vtf",
     "materials/models/squat_txt/ss_v_biochrome.vtf",
@@ -866,7 +866,7 @@
   {
    "id": "3839292423",
    "title": "Environment 1 @ Roleplay",
-   "file": "3839292423.gma",
+   "file": "Environment-1-Roleplay_3839292423.gma",
    "size": 1007313632,
    "mtime": 1795373846,
    "sha256": "c9f7274143ccb843719a650afd4ab0155e96b48bf1793c58246fdbf21ac7cbab",
@@ -875,7 +875,7 @@
    "order": 27,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839292423.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Environment-1-Roleplay_3839292423.gma",
    "probes": [
     "materials/bshields/dshield_holder.vtf",
     "materials/nature/rnl_wachsenburg/ah_dirt1.vtf",
@@ -921,7 +921,7 @@
   {
    "id": "3839296966",
    "title": "Distrust Online - Environment 2",
-   "file": "3839296966.gma",
+   "file": "Distrust-Online-Environment-2_3839296966.gma",
    "size": 1002045447,
    "mtime": 1795373919,
    "sha256": "e627de604163568a765971b4c850502cd85b566ceef8b32f688a22bf2c616769",
@@ -930,7 +930,7 @@
    "order": 30,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839296966.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Environment-2_3839296966.gma",
    "probes": [
     "materials/2rek/gb/gb_board.vtf",
     "materials/models/props_signs/prop_sign_speed_trucks_45.vtf",
@@ -975,7 +975,7 @@
   {
    "id": "3839297876",
    "title": "Hope's Peak maps",
-   "file": "3839297876.gma",
+   "file": "Hope-s-Peak-maps_3839297876.gma",
    "size": 1043984930,
    "mtime": 1795707116,
    "sha256": "97d6db5c158fcb792229926c4c3a71bf5ac0a06f119dd78f6fd7ff309d1c8c92",
@@ -984,7 +984,7 @@
    "order": 31,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839297876.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Hope-s-Peak-maps_3839297876.gma",
    "probes": [
     "maps/dro_hopespeak_300621.bsp",
     "materials/unioncity2/miscellaneous/cupboard01.vtf",
@@ -1031,7 +1031,7 @@
   {
    "id": "3839298859",
    "title": "DanganronpaRP Content 4",
-   "file": "3839298859.gma",
+   "file": "DanganronpaRP-Content-4_3839298859.gma",
    "size": 1049225759,
    "mtime": 1795374188,
    "sha256": "8c147c2e0e45c6fd80359c30d98e3d2ca9535b3482dc36c241a7bb5f2910bb3b",
@@ -1040,7 +1040,7 @@
    "order": 32,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839298859.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/DanganronpaRP-Content-4_3839298859.gma",
    "probes": [
     "materials/models/custom/cardboardluigi/byakuya/02_togami_cloth_d.vtf",
     "materials/models/dewobedil/kyouko_kirigiri/default/red.vtf",
@@ -1087,7 +1087,7 @@
   {
    "id": "3839299970",
    "title": "drp_hopespeak - Content",
-   "file": "3839299970.gma",
+   "file": "drp-hopespeak-Content_3839299970.gma",
    "size": 1225604901,
    "mtime": 1795707010,
    "sha256": "f119223087b1f771cb4fc7d097194205325d9f62225613a87f95740743f76124",
@@ -1096,7 +1096,7 @@
    "order": 33,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839299970.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/drp-hopespeak-Content_3839299970.gma",
    "probes": [
     "materials/adb-foliage-pack/grass/cornfield01_tex.vtf",
     "materials/models/drp_props/ch0.vtf",
@@ -1148,7 +1148,7 @@
   {
    "id": "3839301271",
    "title": "[Content] Hope's Peak Academy",
-   "file": "3839301271.gma",
+   "file": "Content-Hope-s-Peak-Academy_3839301271.gma",
    "size": 1352116345,
    "mtime": 1796067802,
    "sha256": "352e01d34daede7ef2e599c060cca62a701d4af6eaa032c2dba4fe08c2d12b9e",
@@ -1157,7 +1157,7 @@
    "order": 34,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839301271.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Content-Hope-s-Peak-Academy_3839301271.gma",
    "probes": [
     "materials/agency/concrete/concretewall02.vtf",
     "materials/models/props_industrial/steelshelf02_normal.vtf",
@@ -1213,7 +1213,7 @@
   {
    "id": "3839321703",
    "title": "DBT # UI",
-   "file": "3839321703.gma",
+   "file": "DBT-UI_3839321703.gma",
    "size": 104429413,
    "mtime": 1796519761,
    "sha256": "5efd1b5d74f6bee199f37754ecdd53507329078b16dae41261d980fdc60bdf79",
@@ -1222,7 +1222,7 @@
    "order": 35,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839321703.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/DBT-UI_3839321703.gma",
    "probes": [
     "materials/vgui/hud/xbox_reticle.vtf",
     "materials/dbt/scoreboard/bg/back_special1 (2025).png",
@@ -1242,7 +1242,7 @@
    "id": "3839321940_1",
    "ws": "3839321940",
    "title": "Академия Пик Надежды (part 1 of 2)",
-   "file": "3839321940_1.gma",
+   "file": "Hopes-Peak-Academy-RU-part-1-of-2_3839321940_1.gma",
    "order": 36.1,
    "required": false,
    "size": 1035676416,
@@ -1284,7 +1284,7 @@
    ],
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839321940_1.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Hopes-Peak-Academy-RU-part-1-of-2_3839321940_1.gma",
    "probes": [
     "maps/dro_hopespeak_v3.bsp",
     "materials/dro/dr1/floor_5/f5_corridor_floor_wood_normal.vtf",
@@ -1297,7 +1297,7 @@
    "id": "3839321940_2",
    "ws": "3839321940",
    "title": "Академия Пик Надежды (part 2 of 2)",
-   "file": "3839321940_2.gma",
+   "file": "Hopes-Peak-Academy-RU-part-2-of-2_3839321940_2.gma",
    "order": 36.2,
    "required": false,
    "size": 1034648728,
@@ -1339,7 +1339,7 @@
    ],
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3839321940_2.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Hopes-Peak-Academy-RU-part-2-of-2_3839321940_2.gma",
    "probes": [
     "materials/dro/environment/concrete/wall_corridor_normal.vtf",
     "materials/dro/models/other/etb_particles1/etb_particles1.vtf",
@@ -1351,7 +1351,7 @@
   {
    "id": "3846236150",
    "title": "Distrust Online - G Features",
-   "file": "3846236150.gma",
+   "file": "Distrust-Online-G-Features_3846236150.gma",
    "size": 420377245,
    "mtime": 1796583741,
    "sha256": "014cafaeadeba9643299ecf5e0b578f564d51df35f5e213f88b8748588feea2c",
@@ -1360,7 +1360,7 @@
    "order": 37,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3846236150.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-G-Features_3846236150.gma",
    "chunk": 33554432,
    "chunks": [
     "1c0242b90c8f6bea180d6f82ba6ff7f084ab52efd9a9ce67a0543c70a83732d0",
@@ -1389,7 +1389,7 @@
    "id": "3847078066_1",
    "ws": "3847078066",
    "title": "Distrust Online - Sprites 3 (part 1 of 2)",
-   "file": "3847078066_1.gma",
+   "file": "Distrust-Online-Sprites-3-part-1-of-2_3847078066_1.gma",
    "order": 38.2,
    "required": false,
    "size": 1083132777,
@@ -1433,7 +1433,7 @@
    ],
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847078066_1.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Sprites-3-part-1-of-2_3847078066_1.gma",
    "probes": [
     "materials/dro/sprites/characters/dr_v3/angie yonaga/ct_argue_1.vtf",
     "materials/dro/sprites/characters/dr_v3/k1b0/ct_spriteico_14.vtf",
@@ -1446,7 +1446,7 @@
    "id": "3847078066_2",
    "ws": "3847078066",
    "title": "Distrust Online - Sprites 3 (part 2 of 2)",
-   "file": "3847078066_2.gma",
+   "file": "Distrust-Online-Sprites-3-part-2-of-2_3847078066_2.gma",
    "order": 38.300000000000004,
    "required": false,
    "size": 1079227796,
@@ -1490,7 +1490,7 @@
    ],
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847078066_2.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Sprites-3-part-2-of-2_3847078066_2.gma",
    "probes": [
     "materials/dro/sprites/characters/dr_v3/korekiyo shinguji/ct_sprite_13.vtf",
     "materials/dro/sprites/characters/dr_v3/miu iruma/ct_sprite_10.vtf",
@@ -1502,7 +1502,7 @@
   {
    "id": "3847432050",
    "title": "Distrust Online - Sprites 1",
-   "file": "3847432050.gma",
+   "file": "Distrust-Online-Sprites-1_3847432050.gma",
    "size": 1366675740,
    "mtime": 1796161113,
    "sha256": "cf76119ede2db5a032c0899a7ece5b893df992297b1884e68abbd5af8c9da43a",
@@ -1511,7 +1511,7 @@
    "order": 39,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847432050.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Sprites-1_3847432050.gma",
    "probes": [
     "materials/dro/sprites/characters/dr_1/aoi asahina/ct_argue_1.vtf",
     "materials/dro/sprites/characters/dr_1/hifumi yamada/ct_sprite_2.vtf",
@@ -1567,7 +1567,7 @@
   {
    "id": "3847432882",
    "title": "Distrust Online - Sprites 2",
-   "file": "3847432882.gma",
+   "file": "Distrust-Online-Sprites-2_3847432882.gma",
    "size": 1374234027,
    "mtime": 1796245267,
    "sha256": "4f1cea8e91eea2688b6ab1e0659aac8406b0a7e1b068c6c703eb3d06dc3ac8d7",
@@ -1576,7 +1576,7 @@
    "order": 40,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847432882.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Sprites-2_3847432882.gma",
    "probes": [
     "materials/dro/sprites/characters/dr_2/akane owari/ct_argue_1.vtf",
     "materials/dro/sprites/characters/dr_2/hajime hinata/vote_sprite.vtf",
@@ -1632,7 +1632,7 @@
   {
    "id": "3847463397",
    "title": "Distrust Online - BGM 1",
-   "file": "3847463397.gma",
+   "file": "Distrust-Online-BGM-1_3847463397.gma",
    "size": 415697587,
    "mtime": 1796048275,
    "sha256": "45fc2d13a549765fae763f3b733d665e150bf5e946e08afbb0937e3b70904795",
@@ -1641,7 +1641,7 @@
    "order": 41,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847463397.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-BGM-1_3847463397.gma",
    "probes": [
     "sound/dro/bgm/dr_1/chapter/chapter 1.mp3",
     "sound/dro/bgm/dr_1/class_trial/btb_super_final.mp3",
@@ -1669,7 +1669,7 @@
   {
    "id": "3847461977",
    "title": "Distrust Online - BGM 2",
-   "file": "3847461977.gma",
+   "file": "Distrust-Online-BGM-2_3847461977.gma",
    "size": 825860792,
    "mtime": 1796048007,
    "sha256": "de676b6de3de189614720ae0a44e093c1e4e50d2daad37c4aaaf9f0114d85a2e",
@@ -1678,7 +1678,7 @@
    "order": 42,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847461977.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-BGM-2_3847461977.gma",
    "probes": [
     "sound/dro/bgm/dr_1_animation/class_trial/argument_break.mp3",
     "sound/dro/bgm/dr_1_animation/unsorted/you great guitar (yuugure to guitar).mp3",
@@ -1718,7 +1718,7 @@
   {
    "id": "3847462531",
    "title": "Distrust Online - BGM 3",
-   "file": "3847462531.gma",
+   "file": "Distrust-Online-BGM-3_3847462531.gma",
    "size": 1394203044,
    "mtime": 1796048105,
    "sha256": "761b444bf52f85215952db7601ac31a58d3646912254d5cbf68b21b1a7068eb9",
@@ -1727,7 +1727,7 @@
    "order": 43,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847462531.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-BGM-3_3847462531.gma",
    "probes": [
     "sound/dro/bgm/dr_3/class_trial/challenge to the future.mp3",
     "sound/dro/bgm/dr_ae/class_trial/dso_distrust.mp3",
@@ -1784,7 +1784,7 @@
   {
    "id": "3848550306",
    "title": "Distrust Online - BGM Base",
-   "file": "3848550306.gma",
+   "file": "Distrust-Online-BGM-Base_3848550306.gma",
    "size": 49507944,
    "mtime": 1796048324,
    "sha256": "5f9d988f3708ac2fe5f512ac0d34344cc6031206342594707cc8be0deedff556",
@@ -1793,7 +1793,7 @@
    "order": 44,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3848550306.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-BGM-Base_3848550306.gma",
    "probes": [
     "sound/dro/bgm/shared/wonderful_dead001.mp3",
     "sound/dro/bgm/shared/wonderful_dead002.mp3",
@@ -1810,7 +1810,7 @@
   {
    "id": "3847453204",
    "title": "Distrust Online - Skins Sprites",
-   "file": "3847453204.gma",
+   "file": "Distrust-Online-Skins-Sprites_3847453204.gma",
    "size": 1925180952,
    "mtime": 1797012292,
    "sha256": "a0dccc1f769368593a97b162a112cd657e062abaceafc5834eb9f3037b0b44e3",
@@ -1819,7 +1819,7 @@
    "order": 45,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847453204.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Skins-Sprites_3847453204.gma",
    "chunk": 33554432,
    "chunks": [
     "f735446449200708eae83dd6cfa8d39c601a2024ee6fefecbb728fe272b94e1e",
@@ -1893,7 +1893,7 @@
    "id": "3847453698_1",
    "ws": "3847453698",
    "title": "Distrust Online - Skins Sprites 2 (part 1 of 2)",
-   "file": "3847453698_1.gma",
+   "file": "Distrust-Online-Skins-Sprites-2-part-1-of-2_3847453698_1.gma",
    "order": 46.1,
    "required": false,
    "size": 1789984648,
@@ -1958,7 +1958,7 @@
    ],
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847453698_1.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Skins-Sprites-2-part-1-of-2_3847453698_1.gma",
    "probes": [
     "materials/dro/sprites/characters/dr_1/aoi_asahina_skin_1/ct_argue_1.vtf",
     "materials/dro/sprites/characters/dr_2/fuyuhiko_kuzuryu_skin_1/ct_argue_1.vtf",
@@ -1971,7 +1971,7 @@
    "id": "3847453698_2",
    "ws": "3847453698",
    "title": "Distrust Online - Skins Sprites 2 (part 2 of 2)",
-   "file": "3847453698_2.gma",
+   "file": "Distrust-Online-Skins-Sprites-2-part-2-of-2_3847453698_2.gma",
    "order": 46.2,
    "required": false,
    "size": 1782819400,
@@ -2036,7 +2036,7 @@
    ],
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/3847453698_2.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-Skins-Sprites-2-part-2-of-2_3847453698_2.gma",
    "probes": [
     "materials/dro/sprites/characters/dr_v3/kaede_akamatsu_skin_2/scrum_sprite_4.vtf",
     "materials/dro/sprites/characters/dr_v3/kaito_momota_skin_4/ct_sprite_19.vtf",
