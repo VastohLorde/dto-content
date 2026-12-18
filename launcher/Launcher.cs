@@ -31,7 +31,7 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyProduct("DTO-Launcher")]
 [assembly: System.Reflection.AssemblyCompany("Distrust Online community")]
 [assembly: System.Reflection.AssemblyCopyright("MIT licence - https://github.com/VastohLorde/dto-content")]
-[assembly: System.Reflection.AssemblyVersion("3.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("3.2.0.0")]
 [assembly: System.Reflection.AssemblyFileVersion("3.1.0.0")]
 
 namespace DtoInstaller
@@ -152,12 +152,23 @@ namespace DtoInstaller
             { "Damaged (files missing)", "已损坏（缺少文件）" }, { "Workshop (Steam is still downloading)", "创意工坊（Steam 仍在下载）" },
             { "Downloaded in game", "已在游戏内下载" }, { "Update available (in-game copy is old)", "有更新（游戏内下载的版本较旧）" },
             { "Already there (another addon)", "已存在（其他插件中）" }, { "Not used by the server any more", "服务器已不再使用" },
+            { "{0} other addon(s) found ({1}).\nAddons not made for Distrust Online can conflict with it: pink/black squares, missing HUD, errors. Click to see them.",
+              "发现 {0} 个其他插件（{1}）。\n不是为 Distrust Online 制作的插件可能与其冲突：粉黑方块、HUD 缺失、报错。点击查看。" },
+            { "{0} from the Workshop", "{0} 个来自创意工坊" }, { "{0} in the addons folder", "{0} 个在 addons 文件夹中" },
+            { "Other addons", "其他插件" },
+            { "These addons are not part of Distrust Online. They load on every server you join and can conflict with Distrust Online content (pink/black squares, missing HUD, Lua errors).\nIf something looks wrong in game, unsubscribe from them / move them out of the addons folder first.",
+              "这些插件不属于 Distrust Online。它们会在你加入的每个服务器上加载，可能与 Distrust Online 的内容冲突（粉黑方块、HUD 缺失、Lua 报错）。\n如果游戏中显示异常，请先取消订阅它们 / 把它们移出 addons 文件夹。" },
+            { "Workshop", "创意工坊" }, { "addons folder", "addons 文件夹" }, { "Name", "名称" }, { "Where", "位置" },
+            { "Open Workshop subscriptions", "打开创意工坊订阅" },
+            { "{0} other addon(s) found ({1}), {2} of them replace Distrust Online files.\nThese cause pink/black squares, missing HUD and errors. Click to see them, then remove or unsubscribe.",
+              "发现 {0} 个其他插件（{1}），其中 {2} 个替换了 Distrust Online 的文件。\n这会导致粉黑方块、HUD 缺失和报错。点击查看，然后删除或取消订阅。" },
+            { "Conflict", "冲突" }, { "replaces {0} Distrust Online file(s)", "替换了 {0} 个 Distrust Online 文件" }, { "no shared files", "没有相同的文件" },
         };
     }
 
     static class Core
     {
-        public static readonly Version Version = new Version(3, 1, 0);
+        public static readonly Version Version = new Version(3, 2, 0);
         public const string Repo = "https://github.com/VastohLorde/dto-content";
         public const string UA = "DTO-Launcher/3";
         static readonly string[] Bases = {
@@ -283,6 +294,104 @@ namespace DtoInstaller
                 catch { }
             }
             return ids;
+        }
+
+        // ------------------------------------------------------------ other addons
+        // Everything the game loads that is not ours: Workshop items this account subscribed to that are not one of the packs,
+        // and folders / .gma files in garrysmod\addons that are not dto_ pack folders. They can override or break our content.
+        public class External { public string Kind, Name, Where; public int Conflicts; public string Example; }
+
+        public static string GmaTitle(string gma)
+        {
+            try
+            {
+                using (var r = new BinaryReader(System.IO.File.OpenRead(gma)))
+                {
+                    if (Encoding.ASCII.GetString(r.ReadBytes(4)) != "GMAD") return null;
+                    byte ver = r.ReadByte(); r.ReadBytes(16);
+                    if (ver > 1) while (CStr(r).Length > 0) { }
+                    var t = CStr(r);
+                    return t.Length > 0 ? t : null;
+                }
+            }
+            catch { return null; }
+        }
+
+        public static List<External> ExternalAddons(string gmod, List<Pack> packs)
+        {
+            var list = new List<External>();
+            var ours = new HashSet<string>(packs.Where(p => p.Ws != null).Select(p => p.Ws));
+            HashSet<string> pending; Dictionary<string, string> gmas;
+            var ws = WorkshopScan(out pending, out gmas);
+            foreach (var id in ws.Concat(pending).Distinct().OrderBy(x => x))
+            {
+                if (ours.Contains(id)) continue;
+                string g; gmas.TryGetValue(id, out g);
+                list.Add(new External { Kind = "Workshop", Name = (g != null ? GmaTitle(g) : null) ?? id, Where = id });
+            }
+            if (gmod == null) return list;
+            var addons = Path.Combine(gmod, "addons");
+            try
+            {
+                foreach (var d in Directory.GetDirectories(addons))
+                {
+                    var name = Path.GetFileName(d);
+                    if (name.StartsWith(".")) continue;
+                    if (name.StartsWith(FolderPrefix, StringComparison.OrdinalIgnoreCase) && System.IO.File.Exists(Path.Combine(d, Marker))) continue;
+                    var aj = ReadJson(Path.Combine(d, "addon.json"));
+                    list.Add(new External { Kind = "addons folder", Name = (aj != null ? Str(aj, "title") : null) ?? name, Where = d });
+                }
+                var loose = new HashSet<string>(packs.SelectMany(p => LooseGmas(gmod, p)).Select(Path.GetFileName), StringComparer.OrdinalIgnoreCase);
+                foreach (var f in Directory.GetFiles(addons, "*.gma"))
+                    if (!loose.Contains(Path.GetFileName(f)))
+                        list.Add(new External { Kind = "addons folder", Name = GmaTitle(f) ?? Path.GetFileName(f), Where = f });
+            }
+            catch { }
+            if (list.Count > 0) FindConflicts(list, gmod, packs, ws, gmas);
+            return list;
+        }
+
+        static readonly HashSet<string> NotContent = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "addon.json", "addon.txt", Marker };
+
+        static IEnumerable<string> FolderFiles(string dir)
+        {
+            IEnumerable<FileInfo> fs;
+            try { fs = new DirectoryInfo(dir).EnumerateFiles("*", SearchOption.AllDirectories).ToList(); } catch { yield break; }
+            foreach (var f in fs)
+            {
+                var rel = f.FullName.Substring(dir.Length).TrimStart('\\').Replace('\\', '/');
+                if (rel.IndexOf('/') < 0 && NotContent.Contains(rel)) continue;
+                yield return rel;
+            }
+        }
+
+        // An addon that ships a file one of our packs also ships (same path) replaces or is replaced by it: whichever the game
+        // mounts first wins, which is how an old UI pack or a custom HUD gives pink/black squares or the wrong pictures.
+        static void FindConflicts(List<External> list, string gmod, List<Pack> packs, HashSet<string> ws, Dictionary<string, string> gmas)
+        {
+            var ours = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var p in packs)
+            {
+                var dir = PackDir(gmod, p);
+                if (Directory.Exists(dir)) foreach (var f in FolderFiles(dir)) ours.Add(f);
+                string g;
+                if (p.Ws != null && gmas.TryGetValue(p.Ws, out g)) foreach (var f in GmaIndex(g).Keys) ours.Add(f);
+            }
+            if (ours.Count == 0) return;
+            foreach (var x in list)
+            {
+                IEnumerable<string> files;
+                string g;
+                if (x.Kind == "Workshop") files = gmas.TryGetValue(x.Where, out g) ? (IEnumerable<string>)GmaIndex(g).Keys : new string[0];
+                else if (Directory.Exists(x.Where)) files = FolderFiles(x.Where);
+                else files = GmaIndex(x.Where).Keys;
+                foreach (var f in files)
+                {
+                    if (f.EndsWith("/addon.json", StringComparison.OrdinalIgnoreCase) || !ours.Contains(f)) continue;
+                    x.Conflicts++;
+                    if (x.Example == null) x.Example = f;
+                }
+            }
         }
 
         // ------------------------------------------------------------ manifest
@@ -922,6 +1031,8 @@ namespace DtoInstaller
         readonly Dictionary<string, string> imported = new Dictionary<string, string>(); // pack id -> a .gma the user gave us
         readonly ProgressBar bar = new ProgressBar(), barAll = new ProgressBar();
         readonly Label msg = new Label(), head = new Label();
+        readonly Button bWarn = new Button();
+        List<Core.External> externals = new List<Core.External>();
         CancellationTokenSource cts;
         bool busy;
 
@@ -952,6 +1063,12 @@ namespace DtoInstaller
             bSelf.SetBounds(14, 58, 872, 30); bSelf.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             bSelf.FlatStyle = FlatStyle.Flat; bSelf.FlatAppearance.BorderColor = Pink; bSelf.BackColor = Panel; bSelf.ForeColor = Pink; bSelf.Visible = false;
             Controls.Add(bSelf);
+            bWarn.SetBounds(14, 58, 872, 44); bWarn.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            bWarn.FlatStyle = FlatStyle.Flat; bWarn.FlatAppearance.BorderColor = Color.FromArgb(240, 200, 90);
+            bWarn.BackColor = Color.FromArgb(58, 48, 24); bWarn.ForeColor = Color.FromArgb(255, 220, 120);
+            bWarn.TextAlign = ContentAlignment.MiddleLeft; bWarn.Visible = false;
+            bWarn.Click += (s, e) => ShowExternals();
+            Controls.Add(bWarn);
 
             head.SetBounds(14, 96, 872, 40); head.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             Controls.Add(head);
@@ -1066,10 +1183,11 @@ namespace DtoInstaller
             {
                 List<Pack> orph;
                 var st = Core.Scan(g, list, imp, out orph);
+                var ext = Core.ExternalAddons(g, list);
                 BeginInvoke(new Action(() =>
                 {
                     if (gen != scanGen) return;
-                    status = st; orphans = orph; Fill(); Summary();
+                    status = st; orphans = orph; externals = ext; Fill(); Summary(); ShowWarn();
                 }));
             });
         }
@@ -1252,12 +1370,77 @@ namespace DtoInstaller
                     if (i.Version > Core.Version && !string.IsNullOrEmpty(i.Url))
                     {
                         bSelf.Text = string.Format(L.T("Launcher {0} is available (you have {1}){2}  -  click to update"), i.Version.ToString(3), Core.Version.ToString(3), string.IsNullOrEmpty(i.Notes) ? "" : ": " + i.Notes);
-                        bSelf.Visible = true;
+                        bSelf.Visible = true; Relayout();
                         if (startup && !busy && MessageBox.Show(this, string.Format(L.T("A new version of the launcher is available ({0}).\n{1}\n\nUpdate now?"), i.Version.ToString(3), i.Notes ?? ""), L.T("Launcher update"), MessageBoxButtons.YesNo) == DialogResult.Yes) UpdateSelf();
                     }
-                    else bSelf.Visible = false;
+                    else { bSelf.Visible = false; Relayout(); }
                 }));
             });
+        }
+
+        void ShowWarn()
+        {
+            int w = externals.Count(x => x.Kind == "Workshop"), f = externals.Count - w;
+            var parts = new List<string>();
+            if (w > 0) parts.Add(string.Format(L.T("{0} from the Workshop"), w));
+            if (f > 0) parts.Add(string.Format(L.T("{0} in the addons folder"), f));
+            int bad = externals.Count(x => x.Conflicts > 0);
+            bWarn.Text = "\u26A0  " + (bad > 0
+                ? string.Format(L.T("{0} other addon(s) found ({1}), {2} of them replace Distrust Online files.\nThese cause pink/black squares, missing HUD and errors. Click to see them, then remove or unsubscribe."), externals.Count, string.Join(", ", parts), bad)
+                : string.Format(L.T("{0} other addon(s) found ({1}).\nAddons not made for Distrust Online can conflict with it: pink/black squares, missing HUD, errors. Click to see them."), externals.Count, string.Join(", ", parts)));
+            var red = bad > 0;
+            bWarn.FlatAppearance.BorderColor = red ? Color.FromArgb(255, 90, 90) : Color.FromArgb(240, 200, 90);
+            bWarn.BackColor = red ? Color.FromArgb(70, 24, 28) : Color.FromArgb(58, 48, 24);
+            bWarn.ForeColor = red ? Color.FromArgb(255, 150, 150) : Color.FromArgb(255, 220, 120);
+            bWarn.Visible = externals.Count > 0;
+            Relayout();
+        }
+
+        // bars on top: the launcher update and the other-addons warning, then the text and the list
+        void Relayout()
+        {
+            int y = 58;
+            if (bSelf.Visible) { bSelf.Top = y; y += 36; }
+            if (bWarn.Visible) { bWarn.Top = y; y += 50; }
+            int headTop = Math.Max(96, y + 2), shift = headTop - head.Top;
+            if (shift == 0) return;
+            head.Top = headTop;
+            lv.Top += shift; lv.Height -= shift;
+            foreach (var t in sideButtons) t.Item1.Top += shift;
+        }
+
+        void ShowExternals()
+        {
+            var f = new Form { Text = L.T("Other addons"), ClientSize = new Size(760, 440), StartPosition = FormStartPosition.CenterParent, BackColor = Bg, ForeColor = Color.White, Font = Font, MinimizeBox = false, ShowIcon = false };
+            var t = new Label { Text = L.T("These addons are not part of Distrust Online. They load on every server you join and can conflict with Distrust Online content (pink/black squares, missing HUD, Lua errors).\nIf something looks wrong in game, unsubscribe from them / move them out of the addons folder first."), ForeColor = Color.FromArgb(255, 220, 120) };
+            t.SetBounds(12, 10, 736, 52); t.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            var l = new ListView { View = View.Details, FullRowSelect = true, BackColor = Panel, ForeColor = Color.White, BorderStyle = BorderStyle.None };
+            l.SetBounds(12, 66, 736, 316); l.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            l.Columns.Add(L.T("Name"), 240); l.Columns.Add(L.T("Where"), 200); l.Columns.Add(L.T("Conflict"), 280);
+            l.ShowItemToolTips = true;
+            foreach (var x in externals.OrderByDescending(e => e.Conflicts))
+            {
+                var it = new ListViewItem(new[] { x.Name, x.Kind == "Workshop" ? L.T("Workshop") + " #" + x.Where : "addons\\" + Path.GetFileName(x.Where),
+                    x.Conflicts > 0 ? string.Format(L.T("replaces {0} Distrust Online file(s)"), x.Conflicts) : L.T("no shared files") }) { Tag = x, UseItemStyleForSubItems = false };
+                foreach (ListViewItem.ListViewSubItem si in it.SubItems) { si.BackColor = Panel; si.ForeColor = Color.White; }
+                it.SubItems[2].ForeColor = x.Conflicts > 0 ? Color.FromArgb(255, 120, 120) : Color.Gray;
+                if (x.Example != null) it.ToolTipText = x.Example;
+                l.Items.Add(it);
+            }
+            l.DoubleClick += (s, e) =>
+            {
+                var x = l.SelectedItems.Count > 0 ? (Core.External)l.SelectedItems[0].Tag : null;
+                if (x == null) return;
+                if (x.Kind == "Workshop") OpenUrl("steam://url/CommunityFilePage/" + x.Where);
+                else Process.Start("explorer.exe", "/select,\"" + x.Where + "\"");
+            };
+            Func<string, int, Button> mk = (txt, x) => { var b = new Button { Text = txt, FlatStyle = FlatStyle.Flat, BackColor = Panel, ForeColor = Color.White }; b.FlatAppearance.BorderColor = Pink; b.SetBounds(x, 392, 230, 36); b.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; f.Controls.Add(b); return b; };
+            mk(L.T("Open Workshop subscriptions"), 12).Click += (s, e) => OpenUrl("steam://openurl/https://steamcommunity.com/my/myworkshopfiles/?appid=4000&browsefilter=mysubscriptions");
+            mk(L.T("Open addons folder"), 252).Click += (s, e) => { if (gmod != null) Process.Start("explorer.exe", "\"" + Path.Combine(gmod, "addons") + "\""); };
+            var c = mk(L.T("Close"), 518); c.Anchor = AnchorStyles.Bottom | AnchorStyles.Right; c.Click += (s, e) => f.Close();
+            f.Controls.Add(t); f.Controls.Add(l);
+            f.ShowDialog(this);
+            Rescan();
         }
 
         void UpdateSelf()
