@@ -1,0 +1,17 @@
+name: launcher
+on:
+  push:
+    paths: [ 'launcher/**', '.github/workflows/launcher.yml' ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '9.0.x' }
+      - run: dotnet build launcher/DTO-Launcher.csproj -c Release -o out
+      - run: (Get-FileHash out/DTO-Launcher.exe -Algorithm SHA256).Hash
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with: { name: DTO-Launcher, path: out/DTO-Launcher.exe }
