@@ -31,8 +31,8 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyProduct("DTO-Launcher")]
 [assembly: System.Reflection.AssemblyCompany("Distrust Online community")]
 [assembly: System.Reflection.AssemblyCopyright("MIT licence - https://github.com/VastohLorde/dto-content")]
-[assembly: System.Reflection.AssemblyVersion("3.2.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("3.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("3.2.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.2.1.0")]
 
 namespace DtoInstaller
 {
@@ -168,7 +168,7 @@ namespace DtoInstaller
 
     static class Core
     {
-        public static readonly Version Version = new Version(3, 2, 0);
+        public static readonly Version Version = new Version(3, 2, 1);
         public const string Repo = "https://github.com/VastohLorde/dto-content";
         public const string UA = "DTO-Launcher/3";
         static readonly string[] Bases = {
@@ -809,6 +809,50 @@ namespace DtoInstaller
             return Encoding.UTF8.GetString(b.ToArray());
         }
 
+        // These two packs ship their own base animation files. From addons\ they load ahead of the dance pack
+        // (3839283990) and every dance / emote disappears. The servers only use the dance pack's copies.
+        static readonly string[] AnimOverridePacks = { "3839283085", "3839283529" };
+        static readonly string[] AnimOverrideFiles = { "models/m_anm.mdl", "models/f_anm.mdl" };
+
+        public static bool IsAnimOverride(string packId, string name)
+        {
+            return AnimOverridePacks.Contains(packId) && AnimOverrideFiles.Contains(name.Replace('\\', '/'), StringComparer.OrdinalIgnoreCase);
+        }
+
+        // Packs installed by an older launcher: delete the files and take them off the marker's totals,
+        // so the pack does not show as damaged. A file in use (game running) is retried at the next scan.
+        public static void RemoveAnimOverrides(string gmod)
+        {
+            foreach (var id in AnimOverridePacks)
+            {
+                var dir = Path.Combine(gmod, "addons", FolderPrefix + id);
+                var marker = Path.Combine(dir, Marker);
+                var mk = ReadJson(marker);
+                if (mk == null) continue;
+                long files = Num(mk, "files"), bytes = Num(mk, "bytes");
+                bool changed = false;
+                foreach (var name in AnimOverrideFiles)
+                {
+                    var full = Path.Combine(dir, name.Replace('/', '\\'));
+                    // ".off" is the same file renamed by hand: it still counts towards the totals
+                    foreach (var f in new[] { full, full + ".off" })
+                    {
+                        try
+                        {
+                            if (!System.IO.File.Exists(f)) continue;
+                            long len = new FileInfo(f).Length;
+                            System.IO.File.Delete(f);
+                            files--; bytes -= len; changed = true;
+                        }
+                        catch { }
+                    }
+                }
+                if (!changed) continue;
+                mk["files"] = Math.Max(0, files); mk["bytes"] = Math.Max(0, bytes);
+                try { System.IO.File.WriteAllText(marker, new JavaScriptSerializer().Serialize(mk)); } catch { }
+            }
+        }
+
         public static void Extract(string gma, string outDir, Pack p, Action<long> progress, CancellationToken ct)
         {
             int fileCount = 0; long fileBytes = 0;
@@ -833,6 +877,13 @@ namespace DtoInstaller
                     ct.ThrowIfCancellationRequested();
                     string full = Path.GetFullPath(Path.Combine(outDir, names[i].Replace('/', '\\')));
                     if (!full.StartsWith(root, StringComparison.OrdinalIgnoreCase)) throw new Exception("bad path in pack: " + names[i]);
+                    if (IsAnimOverride(p.Id, names[i]))
+                    {
+                        // skipped: read past it in the pack
+                        f.Seek(sizes[i], SeekOrigin.Current); done += sizes[i];
+                        progress(done);
+                        continue;
+                    }
                     Directory.CreateDirectory(Path.GetDirectoryName(full));
                     using (var o = new FileStream(full, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 20))
                     {
@@ -846,7 +897,8 @@ namespace DtoInstaller
                     }
                     progress(done);
                 }
-                fileCount = names.Count; fileBytes = sizes.Sum();
+                for (int i = 0; i < names.Count; i++)
+                    if (!IsAnimOverride(p.Id, names[i])) { fileCount++; fileBytes += sizes[i]; }
             }
             var js = new JavaScriptSerializer();
             System.IO.File.WriteAllText(Path.Combine(outDir, "addon.json"),
@@ -909,6 +961,7 @@ namespace DtoInstaller
         {
             var st = new Dictionary<string, string>();
             orphans = new List<Pack>();
+            RemoveAnimOverrides(gmod);
             HashSet<string> pending; Dictionary<string, string> wsGma;
             var ws = WorkshopScan(out pending, out wsGma);
             var addons = Path.Combine(gmod, "addons");

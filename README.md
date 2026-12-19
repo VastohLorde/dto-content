@@ -13,6 +13,8 @@ Download **DTO-Launcher.exe** from the [`installer` release](https://github.com/
   files inside another addon (matched by files only the current version has, so an old version does not count).
   It re-checks when the window gets focus and every 15 minutes, and lists old packs the server no longer uses.
 - Checks for pack updates and for a new launcher version every time it starts ("Check for updates" does it again).
+- Leaves out the base animation files of packs 3839283085 and 3839283529 (and removes them from older installs): they
+  hide the dances from the dance pack.
 - **PLAY** joins the chosen hub with Steam's own `steam://connect/<address>` link.
 - Imports `.gma` files you downloaded by hand (drop them on the window, or press "Import .gma...").
 - English / 中文 toggle (top bar; Chinese by default on a Chinese Windows).

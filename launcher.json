@@ -1,9 +1,9 @@
 {
- "version": "3.2.0",
- "url": "https://github.com/VastohLorde/dto-content/releases/download/installer/DTO-Launcher-3.2.0.exe",
- "sha256": "7375ea6152d97e7c51d87f29b0829e9e605b214aa43af012eb322937468c9f44",
- "size": 139264,
- "notes": "Warns about other addons (Workshop subscriptions or the addons folder) and shows which ones replace Distrust Online files: the usual cause of pink/black squares and a missing HUD.",
+ "version": "3.2.1",
+ "url": "https://github.com/VastohLorde/dto-content/releases/download/installer/DTO-Launcher-3.2.1.exe",
+ "sha256": "149a69b4900c4d5fbefb60071b77a0044e9ef67766b862a0836adb7415d950f5",
+ "size": 140288,
+ "notes": "Fixes dances and emotes not showing: two packs overrode the dance animation files.",
  "page": "https://github.com/VastohLorde/dto-content/releases/tag/installer",
  "status_url": "http://57.128.191.109:8080/status.json",
  "servers": [
@@ -55,5 +55,5 @@
    "name_zh": "中文大厅（亚洲）"
   }
  ],
- "notes_zh": "会提示其他插件（创意工坊订阅或 addons 文件夹），并显示哪些替换了 Distrust Online 的文件：这通常是粉黑方块和 HUD 缺失的原因。"
+ "notes_zh": "修复舞蹈和表情动作不显示的问题：两个内容包覆盖了舞蹈动画文件。"
 }
