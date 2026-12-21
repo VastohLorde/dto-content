@@ -31,8 +31,8 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyProduct("DTO-Launcher")]
 [assembly: System.Reflection.AssemblyCompany("Distrust Online community")]
 [assembly: System.Reflection.AssemblyCopyright("MIT licence - https://github.com/VastohLorde/dto-content")]
-[assembly: System.Reflection.AssemblyVersion("3.2.1.0")]
-[assembly: System.Reflection.AssemblyFileVersion("3.2.1.0")]
+[assembly: System.Reflection.AssemblyVersion("3.3.2.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.3.2.0")]
 
 namespace DtoInstaller
 {
@@ -168,7 +168,7 @@ namespace DtoInstaller
 
     static class Core
     {
-        public static readonly Version Version = new Version(3, 2, 1);
+        public static readonly Version Version = new Version(3, 3, 2);
         public const string Repo = "https://github.com/VastohLorde/dto-content";
         public const string UA = "DTO-Launcher/3";
         static readonly string[] Bases = {

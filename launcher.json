@@ -1,9 +1,9 @@
 {
- "version": "3.2.1",
- "url": "https://github.com/VastohLorde/dto-content/releases/download/installer/DTO-Launcher-3.2.1.exe",
- "sha256": "149a69b4900c4d5fbefb60071b77a0044e9ef67766b862a0836adb7415d950f5",
+ "version": "3.3.2",
+ "url": "https://github.com/VastohLorde/dto-content/releases/download/installer/DTO-Launcher-3.3.2.exe",
+ "sha256": "a79fab09aa15c7057e2073481e9979d70305bc421581b3ef1d9079a66beb5f14",
  "size": 140288,
- "notes": "Fixes dances and emotes not showing: two packs overrode the dance animation files.",
+ "notes": "Removes the s&box build: this is the public launcher again. Replaces 3.3.0 and 3.3.1.",
  "page": "https://github.com/VastohLorde/dto-content/releases/tag/installer",
  "status_url": "http://57.128.191.109:8080/status.json",
  "servers": [

@@ -1,0 +1,6 @@
+C:\Users\user\AppData\Local\Temp\dtoc\out\DTO-Launcher.exe.config
+C:\Users\user\AppData\Local\Temp\dtoc\out\DTO-Launcher.exe
+C:\Users\user\AppData\Local\Temp\dtoc\launcher\obj\Release\net48\DTO-Launcher.csproj.AssemblyReference.cache
+C:\Users\user\AppData\Local\Temp\dtoc\launcher\obj\Release\net48\DTO-Launcher.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\user\AppData\Local\Temp\dtoc\launcher\obj\Release\net48\DTO-Launcher.csproj.CoreCompileInputs.cache
+C:\Users\user\AppData\Local\Temp\dtoc\launcher\obj\Release\net48\DTO-Launcher.exe
