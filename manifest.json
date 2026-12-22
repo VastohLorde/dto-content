@@ -1,5 +1,5 @@
 {
- "generated": 1797960479,
+ "generated": 1797983616,
  "packs": [
   {
    "id": "3839282455",
@@ -157,38 +157,38 @@
   {
    "id": "3857619823",
    "title": "Pink UI",
-   "file": "Pink-UI_3857619823.gma",
-   "size": 608558084,
-   "mtime": 1797500630,
-   "sha256": "e9957e7d8a27057d54e4e027a6db6a7ae2c6e1611ffd453e1e3892f459ee6b24",
+   "file": "Pink-UI_3857619823_v2.gma",
+   "size": 608591831,
+   "mtime": 1797983616,
+   "sha256": "aac1a74aab3019dd23d37f3c1afa2ac7b09e48c4d92a0c7e0c15197350761a97",
    "probe": "materials/details/white.vtf",
    "required": false,
    "order": 5,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Pink-UI_3857619823.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Pink-UI_3857619823_v2.gma",
    "ws": "3857619823",
    "chunk": 33554432,
    "chunks": [
-    "45f7f9d737d17f27ad97acca149ddd8c19beb8b3c2ed1124de9d8b38fc3edaa4",
-    "006c6a4859776e2e24e7e21610991f00b664785a15d857b8055709b2cfdf2554",
-    "775bf37b9a2373cbba57bbfd3a9a79d81fc13ef0e457b95a54171bc500d8895d",
-    "5849f72f32801232aadbb6f50dc89ad4956590daeaf31361ee6a89f2dadbc118",
-    "0cd2499cbab56b6c885d56acf0964ed7b95d25faf52cc42fa58e09a78c3fdcc3",
-    "b8669b494c44e4155c9277bb99450dd774d7639471761d92f9173f35ef7d0c0e",
-    "36bccfc2d5c519876bf2ed495520bc98d27f056aa529e16dc352135ee6495b39",
-    "31f8bb970f72bde01a357b5e88d3ce228b915535a0b4278f67f3a77dc9119c4f",
-    "08de3ce982a33f54eb58a089cc6e528546ed4b8a09e07dcdcfdafa6153dbd600",
-    "4f9903df9a0adf2492395c2ee1d85d655fc5ba2d7d6bca44f2a1a4cbd34169b7",
-    "5d866635422fd7457e32595e41fbd44b81d29be05af38c757168d24f7f7064fa",
-    "a371a2241891fef317060468918a14cf6f048b16fc4c3ea4223a1df19530c648",
-    "25f2b76d692ce703ab4fd883da277e0ddf5b8699e2d9a49f76efa2aef0f55fc0",
-    "b039f25b49cd78aa0d2546563967e3dcb3d74262691a19c351e33a00f2e9cf3e",
-    "67e5770d09705180fd32c8aef10351398ded16a3f78c5e10972b0330c456c70f",
-    "70fd4787d1e4374f2051529b78407a1ef3015950d81253bad7a6215275b7f6a2",
-    "f4b70ac992bf4392d144abafe44c426f51c985155d30108800d499207f72313c",
-    "73c2d1bc270967626e98e88c53df7941a21339fcf1333a7c8f820c3d2dd7f6a0",
-    "d61310026ddaa86292a42bf97f52e40ecc43f2dbcd41ab4a2730f4442d168838"
+    "0cfbaf8d81d6f595914f54899063f7a3554b7a5e631b3e12c4b7808bab110eca",
+    "4ea64f1b626088210120a1fc6b431894548fea8d86c44248648a223c68a3d29c",
+    "3b3580b3a0949e1515094323a781a7be58de474f11130ed5af776d1d95a535ab",
+    "0bc735502bb10535cab342a81d7f42862e0287dd8c3641b5b5d5e15724037e95",
+    "3ce440ad025ecc6fde8b30f8292c99483ab2f14be0f90237c8d815e895572cc4",
+    "07075527780f1c27e8f67b6351dbb5b3a465ffbc92e56605a8391a8cd3dde510",
+    "796d67f52bc5af3bc04e2fd9d9781f2db1bbaaecd4a1626b74a62f3d83d19559",
+    "c3570f20d7e4497bc40f2a8f75cad50edf6d4c80f97aa91cff80f6775fcea309",
+    "c0dd8f499efbeefff5fa3b0cc4ab0f1e0c7cb8b37c0ea7a6e8624eca87f3ba51",
+    "1d00baf6fdc152d3cb297a3bb917c7dc3bd12a00e4741a4f8d11439c463a1d82",
+    "f501ecbd4b5deb3e6e235ccdd3c32826fe93a5afb0f64318d01b8803c0062664",
+    "5c38a2eebecc7945d01cbf8eedf964ab5e12c1104bf09f79ce9da261f407709f",
+    "71cedc4e2194231d35848b65dab012375e12b4a6be82ea25d264d39f223a8134",
+    "d05d99a08de621fe6c028e8162e50c00b1b9f4e58f4182e463d9ad78cf4a2bb1",
+    "1a0a64d8d369a76864f3d3e41b64e9bf475953f4991e8f2ddc69b82dc1ef3642",
+    "628290d8510324ffda14f242e0892e39aabb545649deb1dd8a7824587b9fdf04",
+    "ad4ed7edf0613e0650de98186171db45aa539bf88909c885d9c9b42d380d04de",
+    "4b00142b4dabedb000ecf644e8dd845b5575b23c3b5ed48d0153fe6c4c0be521",
+    "1fccb99e0ab412b749a39e800ac30f23c2365f45dd1f91618f5bfed929ccf1ed"
    ],
    "probes": [
     "materials/details/white.vtf",
@@ -197,10 +197,8 @@
     "materials/dro/sprites/hub/pullbox/icons/minus.png"
    ],
    "probe_sizes": {
-    "materials/dro/submaterials/colors/brown.vmt": 73,
-    "materials/dro/sprites/inventory/status/icon_sleepiness_round.png": 1354,
-    "materials/dro/sprites/hud/inventory/trash.png": 11577,
-    "materials/dro/sprites/class_trial/argue_manager/argue.png": 43118
+    "materials/dro/icons/semi_real/weapon_shotput.png": 11244,
+    "materials/dro/icons/semi_real/weapon_shotput_bloody.png": 22366
    }
   },
   {
