@@ -1,5 +1,5 @@
 {
- "generated": 1797957035,
+ "generated": 1797960479,
  "packs": [
   {
    "id": "3839282455",
@@ -1528,19 +1528,19 @@
   {
    "id": "3846236150",
    "title": "Distrust Online - G Features",
-   "file": "Distrust-Online-G-Features_3846236150.gma",
+   "file": "Distrust-Online-G-Features_3846236150_v2.gma",
    "size": 500107333,
-   "mtime": 1797794324,
-   "sha256": "44a457be2e7c772c62430f3a49d468e981c6473a7ec22503ec34fc005586303d",
+   "mtime": 1797960379,
+   "sha256": "b57f1d59aa2f4695e211c79d10afe0a5d3dfb27d62cbab46dfcd93042ba25243",
    "probe": "materials/models/spy_drone/carbon.vtf",
    "required": false,
    "order": 37,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-G-Features_3846236150.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Distrust-Online-G-Features_3846236150_v2.gma",
    "chunk": 33554432,
    "chunks": [
-    "efb353ef7f13e5611148d8a90fa2ef0500b22ab967e26d680746257fde3ee230",
+    "ced91088e192d329f38580424f4e1f85e4e175f21f4b36ea1b22506a9558652c",
     "4bcb3b5c6a1883dbcada5d517dd35ee01fa76a48a8443ce0fd6412dccd9ea502",
     "f59fc5984de0b05334c1744b5865be9acc7906a74026e5e35303d2142f73f44a",
     "4ececd39f730315ee9072dc48f548d1f3c709f473449010d77be8a6a80ff3760",
@@ -1554,7 +1554,7 @@
     "93e534d410fd92cf8e48fcb9cca46abeb5b2976292cbfb08363ba6ad503f569d",
     "605f852dced559597a7fd02c27631aa9add9df4d79d7f8758397249ea80782af",
     "7e3e5741b00ccb152607bfd53f19c4921f81d0b33f97ff90f4e26ff84890e89e",
-    "8a60ce191c6fbe44c4175539af53dab7e1ae961bfaf87e181fa1fe49f4de0678"
+    "f1308494b07f3887c20a199b418dec2a1fc015a39b69844077ea1366b33211da"
    ],
    "ws": "3846236150",
    "probes": [
