@@ -30,15 +30,14 @@ This is an unofficial community tool. It is not made by, affiliated with or endo
 - It does not inject anything into the game, read its memory or change its files. It only writes inside `garrysmod/addons/`
   (and a small settings folder in `%APPDATA%\DTO-Installer`).
 - It does not ship any Garry's Mod or Steam files, ask for your Steam login, or collect any data.
-- It only talks to GitHub (this repository: manifest, packs, launcher updates) and the servers' public `status.json`
+- It only talks to GitHub (this repository: manifest, packs, launcher version) and the servers' public `status.json`
   (player counts).
 
-### Self update
+### Launcher updates
 
-`launcher.json` holds the newest version, its download URL (a versioned asset, `DTO-Launcher-<version>.exe`, so a cached
-old `launcher.json` never points at a newer file), sha256 and size, and the server list.
-A newer version is downloaded, checked against the sha256, and swapped in (the old exe becomes `DTO-Launcher.exe.old`
-and is deleted at the next start).
+`launcher.json` holds the newest version and the server list. When it names a newer version, the launcher says so and opens
+the download page. It does not download or replace its own exe (launchers up to 3.3.3 did, using the url, sha256 and size
+in the same file).
 
 ### Build
 

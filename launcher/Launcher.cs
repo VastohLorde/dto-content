@@ -1,7 +1,7 @@
 // Distrust Online launcher (12-18: the 12-17 content installer grew into a launcher). Open source, MIT licence.
 // What it does, and all it does:
 //   * downloads the server's content packs from GitHub and unpacks them into <garrysmod>\addons\dto_<id>\
-//   * checks for pack updates and for a new version of itself (launcher.json in the dto-content repo)
+//   * checks for pack updates and tells you when a new launcher is out (launcher.json in the dto-content repo); it never replaces itself
 //   * starts the game THROUGH STEAM (steam://connect/<server>): Steam checks ownership and starts Garry's Mod as usual.
 // It never touches game files outside garrysmod\addons, never injects into or patches the game, ships no game files,
 // and asks for no Steam login. Unofficial: not made by, affiliated with or endorsed by Facepunch Studios or Valve.
@@ -31,8 +31,8 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyProduct("DTO-Launcher")]
 [assembly: System.Reflection.AssemblyCompany("Distrust Online community")]
 [assembly: System.Reflection.AssemblyCopyright("MIT licence - https://github.com/VastohLorde/dto-content")]
-[assembly: System.Reflection.AssemblyVersion("3.3.3.0")]
-[assembly: System.Reflection.AssemblyFileVersion("3.3.3.0")]
+[assembly: System.Reflection.AssemblyVersion("3.3.5.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.3.5.0")]
 
 namespace DtoInstaller
 {
@@ -127,13 +127,9 @@ namespace DtoInstaller
             { "Some packs failed:\n{0}", "部分内容包失败：\n{0}" },
             { "Done.", "完成。" }, { " Press PLAY (restart Garry's Mod first if it is open).", " 点击“开始游戏”（如果 Garry's Mod 已打开，请先重启）。" },
             { "all", "全部" },
-            { "Launcher {0} is available (you have {1}){2}  -  click to update", "启动器 {0} 已发布（你的版本 {1}）{2}  -  点击更新" },
-            { "A new version of the launcher is available ({0}).\n{1}\n\nUpdate now?", "启动器有新版本（{0}）。\n{1}\n\n现在更新吗？" },
+            { "Launcher {0} is available (you have {1}){2}  -  click to open the download page", "启动器 {0} 已发布（你的版本 {1}）{2}  -  点击打开下载页面" },
+            { "A new version of the launcher is available ({0}).\n{1}\n\nOpen the download page?", "启动器有新版本（{0}）。\n{1}\n\n打开下载页面吗？" },
             { "Launcher update", "启动器更新" },
-            { "no permission to replace the launcher here (move it out of Program Files, or download it again)", "没有权限替换此处的启动器（请把它移出 Program Files，或重新下载）" },
-            { "the downloaded launcher is damaged", "下载的启动器已损坏" },
-            { "Launcher update failed: {0}", "启动器更新失败：{0}" },
-            { "The launcher could not update itself:\n{0}\n\nOpen the download page?", "启动器无法自动更新：\n{0}\n\n打开下载页面吗？" },
             { "The server list could not be loaded yet. Press \"Check for updates\" and try again.", "服务器列表还没有加载。请点击“检查更新”后再试。" },
             { "Garry's Mod is already running: Steam asks it to join {0}.", "Garry's Mod 已在运行：Steam 会让它加入 {0}。" },
             { "Starting Garry's Mod through Steam and joining {0} ...", "正在通过 Steam 启动 Garry's Mod 并加入 {0}..." },
@@ -150,7 +146,7 @@ namespace DtoInstaller
             { "{0} still downloading in Steam.", "{0} 个正在由 Steam 下载。" }, { "{0} old pack(s) can be removed.", "{0} 个旧内容包可以删除。" },
             { "Download {0} in total?", "共下载 {0}？" }, { "Checking...", "检查中..." },
             { "Damaged (files missing)", "已损坏（缺少文件）" }, { "Workshop (Steam is still downloading)", "创意工坊（Steam 仍在下载）" },
-            { "Downloaded in game", "已在游戏内下载" }, { "Update available (in-game copy is old)", "有更新（游戏内下载的版本较旧）" },
+            { "Downloaded in game", "已在游戏内下载" }, { "Update available (Workshop copy is old)", "有更新（创意工坊的版本较旧）" }, { "Update available (in-game copy is old)", "有更新（游戏内下载的版本较旧）" },
             { "Already there (another addon)", "已存在（其他插件中）" }, { "Not used by the server any more", "服务器已不再使用" },
             { "{0} other addon(s) found ({1}).\nAddons not made for Distrust Online can conflict with it: pink/black squares, missing HUD, errors. Click to see them.",
               "发现 {0} 个其他插件（{1}）。\n不是为 Distrust Online 制作的插件可能与其冲突：粉黑方块、HUD 缺失、报错。点击查看。" },
@@ -168,7 +164,7 @@ namespace DtoInstaller
 
     static class Core
     {
-        public static readonly Version Version = new Version(3, 3, 3);
+        public static readonly Version Version = new Version(3, 3, 5);
         public const string Repo = "https://github.com/VastohLorde/dto-content";
         public const string UA = "DTO-Launcher/3";
         static readonly string[] Bases = {
@@ -538,22 +534,10 @@ namespace DtoInstaller
             return o;
         }
 
-        // Self update: the new exe is checked against launcher.json's sha256, then swapped in. Windows lets a running exe
-        // be renamed (not deleted), so the old one becomes <exe>.old and is deleted at the next start.
-        public static void SelfUpdate(LauncherInfo info, Action<long> progress, CancellationToken ct)
-        {
-            var exe = Application.ExecutablePath;
-            var fresh = exe + ".new";
-            var p = new Pack { Id = "launcher", Url = info.Url, Size = info.Size, Sha256 = info.Sha256 };
-            if (System.IO.File.Exists(fresh)) System.IO.File.Delete(fresh);
-            Download(p, fresh, progress, ct);
-            if (string.IsNullOrEmpty(info.Sha256) || FileSha(fresh, n => { }) != info.Sha256) { System.IO.File.Delete(fresh); throw new Exception(L.T("the downloaded launcher is damaged")); }
-            var old = exe + ".old";
-            if (System.IO.File.Exists(old)) System.IO.File.Delete(old);
-            System.IO.File.Move(exe, old);
-            System.IO.File.Move(fresh, exe);
-        }
+        // The launcher does not download or replace its own exe: a new version is only announced, and the player gets it from here.
+        public const string DownloadPage = "https://github.com/VastohLorde/dto-content/releases/tag/installer";
 
+        // launchers up to 3.3.3 updated themselves and left the previous exe behind as <exe>.old
         public static void CleanOldExe()
         {
             var old = Application.ExecutablePath + ".old";
@@ -1002,7 +986,12 @@ namespace DtoInstaller
                     }
                     st[p.Id] = "Installed"; continue;
                 }
-                if (ws.Contains(p.Ws)) { st[p.Id] = "From Workshop"; continue; }
+                if (ws.Contains(p.Ws))
+                {
+                    // the Workshop copy can be older than our release: its owner was told all is well and saw ERROR models
+                    string wg; bool old = p.ProbeSizes.Count > 0 && wsGma.TryGetValue(p.Ws, out wg) && !ProbesFound(p, new List<string>(), new[] { wg });
+                    st[p.Id] = old ? "Update available (Workshop copy is old)" : "From Workshop"; continue;
+                }
                 if (pending.Contains(p.Ws)) { st[p.Id] = "Workshop (Steam is still downloading)"; continue; }
                 object e;
                 if (ingame != null && ingame.TryGetValue(p.Id, out e) && e is Dictionary<string, object>)
@@ -1166,7 +1155,7 @@ namespace DtoInstaller
 
             bPlay.Click += (s, e) => Play();
             bImport.Click += (s, e) => PickImport();
-            bSelf.Click += (s, e) => UpdateSelf();
+            bSelf.Click += (s, e) => OpenUrl(Core.DownloadPage);
             AllowDrop = true; lv.AllowDrop = true;
             DragEventHandler enter = (s, e) => { e.Effect = !busy && e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None; };
             DragEventHandler drop = (s, e) => { var f = e.Data.GetData(DataFormats.FileDrop) as string[]; if (f != null) Import(f); };
@@ -1431,11 +1420,11 @@ namespace DtoInstaller
                     }
                     var want = keep != null ? keep.Addr : saved;
                     cbServer.SelectedItem = i.Servers.FirstOrDefault(x => x.Addr == want) ?? i.Servers.FirstOrDefault();
-                    if (i.Version > Core.Version && !string.IsNullOrEmpty(i.Url))
+                    if (i.Version > Core.Version)
                     {
-                        bSelf.Text = string.Format(L.T("Launcher {0} is available (you have {1}){2}  -  click to update"), i.Version.ToString(3), Core.Version.ToString(3), string.IsNullOrEmpty(i.Notes) ? "" : ": " + i.Notes);
+                        bSelf.Text = string.Format(L.T("Launcher {0} is available (you have {1}){2}  -  click to open the download page"), i.Version.ToString(3), Core.Version.ToString(3), string.IsNullOrEmpty(i.Notes) ? "" : ": " + i.Notes);
                         bSelf.Visible = true; Relayout();
-                        if (startup && !busy && MessageBox.Show(this, string.Format(L.T("A new version of the launcher is available ({0}).\n{1}\n\nUpdate now?"), i.Version.ToString(3), i.Notes ?? ""), L.T("Launcher update"), MessageBoxButtons.YesNo) == DialogResult.Yes) UpdateSelf();
+                        if (startup && !busy && MessageBox.Show(this, string.Format(L.T("A new version of the launcher is available ({0}).\n{1}\n\nOpen the download page?"), i.Version.ToString(3), i.Notes ?? ""), L.T("Launcher update"), MessageBoxButtons.YesNo) == DialogResult.Yes) OpenUrl(Core.DownloadPage);
                     }
                     else { bSelf.Visible = false; Relayout(); }
                 }));
@@ -1505,32 +1494,6 @@ namespace DtoInstaller
             f.Controls.Add(t); f.Controls.Add(l);
             f.ShowDialog(this);
             Rescan();
-        }
-
-        void UpdateSelf()
-        {
-            if (info == null || busy) return;
-            busy = true; cts = new CancellationTokenSource(); UpdateButtons();
-            var ct = cts.Token;
-            Task.Run(() =>
-            {
-                string err = null;
-                try { Core.SelfUpdate(info, n => Progress("launcher " + info.Version.ToString(3), L.T("Downloading"), n, info.Size, n, info.Size), ct); }
-                catch (UnauthorizedAccessException) { err = L.T("no permission to replace the launcher here (move it out of Program Files, or download it again)"); }
-                catch (Exception e) { err = e.Message; }
-                BeginInvoke(new Action(() =>
-                {
-                    busy = false; UpdateButtons(); bar.Value = 0; barAll.Value = 0;
-                    if (err != null)
-                    {
-                        Say(string.Format(L.T("Launcher update failed: {0}"), err));
-                        if (MessageBox.Show(this, string.Format(L.T("The launcher could not update itself:\n{0}\n\nOpen the download page?"), err), L.T("Launcher update"), MessageBoxButtons.YesNo) == DialogResult.Yes) OpenUrl(info.Page);
-                        return;
-                    }
-                    try { Process.Start(new ProcessStartInfo(Application.ExecutablePath) { UseShellExecute = false }); } catch { }
-                    busy = false; Application.Exit();
-                }));
-            });
         }
 
         static string SettingPath(string k) { var d = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DTO-Installer"); Directory.CreateDirectory(d); return Path.Combine(d, k + ".txt"); }
