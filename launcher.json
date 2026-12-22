@@ -1,9 +1,9 @@
 {
- "version": "3.3.3",
- "url": "https://github.com/VastohLorde/dto-content/releases/download/installer/DTO-Launcher-3.3.3.exe",
- "sha256": "05e16d88f69bca55333802abfc631c6d6955950422a61a9f6d79f721942b0186",
- "size": 141824,
- "notes": "Fixes a false antivirus warning on 3.3.2. No features were removed.",
+ "version": "3.0.1",
+ "url": "https://github.com/VastohLorde/dto-content/releases/download/installer/DTO-Launcher-3.0.1.exe",
+ "sha256": "63e068b0cfa17ed3b7e1d67d45bf9558d3eb17b49b83f4a15e2321aa4ecebbcc",
+ "size": 114176,
+ "notes": "Falls back to IPv4 when IPv6 does not work.",
  "page": "https://github.com/VastohLorde/dto-content/releases/tag/installer",
  "status_url": "http://57.128.191.109:8080/status.json",
  "servers": [
@@ -49,5 +49,5 @@
    "name_zh": "中文大厅（亚洲）"
   }
  ],
- "notes_zh": "修复 3.3.2 被杀毒软件误报的问题，功能没有变化。"
+ "notes_zh": "IPv6 无法使用时自动改用 IPv4。"
 }
