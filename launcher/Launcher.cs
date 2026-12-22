@@ -31,8 +31,8 @@ using Microsoft.Win32;
 [assembly: System.Reflection.AssemblyProduct("DTO-Launcher")]
 [assembly: System.Reflection.AssemblyCompany("Distrust Online community")]
 [assembly: System.Reflection.AssemblyCopyright("MIT licence - https://github.com/VastohLorde/dto-content")]
-[assembly: System.Reflection.AssemblyVersion("3.3.2.0")]
-[assembly: System.Reflection.AssemblyFileVersion("3.3.2.0")]
+[assembly: System.Reflection.AssemblyVersion("3.3.3.0")]
+[assembly: System.Reflection.AssemblyFileVersion("3.3.3.0")]
 
 namespace DtoInstaller
 {
@@ -168,7 +168,7 @@ namespace DtoInstaller
 
     static class Core
     {
-        public static readonly Version Version = new Version(3, 3, 2);
+        public static readonly Version Version = new Version(3, 3, 3);
         public const string Repo = "https://github.com/VastohLorde/dto-content";
         public const string UA = "DTO-Launcher/3";
         static readonly string[] Bases = {
@@ -405,11 +405,8 @@ namespace DtoInstaller
             {
                 try
                 {
-                    var req = (HttpWebRequest)WebRequest.Create(src + "?t=" + DateTime.UtcNow.Ticks / TimeSpan.TicksPerMinute);
-                    req.UserAgent = UA; req.Timeout = 20000;
-                    req.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
                     string body;
-                    using (var resp = req.GetResponse())
+                    using (var resp = Open(src + "?t=" + DateTime.UtcNow.Ticks / TimeSpan.TicksPerMinute, 20000, q => q.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate))
                     using (var r = new StreamReader(resp.GetResponseStream(), Encoding.UTF8)) body = r.ReadToEnd();
                     var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
                     var root = (Dictionary<string, object>)js.DeserializeObject(body);
@@ -441,8 +438,8 @@ namespace DtoInstaller
         // ------------------------------------------------------------ broken IPv6
         // .NET Framework's HttpWebRequest tries a host's IPv6 address first and, when the PC has IPv6 that does not really
         // work, waits for the whole timeout instead of falling back to IPv4 like browsers do (every download "times out").
-        // So: one quick IPv6 connect to GitHub; if it fails, this process stops using IPv6 (same as <ipv6 enabled="false"/>
-        // in an app.config). Only this program is affected.
+        // So: one quick IPv6 connect to GitHub; if it fails, every request of this program is bound to IPv4 (Open below).
+        static bool ipv4Only;
         public static void AvoidBrokenIPv6()
         {
             try
@@ -457,25 +454,44 @@ namespace DtoInstaller
                 }
             }
             catch { }
-            try
+            ipv4Only = true;
+        }
+
+        // Refusing an IPv6 address makes .NET go on to the host's next address, which is an IPv4 one.
+        static IPEndPoint BindIPv4(ServicePoint sp, IPEndPoint remote, int retry)
+        {
+            if (remote.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6) throw new InvalidOperationException("IPv6 does not work on this PC");
+            return new IPEndPoint(IPAddress.Any, 0);
+        }
+
+        // Every download goes through here. Redirects are followed by hand because the IPv4 binding is per host, and GitHub
+        // sends release downloads on to a second host.
+        static HttpWebResponse Open(string url, int timeout, Action<HttpWebRequest> setup)
+        {
+            var uri = new Uri(url);
+            for (int hop = 0; hop < 10; hop++)
             {
-                var st = typeof(System.Net.Sockets.Socket);
-                foreach (var n in new[] { "s_OSSupportsIPv6", "s_SupportsIPv6" })
-                {
-                    var f = st.GetField(n, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
-                    if (f != null) f.SetValue(null, false);
-                }
+                var req = (HttpWebRequest)WebRequest.Create(uri);
+                req.UserAgent = UA; req.Timeout = timeout; req.AllowAutoRedirect = false;
+                setup(req);
+                if (ipv4Only) req.ServicePoint.BindIPEndPointDelegate = BindIPv4;
+                var resp = (HttpWebResponse)req.GetResponse();
+                int code = (int)resp.StatusCode;
+                if (code != 301 && code != 302 && code != 303 && code != 307 && code != 308) return resp;
+                var to = resp.Headers["Location"];
+                resp.Close();
+                if (string.IsNullOrEmpty(to)) throw new WebException("redirect without an address");
+                var next = new Uri(uri, to);
+                if (next.Scheme != "https" && next.Scheme != uri.Scheme) throw new WebException("redirect to an insecure address");
+                uri = next;
             }
-            catch { }
+            throw new WebException("too many redirects");
         }
 
         // ------------------------------------------------------------ launcher.json (version, servers)
         public static string GetText(string url, int timeout)
         {
-            var req = (HttpWebRequest)WebRequest.Create(url);
-            req.UserAgent = UA; req.Timeout = timeout;
-            req.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
-            using (var resp = req.GetResponse())
+            using (var resp = Open(url, timeout, q => q.AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate))
             using (var r = new StreamReader(resp.GetResponseStream(), Encoding.UTF8)) return r.ReadToEnd();
         }
 
@@ -684,12 +700,9 @@ namespace DtoInstaller
                                 ct.ThrowIfCancellationRequested();
                                 try
                                 {
-                                    var req = (HttpWebRequest)WebRequest.Create(urls[Math.Min(mySrc + (attempt - 1) / 4, urls.Count - 1)]);
-                                    req.UserAgent = UA; req.Timeout = 30000; req.ReadWriteTimeout = 60000;
-                                    req.AddRange(from, from + want - 1);
                                     var buf = new byte[want];
                                     int have = 0, r;
-                                    using (var resp = (HttpWebResponse)req.GetResponse())
+                                    using (var resp = Open(urls[Math.Min(mySrc + (attempt - 1) / 4, urls.Count - 1)], 30000, q => { q.ReadWriteTimeout = 60000; q.AddRange(from, from + want - 1); }))
                                     using (var input = resp.GetResponseStream())
                                     {
                                         if (resp.StatusCode != HttpStatusCode.PartialContent) throw new IOException("server ignored the range");
@@ -745,10 +758,8 @@ namespace DtoInstaller
         // streams from `have` to the end; with piece hashes each piece is checked before it is written
         static long Fetch(string url, Pack p, string dest, long have, Action<long> progress, CancellationToken ct)
         {
-            var req = (HttpWebRequest)WebRequest.Create(url);
-            req.UserAgent = UA; req.Timeout = 30000; req.ReadWriteTimeout = 60000; req.AllowAutoRedirect = true;
-            if (have > 0) req.AddRange(have);
-            using (var resp = (HttpWebResponse)req.GetResponse())
+            long at = have;
+            using (var resp = Open(url, 30000, q => { q.ReadWriteTimeout = 60000; if (at > 0) q.AddRange(at); }))
             {
                 if (have > 0 && resp.StatusCode != HttpStatusCode.PartialContent) have = 0; // the server ignored the range
                 using (var input = resp.GetResponseStream())
