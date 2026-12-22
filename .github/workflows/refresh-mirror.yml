@@ -1,0 +1,27 @@
+# The launcher reads manifest.json / launcher.json from raw.githubusercontent.com and, when that fails, from jsDelivr.
+# jsDelivr keeps a branch file for up to 12 hours, so players on the fallback did not see pack updates.
+name: refresh mirror
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'manifest.json', 'launcher.json', '.github/workflows/refresh-mirror.yml' ]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh jsDelivr and check it serves this commit's files
+        run: |
+          base="gh/${GITHUB_REPOSITORY}@main"
+          for f in manifest.json launcher.json; do
+            ok=
+            for try in 1 2 3 4 5; do
+              curl -fsS --max-time 30 "https://purge.jsdelivr.net/$base/$f" > /dev/null || true
+              sleep 10
+              if curl -fsSL --max-time 30 "https://cdn.jsdelivr.net/$base/$f" | cmp -s - "$f"; then ok=1; echo "$f is current"; break; fi
+            done
+            [ -n "$ok" ] || { echo "::error::$f on jsDelivr is still old"; exit 1; }
+          done
