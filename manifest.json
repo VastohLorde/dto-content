@@ -1,5 +1,5 @@
 {
- "generated": 1797983616,
+ "generated": 1798549753,
  "packs": [
   {
    "id": "3839282455",
@@ -2287,6 +2287,194 @@
     "materials/dro/sprites/characters/dr_v3/shuichi_saihara_skin_2/ct_spriteico_6.vtf": 87632,
     "materials/dro/sprites/characters/dr_v3/shuichi_saihara_skin_2/ct_argue_1.vtf": 1398352
    }
+  },
+  {
+   "id": "3865021607",
+   "ws": "3865021607",
+   "title": "Jabberwock Island - Map",
+   "file": "Jabberwock-Island-Map_3865021607.gma",
+   "size": 1173227269,
+   "mtime": 1798549357,
+   "sha256": "006aa2b825b4f9fb97ae3ed60728b913f67568d185d710008745b0aa6999efae",
+   "probe": "gameinfo.txt",
+   "probes": [
+    "gameinfo.txt"
+   ],
+   "probe_sizes": {
+    "materials/models/nodraw_propper/opt_batch/lamp_batch__batch_10/wire_0939a4f58dbcd38e.vmt": 60,
+    "materials/dro/dr2/dock_d/paint5.vmt": 168,
+    "materials/models/dro/dr2/dock_steel/f4_cryopod_glow_positive.vmt": 567,
+    "materials/dro/dr2/wood/wood_planks03_normal.vtf": 699288
+   },
+   "required": false,
+   "order": 50,
+   "lua_ok": true,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Jabberwock-Island-Map_3865021607.gma",
+   "chunk": 33554432,
+   "chunks": [
+    "15c0ec5442a659cbac30d92e14feb31c9caf1cca9941948f44e7887be111c277",
+    "fcb51f2bad62c5838de63b7814a48e212477584ecd12fccc2c76f134c67a3ad8",
+    "fb2781f2540e71fdf542b07bf693ab5d043e765a8104d6b39e2994ff5c4ef22d",
+    "f1539b6c862f4dabe280b00740033bc78b41140fe86664f11192d22adac10fe1",
+    "88aa7435cf009f59106bd64b2bb176c58eaf1320b2e0134aef83af7cc8f08ce7",
+    "3cca65104e1c2648906e504e5fd3393104e909885cbd05a81a2ae8bb1a38869c",
+    "aa62abd4c742f75a168cf3febcd4e2dcdd071fc69452cd8bf62f808aea9db973",
+    "067d5f54bcfa56a6b9c86183bdef149fd32cd84f51b7ebcb1864be67a6819a6c",
+    "16cffcc4652d0cc2dc145474bc01ad857aa5766e681ca96baf71e915f749ca81",
+    "f776534ed0a8b7c60e4e95c7e5cc7aaf9227f23a26c0646f4c3535e000b6328b",
+    "14bd046562775fc25b9b60e07d1af8611aa69e6461edd08477096bf430dd70b6",
+    "0dd1246df074a5e6895cdd8b0bc03ced1b607e33e196e21014cf2a1f1b402e20",
+    "e42349c93c855b6e66bfa8a4c6718771fcad670616bb2744c3e202267c138dbd",
+    "4fcfb213c36b6f09859c53484bd3d2619557648f87339b812517d79650c954a3",
+    "79c0d886a01b07b3baa8ec18c594e1cb0f433f8915fde87685e5ffcb4361eaf7",
+    "8321a2b1d911e6c604969328fb19472929c3f778f0778c00f4fc1d35b2e5b9cd",
+    "8ecac49e6404e03c1a38aa7852d7de0cd9515e774a8853f14a85d034ded1f39c",
+    "aef3884b9b92e5b7b3e86e8d8cd5f3002eb702513724b1bce219e26d7dc83ebe",
+    "ac9c45afff60c676185b8093c94eaef3da610f6e00a6c27eece8a196a68de5cb",
+    "88af39551653c5b32da0951c1afdafd25e7da7c2751ca5f4babd0f6af8b2ef7c",
+    "4096f0a9daefa831db613b5a29e65e6bbdd75911598917b49b50cc0aa949d313",
+    "8081df7d0d859e4a75bc9a1db86b7a360abbcfcd4bd3c28fa1e76607349885a6",
+    "183e09bdc720792fd94eaf39a7e67d286fa74c98e2a615ade565b24cb25d43c5",
+    "1d8b305429ba010c2eda93573cd998665f16fe16152871e48ed0f2f34133c0b2",
+    "0ad9af27aed0937224b1cfd2cd7ca388d73e2c132feb6076fd7e06f96b605e4f",
+    "893121ad9dad9ec1086b3b61848a0a45e6f452bbb5119b5a105f4e5e4f71b61e",
+    "f3c428d03be9163f2f8a61ef58ebec31cbe1afcafd1dce02fa73f8889c257758",
+    "b69f5173f1fda20edf8f5b85f85cccc0b11ca0ef514921d8747fbd8471fe88be",
+    "0f326f0905ab51b9e2a3e1f7756d3ab25178302e729feba580aa92e3e3461028",
+    "5bd4253534e06e9368a4bdcc3edea9d691a6218eb384192b4bc7093104afe19d",
+    "8dc2d31cf5f9f4282a7928fddbb8c9100f465ddaabe0467f610fd870d3ffe9d1",
+    "ab64e088a2789a8ce213ed7ae35f4a3cc55d7bbb1286491d68eb232f60fc0ef6",
+    "6cff3500c655b4ce64401fe1276f51689efed915dce20af2856e941246420df1",
+    "6c676c6e7ab28ea843a2e16d3034a30a917c1f367f412c993d39e8dd12d75466",
+    "2bcfb70f8f15bc14094865ea91dece810a7bbcea0039da096ccf9393285c4eb7"
+   ]
+  },
+  {
+   "id": "3865021663",
+   "ws": "3865021663",
+   "title": "Jabberwock Island - Models",
+   "file": "Jabberwock-Island-Models_3865021663.gma",
+   "size": 1392617762,
+   "mtime": 1798549363,
+   "sha256": "bd224b5346b62ed95ce127647d68910bcd6f4aa24642038c4382e05dd551acce",
+   "probe": "gameinfo.txt",
+   "probes": [
+    "gameinfo.txt"
+   ],
+   "probe_sizes": {
+    "materials/dro/dr2/models/props_airport/conveyor_set_black.vmt": 59,
+    "models/dro/dr2/props_military/warehouseshelves01_1.mdl": 1800,
+    "models/dro/dr2/residence/closet.phy": 8082,
+    "models/yugen/naruto/ancientforestpack/plant21.vvd": 82624
+   },
+   "required": false,
+   "order": 51,
+   "lua_ok": true,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Jabberwock-Island-Models_3865021663.gma",
+   "chunk": 33554432,
+   "chunks": [
+    "d81843303392e22be8374e5e93451e63d4ea4cdc1757052928738f557eb334d1",
+    "64f035f0513da9e26d4c8a8b1a7f6d72c6562e4513819de75658f53167b9e80c",
+    "2f126d949c5561d66621ce0cc3308b23f9bd3350dd5c2f622cebe859891ff562",
+    "a7cd1e05fb6ad824c8f74b0089d3302ef37e3fe545743320cf18af919be4a0e2",
+    "48fdeabfd2d727341487809f5c1b5f70d626355956c036fb8fa61be94f831ad7",
+    "0c8782d86634f705cdb5fc9e4264623de44fe3d2d395308b23e4b689910c4f98",
+    "7073f43d78ac6b16b902d0d02e1501c2cf7e7c52667f4ae96c47a1c27f0f9c56",
+    "e4cd05134b70216b35c09f6d04a3da10605e101fca3a38146efe01f3e471d586",
+    "97265e4d156a8ec22688417f38fcb01fcca82decfb36da8c9e60f34409447d00",
+    "aa8300d8b9b89da60dfe6e8c220dd792ce2d810074eb211d975d0b353ed05757",
+    "b3fe67dca0d7b0d4081a3c02ede47cfc596f643d4769193a887890457720d105",
+    "fe82f275d3ab7882a95cd81029d17c8cb3aab6f64fd8ab08c46453244857089f",
+    "13c02bd6457883d291810e0c1c5914f5305469790caa8556a007cd76f17e927d",
+    "4ab33d90e52180e8418e471daff0f3a587f5738f4931e0d53b20149ecb1fcdc1",
+    "108fdfeb554879573c3c18a31316767bf0fcee2c4c908ad9c1b444f4d713990e",
+    "a1c58bdfd1695af351aa1fc24aab66a3f2c31b1d846b8fe79d314c06f16ca435",
+    "a2da799b6b28ecaa8c7e4d51821b49b8e64e2328e8f1117ab90808daae7c7404",
+    "51616454875fb8dc0f891b145dd72508187449097f131ff7e2cc730aafec53e8",
+    "87a42044f0da85c34afa77600d4e084d110a8e7db18901741d4dcbcae459f6e7",
+    "fe40e3c69df72840182a3269a1a90bf2a1947561f2c2d5889b3a1174380e9fae",
+    "4f9f90bd3ed6e0a4e572996e41c389b438ce44c8b6e6a1b7d666629dd2efe830",
+    "a34c34d37a1aad503c242b0a09626021294c7b565f5e689af9c1ca9b11acdde0",
+    "aa38f113bab8066680b970ebdf9b35dfac19301c90c6e04f9d7ddd6d0013c650",
+    "900ca2363f2eded4971abffcaed592511bbc41bc502f836b859ba35ef854ccf6",
+    "5d58f3909cf433043d4b1d2900f3e0cc03e8d1dbd24dd7ddc5e3fc0501dda31f",
+    "a7b475afd504788de08bb6db3413ffa6e6b9897b376c8e8b19b0cbdbbd710840",
+    "978a6ba920a01c73bca9f04169003ac34624bb0a98a57568e6712435979d3a9f",
+    "fd64a9a93ade5506aa238f08a25493b8bb0ca13342fbd3e6533404dc2bd51e2a",
+    "2daaf4649f9bfff3056cb38ac407e25af21607e607b3b27a46914c88d12c9fb4",
+    "8e4fa2bc8e3f975c0eb4c252f2499d85a48f5b4623573b5ccd64ddb1c3260af0",
+    "b49c38e476e7ce811f16ff0853f4e51d78a5eb1be933617e560df85a7b642dbe",
+    "b4822f4b8b0d2a0343f02b12a64669f518686b43df34e3d1e2b84f6475d9c8b4",
+    "191d23926865c6e154d2b848f77026ec089f87e575d9cdf37388e4c25e758604",
+    "af2585022311058b93a4ec58c043b001fae7b94c3091a20c3834ec7dcf23fc51",
+    "08e13f242d4a996bdf124a83255e261e17d8f6a24ff0b6474e37089787155f1e",
+    "bc89e05aa4dba60dfeef2e4b4198077bd6ac332342107b4649742bec59ec96c8",
+    "65bd8975c24054cc0506c9360bf563fc20d912e9cc03b11803202222e48cf593",
+    "93338466dde770ce8d6aade477441d171e177042e2def38dc6eb342dd492bf57",
+    "daf73fc0ea74e408f51c520e5c296754fa20677e4b2f4ea51b9d97c8a1908429",
+    "7f5e863cc8e871ed18b76d6425128f5bd8170e3d44d51795f26d01589678c2d5",
+    "81a1fbe283a4a64f76b5ed0c8af4f6187dad45fdcc45b6c8aca5f96cf6ed3bfc",
+    "ebe7c8e67f723cf5f2ba5bbbcd02a5e1ee9a14df4264034a2ebf45e4167733e9"
+   ]
+  },
+  {
+   "id": "3865021745",
+   "ws": "3865021745",
+   "title": "Jabberwock Island - Vehicles",
+   "file": "Jabberwock-Island-Vehicles_3865021745.gma",
+   "size": 39302486,
+   "mtime": 1798549352,
+   "sha256": "44e940e1eff4c6203f494be709eb0137dc255a0c577fbf4d4d1717a59a76dcc5",
+   "probe": "gameinfo.txt",
+   "probes": [
+    "gameinfo.txt"
+   ],
+   "probe_sizes": {
+    "materials/dro/models/vehicles/effects/corona.vmt": 158,
+    "models/dro/vehicles/tractor_wheel_front.phy": 4850,
+    "sound/dro/vehicles/tractor01_high.wav": 43118,
+    "models/dro/vehicles/forklift_frame.vvd": 459136
+   },
+   "required": false,
+   "order": 52,
+   "lua_ok": true,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Jabberwock-Island-Vehicles_3865021745.gma",
+   "chunk": 33554432,
+   "chunks": [
+    "df4a26de4086e9ce6c8ba034a8b9c51551a5aadec9a7c1ad520fe8901400e83e",
+    "c99075970120cae387a896051c336c44a37af063a87e6f791b2ecc4bda95aaea"
+   ]
+  },
+  {
+   "id": "3865021834",
+   "ws": "3865021834",
+   "title": "Jabberwock Island - Content",
+   "file": "Jabberwock-Island-Content_3865021834.gma",
+   "size": 2183247,
+   "mtime": 1798549352,
+   "sha256": "7708616955e4b0a2eabe1abd382011a247e974f3245a152b45882723144a745b",
+   "probe": "gameinfo.txt",
+   "probes": [
+    "gameinfo.txt"
+   ],
+   "probe_sizes": {
+    "materials/dro/dr2/models/entities/echokey_screen.vmt": 49,
+    "models/dro/weapons/v_handradio.phy": 1589,
+    "models/dro/dr2/entities/echokey.phy": 16882,
+    "models/dro/dr2/entities/echokey.vvd": 86528
+   },
+   "required": false,
+   "order": 53,
+   "lua_ok": true,
+   "source": "github",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Jabberwock-Island-Content_3865021834.gma",
+   "chunk": 33554432,
+   "chunks": [
+    "7708616955e4b0a2eabe1abd382011a247e974f3245a152b45882723144a745b"
+   ]
   }
  ]
 }
