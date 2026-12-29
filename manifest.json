@@ -1,5 +1,5 @@
 {
- "generated": 1798549753,
+ "generated": 1798554264,
  "packs": [
   {
    "id": "3839282455",
@@ -2296,9 +2296,12 @@
    "size": 1173227269,
    "mtime": 1798549357,
    "sha256": "006aa2b825b4f9fb97ae3ed60728b913f67568d185d710008745b0aa6999efae",
-   "probe": "gameinfo.txt",
+   "probe": "materials/models/nodraw_propper/opt_batch/lamp_batch__batch_10/wire_0939a4f58dbcd38e.vmt",
    "probes": [
-    "gameinfo.txt"
+    "materials/models/nodraw_propper/opt_batch/lamp_batch__batch_10/wire_0939a4f58dbcd38e.vmt#60",
+    "materials/dro/dr2/dock_d/paint5.vmt#168",
+    "materials/models/dro/dr2/dock_steel/f4_cryopod_glow_positive.vmt#567",
+    "materials/dro/dr2/wood/wood_planks03_normal.vtf#699288"
    ],
    "probe_sizes": {
     "materials/models/nodraw_propper/opt_batch/lamp_batch__batch_10/wire_0939a4f58dbcd38e.vmt": 60,
@@ -2358,9 +2361,12 @@
    "size": 1392617762,
    "mtime": 1798549363,
    "sha256": "bd224b5346b62ed95ce127647d68910bcd6f4aa24642038c4382e05dd551acce",
-   "probe": "gameinfo.txt",
+   "probe": "materials/dro/dr2/models/props_airport/conveyor_set_black.vmt",
    "probes": [
-    "gameinfo.txt"
+    "materials/dro/dr2/models/props_airport/conveyor_set_black.vmt#59",
+    "models/dro/dr2/props_military/warehouseshelves01_1.mdl#1800",
+    "models/dro/dr2/residence/closet.phy#8082",
+    "models/yugen/naruto/ancientforestpack/plant21.vvd#82624"
    ],
    "probe_sizes": {
     "materials/dro/dr2/models/props_airport/conveyor_set_black.vmt": 59,
@@ -2427,9 +2433,12 @@
    "size": 39302486,
    "mtime": 1798549352,
    "sha256": "44e940e1eff4c6203f494be709eb0137dc255a0c577fbf4d4d1717a59a76dcc5",
-   "probe": "gameinfo.txt",
+   "probe": "materials/dro/models/vehicles/effects/corona.vmt",
    "probes": [
-    "gameinfo.txt"
+    "materials/dro/models/vehicles/effects/corona.vmt#158",
+    "models/dro/vehicles/tractor_wheel_front.phy#4850",
+    "sound/dro/vehicles/tractor01_high.wav#43118",
+    "models/dro/vehicles/forklift_frame.vvd#459136"
    ],
    "probe_sizes": {
     "materials/dro/models/vehicles/effects/corona.vmt": 158,
@@ -2452,28 +2461,36 @@
    "id": "3865021834",
    "ws": "3865021834",
    "title": "Jabberwock Island - Content",
-   "file": "Jabberwock-Island-Content_3865021834.gma",
-   "size": 2183247,
-   "mtime": 1798549352,
-   "sha256": "7708616955e4b0a2eabe1abd382011a247e974f3245a152b45882723144a745b",
-   "probe": "gameinfo.txt",
+   "file": "Jabberwock-Island-Content-2_3865021834.gma",
+   "size": 38404735,
+   "mtime": 1798553732,
+   "sha256": "0f03327cf7db2fd4db26207ce7dacd5b0850ef58d22e047482e5ce483918c92a",
+   "probe": "materials/dro/dr2/models/entities/echokey_screen.vmt",
    "probes": [
-    "gameinfo.txt"
+    "materials/dro/dr2/models/entities/echokey_screen.vmt#49",
+    "models/dro/weapons/v_handradio.phy#1589",
+    "models/dro/dr2/entities/echokey.phy#16882",
+    "models/dro/dr2/entities/echokey.vvd#86528",
+    "materials/dro/icons/semi_real/transmitter_icon.png#21060",
+    "sound/dro/voice/en/jabberwock/st_monokuma_jb_gamestart.mp3#1039630"
    ],
    "probe_sizes": {
     "materials/dro/dr2/models/entities/echokey_screen.vmt": 49,
     "models/dro/weapons/v_handradio.phy": 1589,
     "models/dro/dr2/entities/echokey.phy": 16882,
-    "models/dro/dr2/entities/echokey.vvd": 86528
+    "models/dro/dr2/entities/echokey.vvd": 86528,
+    "materials/dro/icons/semi_real/transmitter_icon.png": 21060,
+    "sound/dro/voice/en/jabberwock/st_monokuma_jb_gamestart.mp3": 1039630
    },
    "required": false,
    "order": 53,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Jabberwock-Island-Content_3865021834.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Jabberwock-Island-Content-2_3865021834.gma",
    "chunk": 33554432,
    "chunks": [
-    "7708616955e4b0a2eabe1abd382011a247e974f3245a152b45882723144a745b"
+    "86e538040e9ef0ccb2a4866d53fda945bb28a9501af8ec0933a9f32e69cfbf1f",
+    "d3e6fea4384ffd864f9b1ac6a4ab4363f687b5a8ea1010643f9dae6e7a4fe23c"
    ]
   }
  ]
