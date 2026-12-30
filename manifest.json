@@ -2496,23 +2496,23 @@
   {
    "id": "class_trial_ui_test",
    "title": "Class Trial UI (test server)",
-   "file": "Class-Trial-UI-test_class_trial_ui_test_v4.gma",
-   "size": 2174051,
-   "mtime": 1798597266,
-   "sha256": "36c5a904cc425a667392d7708ff556edfcc49cb35b7de95be5379e261d56ac32",
+   "file": "Class-Trial-UI-test_class_trial_ui_test_v5.gma",
+   "size": 2647616,
+   "mtime": 1798597895,
+   "sha256": "f8d1fd51fd88b4b4e8cb08e0ba7d245c80750f335fc3b85bf84c21bbeaa909b8",
    "probe": "materials/icon16/accept.png",
    "required": false,
    "order": 60,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Class-Trial-UI-test_class_trial_ui_test_v4.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Class-Trial-UI-test_class_trial_ui_test_v5.gma",
    "probes": [
     "materials/icon16/accept.png"
    ],
    "ws": "class_trial_ui_test",
    "chunk": 33554432,
    "chunks": [
-    "36c5a904cc425a667392d7708ff556edfcc49cb35b7de95be5379e261d56ac32"
+    "f8d1fd51fd88b4b4e8cb08e0ba7d245c80750f335fc3b85bf84c21bbeaa909b8"
    ],
    "probe_sizes": {
     "materials/dro/sprites/class_trial_v2/truthmain.png": 112382,
@@ -2524,10 +2524,12 @@
     "materials/dro/sprites/class_trial_v2/full_counter/cutout1_red.png": 19673,
     "materials/dro/sprites/class_trial_v2/full_counter/missile.png": 94836,
     "resource/fonts/dto_trial_bullet.ttf": 35088,
-    "resource/fonts/dto_trial_semi.ttf": 169824
+    "resource/fonts/dto_trial_semi.ttf": 169824,
+    "materials/dro/sprites/class_trial_v2/scrum_fx/effectmain.png": 50293,
+    "materials/dro/sprites/class_trial_v2/scrum_fx/redeffect1.png": 95146
    },
    "test_probes": [
-    "resource/fonts/dto_trial_bullet.ttf"
+    "materials/dro/sprites/class_trial_v2/scrum_fx/effectmain.png"
    ]
   }
  ]
