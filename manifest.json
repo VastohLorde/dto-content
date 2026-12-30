@@ -2496,35 +2496,37 @@
   {
    "id": "class_trial_ui_test",
    "title": "Class Trial UI (test server)",
-   "file": "Class-Trial-UI-test_class_trial_ui_test_v1.gma",
-   "size": 524678,
-   "mtime": 1798591497,
-   "sha256": "e602e7174a88d98c75acaaf972c57faee4b8bcfe9178e8ace3d64bcfed554d20",
+   "file": "Class-Trial-UI-test_class_trial_ui_test_v2.gma",
+   "size": 1461790,
+   "mtime": 1798593902,
+   "sha256": "62c1e9da7c78105179a2ee85a646732edd443128b143d8070c14e481e767ca55",
    "probe": "materials/icon16/accept.png",
    "required": false,
    "order": 60,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Class-Trial-UI-test_class_trial_ui_test_v1.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Class-Trial-UI-test_class_trial_ui_test_v2.gma",
    "probes": [
     "materials/icon16/accept.png"
    ],
    "ws": "class_trial_ui_test",
    "chunk": 33554432,
    "chunks": [
-    "e602e7174a88d98c75acaaf972c57faee4b8bcfe9178e8ace3d64bcfed554d20"
+    "62c1e9da7c78105179a2ee85a646732edd443128b143d8070c14e481e767ca55"
    ],
    "probe_sizes": {
     "materials/dro/sprites/class_trial_v2/truthmain.png": 112382,
     "materials/dro/sprites/class_trial_v2/truthbullet_red.png": 29569,
     "materials/dro/sprites/class_trial_v2/speakerholder.png": 36493,
-    "materials/dro/sprites/class_trial_v2/energyfull0001.png": 38379
+    "materials/dro/sprites/class_trial_v2/energyfull0001.png": 38379,
+    "materials/dro/sprites/class_trial_v2/full_counter/mainbg.png": 21826,
+    "materials/dro/sprites/class_trial_v2/full_counter/mainbg_red.png": 21357,
+    "materials/dro/sprites/class_trial_v2/full_counter/cutout1_red.png": 19673
    },
    "test_probes": [
-    "materials/dro/sprites/class_trial_v2/truthmain.png",
-    "materials/dro/sprites/class_trial_v2/truthbullet_red.png",
-    "materials/dro/sprites/class_trial_v2/speakerholder.png",
-    "materials/dro/sprites/class_trial_v2/energyfull0001.png"
+    "materials/dro/sprites/class_trial_v2/full_counter/mainbg.png",
+    "materials/dro/sprites/class_trial_v2/full_counter/mainbg_red.png",
+    "materials/dro/sprites/class_trial_v2/full_counter/cutout1_red.png"
    ]
   }
  ]
