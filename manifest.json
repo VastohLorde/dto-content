@@ -2496,23 +2496,23 @@
   {
    "id": "class_trial_ui_test",
    "title": "Class Trial UI (test server)",
-   "file": "Class-Trial-UI-test_class_trial_ui_test_v5.gma",
-   "size": 2647616,
-   "mtime": 1798597895,
-   "sha256": "f8d1fd51fd88b4b4e8cb08e0ba7d245c80750f335fc3b85bf84c21bbeaa909b8",
+   "file": "Class-Trial-UI-test_class_trial_ui_test_v6.gma",
+   "size": 2654371,
+   "mtime": 1798598447,
+   "sha256": "73e429fab3d9d0f5b5502fa936a8633a48963232e3af6b71abd354d0de1b4f97",
    "probe": "materials/icon16/accept.png",
    "required": false,
    "order": 60,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Class-Trial-UI-test_class_trial_ui_test_v5.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Class-Trial-UI-test_class_trial_ui_test_v6.gma",
    "probes": [
     "materials/icon16/accept.png"
    ],
    "ws": "class_trial_ui_test",
    "chunk": 33554432,
    "chunks": [
-    "f8d1fd51fd88b4b4e8cb08e0ba7d245c80750f335fc3b85bf84c21bbeaa909b8"
+    "73e429fab3d9d0f5b5502fa936a8633a48963232e3af6b71abd354d0de1b4f97"
    ],
    "probe_sizes": {
     "materials/dro/sprites/class_trial_v2/truthmain.png": 112382,
@@ -2526,10 +2526,11 @@
     "resource/fonts/dto_trial_bullet.ttf": 35088,
     "resource/fonts/dto_trial_semi.ttf": 169824,
     "materials/dro/sprites/class_trial_v2/scrum_fx/effectmain.png": 50293,
-    "materials/dro/sprites/class_trial_v2/scrum_fx/redeffect1.png": 95146
+    "materials/dro/sprites/class_trial_v2/scrum_fx/redeffect1.png": 95146,
+    "materials/dro/sprites/class_trial_v2/case/casenumber0001.png": 571
    },
    "test_probes": [
-    "materials/dro/sprites/class_trial_v2/scrum_fx/effectmain.png"
+    "materials/dro/sprites/class_trial_v2/case/casenumber0001.png"
    ]
   }
  ]
