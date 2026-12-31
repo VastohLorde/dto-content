@@ -157,38 +157,38 @@
   {
    "id": "3857619823",
    "title": "Pink UI",
-   "file": "Pink-UI_3857619823_v2.gma",
-   "size": 608591831,
-   "mtime": 1797983616,
-   "sha256": "aac1a74aab3019dd23d37f3c1afa2ac7b09e48c4d92a0c7e0c15197350761a97",
+   "file": "Pink-UI_3857619823_v3.gma",
+   "size": 617024151,
+   "mtime": 1798686750,
+   "sha256": "3859eedfec23b644b360cd2572e3e1bf4bf264f1a1e3fcd29c14abb863654dec",
    "probe": "materials/details/white.vtf",
    "required": false,
    "order": 5,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Pink-UI_3857619823_v2.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Pink-UI_3857619823_v3.gma",
    "ws": "3857619823",
    "chunk": 33554432,
    "chunks": [
-    "0cfbaf8d81d6f595914f54899063f7a3554b7a5e631b3e12c4b7808bab110eca",
-    "4ea64f1b626088210120a1fc6b431894548fea8d86c44248648a223c68a3d29c",
-    "3b3580b3a0949e1515094323a781a7be58de474f11130ed5af776d1d95a535ab",
-    "0bc735502bb10535cab342a81d7f42862e0287dd8c3641b5b5d5e15724037e95",
-    "3ce440ad025ecc6fde8b30f8292c99483ab2f14be0f90237c8d815e895572cc4",
-    "07075527780f1c27e8f67b6351dbb5b3a465ffbc92e56605a8391a8cd3dde510",
-    "796d67f52bc5af3bc04e2fd9d9781f2db1bbaaecd4a1626b74a62f3d83d19559",
-    "c3570f20d7e4497bc40f2a8f75cad50edf6d4c80f97aa91cff80f6775fcea309",
-    "c0dd8f499efbeefff5fa3b0cc4ab0f1e0c7cb8b37c0ea7a6e8624eca87f3ba51",
-    "1d00baf6fdc152d3cb297a3bb917c7dc3bd12a00e4741a4f8d11439c463a1d82",
-    "f501ecbd4b5deb3e6e235ccdd3c32826fe93a5afb0f64318d01b8803c0062664",
-    "5c38a2eebecc7945d01cbf8eedf964ab5e12c1104bf09f79ce9da261f407709f",
-    "71cedc4e2194231d35848b65dab012375e12b4a6be82ea25d264d39f223a8134",
-    "d05d99a08de621fe6c028e8162e50c00b1b9f4e58f4182e463d9ad78cf4a2bb1",
-    "1a0a64d8d369a76864f3d3e41b64e9bf475953f4991e8f2ddc69b82dc1ef3642",
-    "628290d8510324ffda14f242e0892e39aabb545649deb1dd8a7824587b9fdf04",
-    "ad4ed7edf0613e0650de98186171db45aa539bf88909c885d9c9b42d380d04de",
-    "4b00142b4dabedb000ecf644e8dd845b5575b23c3b5ed48d0153fe6c4c0be521",
-    "1fccb99e0ab412b749a39e800ac30f23c2365f45dd1f91618f5bfed929ccf1ed"
+    "7c9d07a1f1aaf19fa5b5445c712faebb95ca9759a763c59716f0bfd010d95885",
+    "52f881ec55165a3c27c9fbd51a2e2529bd8439fe26edcf240e7c856a1b9a6f7d",
+    "ac73e74292c2a5c278e4679c61dc5f46f1b77a195b14f3de055922e9f0887e73",
+    "c75234dc669c8cfc7dd4758c8d022889b43c0bd737ac74d3b4889c4210575ada",
+    "d55507cf324f468137e9502d7677794018f10a1648c53c000a1ab6df968d93f1",
+    "a10baad386c2c9f8b5e649b79a562fba3f214d9fd2e16f03aee44869bac84e5b",
+    "13b5e01318db1577e5a523d3475aa59ca600f4741dfbd3ec8c598d241780b663",
+    "2bf561b2781b81ac4cb40a91ed6142f0c8c345b1e287462dce4bf89d37fab353",
+    "04397d6a346b9f7de801b4cb07ed5ce53ac71f5df7e1916cc36006fdf5159e86",
+    "1cf2f268c5412fa75739270b57456127a28e259c50041a6863fd7fc05061ed3a",
+    "61342341b0f8b6c6ee69377f3f0de772d280c2cf00c921c0bad519c80e832ba0",
+    "24db1bd5dc8270911a3ef3c6217d6878d735a95d0ddbf6518885a407357792a4",
+    "cdd9f30be5e486db6fcaddc4ac798927f118764dbfba6b2dc998c3bf5a74e50e",
+    "4bc47ea20882e27c1525ed9acf1e7055654f728b8c7c4374ba05b98146c492df",
+    "e8226ea653594e4703ef5353668b40e09833eb1ffef1b5161cc3df4f14c3086f",
+    "e678f14e5c5c8a8ad44443561dab80aecb3d2bd7d8d2b52a3137dde639a8760c",
+    "a3d6c79f69fbcdcff0196452f58d68be4d4caf46fdfaa3b76cb864fa3179d3c4",
+    "ebed0a83f0b721956386cfc0d7c34a4abdf5290e1c7d1878e303494cee28df4c",
+    "e825d8cf8a94c3d781d13bc15233335d91b23404dccdfa1a6870d228e4e7a3b9"
    ],
    "probes": [
     "materials/details/white.vtf",
@@ -198,7 +198,9 @@
    ],
    "probe_sizes": {
     "materials/dro/icons/semi_real/weapon_shotput.png": 11244,
-    "materials/dro/icons/semi_real/weapon_shotput_bloody.png": 22366
+    "materials/dro/icons/semi_real/weapon_shotput_bloody.png": 22366,
+    "materials/dro/sprites/class_trial_v2/speakercard_blue.png": 9979,
+    "materials/dro/sprites/class_trial_v2/full_counter/grey/mainbg.png": 15563
    }
   },
   {
@@ -2491,53 +2493,6 @@
    "chunks": [
     "86e538040e9ef0ccb2a4866d53fda945bb28a9501af8ec0933a9f32e69cfbf1f",
     "d3e6fea4384ffd864f9b1ac6a4ab4363f687b5a8ea1010643f9dae6e7a4fe23c"
-   ]
-  },
-  {
-   "id": "class_trial_ui_test",
-   "title": "Class Trial UI (test server)",
-   "file": "Class-Trial-UI-test_class_trial_ui_test_v13.gma",
-   "size": 8432485,
-   "mtime": 1798684568,
-   "sha256": "2c4a0e449ed1b417ad0cb6bdfc5cc6c92bc94dc0b187881c1793ad6a3ce4db4d",
-   "probe": "materials/icon16/accept.png",
-   "required": false,
-   "order": 60,
-   "lua_ok": true,
-   "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Class-Trial-UI-test_class_trial_ui_test_v13.gma",
-   "probes": [
-    "materials/icon16/accept.png"
-   ],
-   "ws": "class_trial_ui_test",
-   "chunk": 33554432,
-   "chunks": [
-    "2c4a0e449ed1b417ad0cb6bdfc5cc6c92bc94dc0b187881c1793ad6a3ce4db4d"
-   ],
-   "probe_sizes": {
-    "materials/dro/sprites/class_trial_v2/truthmain.png": 112382,
-    "materials/dro/sprites/class_trial_v2/truthbullet_red.png": 29569,
-    "materials/dro/sprites/class_trial_v2/speakerholder.png": 36493,
-    "materials/dro/sprites/class_trial_v2/energyfull0001.png": 38379,
-    "materials/dro/sprites/class_trial_v2/full_counter/mainbg.png": 21826,
-    "materials/dro/sprites/class_trial_v2/full_counter/mainbg_red.png": 21357,
-    "materials/dro/sprites/class_trial_v2/full_counter/cutout1_red.png": 19673,
-    "materials/dro/sprites/class_trial_v2/full_counter/missile.png": 94836,
-    "resource/fonts/dto_trial_bullet.ttf": 35088,
-    "resource/fonts/dto_trial_semi.ttf": 169824,
-    "materials/dro/sprites/class_trial_v2/scrum_fx/effectmain.png": 50293,
-    "materials/dro/sprites/class_trial_v2/scrum_fx/redeffect1.png": 95146,
-    "materials/dro/sprites/class_trial_v2/case/casenumber0001.png": 571,
-    "materials/dro/sprites/class_trial_v2/speakercard_red.png": 8859,
-    "materials/dro/sprites/class_trial_v2/speakername_red.png": 38651,
-    "materials/dro/sprites/class_trial_v2/preparation.jpg": 815892,
-    "materials/dro/sprites/class_trial_v2/truthblade_red.png": 13089,
-    "materials/dro/sprites/class_trial_v2/chapter_end/leftspotlight.png": 529438,
-    "materials/dro/sprites/class_trial_v2/intro/gradientacross.png": 5020,
-    "materials/dro/sprites/class_trial_v2/speakercard_blue.png": 9979
-   },
-   "test_probes": [
-    "materials/dro/sprites/class_trial_v2/speakercard_blue.png"
    ]
   }
  ]
