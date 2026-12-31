@@ -2496,23 +2496,23 @@
   {
    "id": "class_trial_ui_test",
    "title": "Class Trial UI (test server)",
-   "file": "Class-Trial-UI-test_class_trial_ui_test_v9.gma",
-   "size": 3726394,
-   "mtime": 1798601020,
-   "sha256": "a188274bbdc40c8516607cc23837c8f8b0e438f74048bf09db612eeeae5d9c2c",
+   "file": "Class-Trial-UI-test_class_trial_ui_test_v10.gma",
+   "size": 6954125,
+   "mtime": 1798676518,
+   "sha256": "0d5794b80579db4848a4baf47d8b3559e57980e3275a784eb87052ef583a2eea",
    "probe": "materials/icon16/accept.png",
    "required": false,
    "order": 60,
    "lua_ok": true,
    "source": "github",
-   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Class-Trial-UI-test_class_trial_ui_test_v9.gma",
+   "url": "https://github.com/VastohLorde/dto-content/releases/download/packs/Class-Trial-UI-test_class_trial_ui_test_v10.gma",
    "probes": [
     "materials/icon16/accept.png"
    ],
    "ws": "class_trial_ui_test",
    "chunk": 33554432,
    "chunks": [
-    "a188274bbdc40c8516607cc23837c8f8b0e438f74048bf09db612eeeae5d9c2c"
+    "0d5794b80579db4848a4baf47d8b3559e57980e3275a784eb87052ef583a2eea"
    ],
    "probe_sizes": {
     "materials/dro/sprites/class_trial_v2/truthmain.png": 112382,
@@ -2530,10 +2530,11 @@
     "materials/dro/sprites/class_trial_v2/case/casenumber0001.png": 571,
     "materials/dro/sprites/class_trial_v2/speakercard_red.png": 8859,
     "materials/dro/sprites/class_trial_v2/speakername_red.png": 38651,
-    "materials/dro/sprites/class_trial_v2/preparation.jpg": 815892
+    "materials/dro/sprites/class_trial_v2/preparation.jpg": 815892,
+    "materials/dro/sprites/class_trial_v2/truthblade_red.png": 13089
    },
    "test_probes": [
-    "materials/dro/sprites/class_trial_v2/preparation.jpg"
+    "materials/dro/sprites/class_trial_v2/truthblade_red.png"
    ]
   }
  ]
